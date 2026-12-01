@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script src="firebase-config.js"></script>
 <title>Lanternas de Arvoredo</title>
 <style>
 /* Layout: canvas em tela cheia; painéis de vidro escuro com borda de latão sobrepostos nos cantos; controles de toque embaixo */
@@ -342,6 +343,21 @@ body{font-weight:700;letter-spacing:.01em;}
 .bsRow small{font-size:12px;color:var(--muted);line-height:1.25;}
 .bsRow span{font-size:15px;font-weight:700;color:#f5c542;}
 .bkL{font-size:13px;color:var(--muted);}
+#cloud input{width:100%;box-sizing:border-box;background:#121624;color:var(--text);border:1px solid #2c3550;border-radius:6px;padding:10px;font:16px var(--font);margin:4px 0;}
+.clMsg{color:#ffe08a;font-size:14px;margin:6px 0;}
+#clPick .btn{white-space:normal;line-height:1.3;}
+#cloud .or{text-align:center;margin:10px 0 2px;}
+#cloud{z-index:33;}
+#chat input{flex:1;min-width:0;box-sizing:border-box;background:#121624;color:var(--text);border:1px solid #2c3550;border-radius:6px;padding:10px;font:16px var(--font);}
+.chRow{display:flex;gap:8px;align-items:center;margin:8px 0;}.chRow .btn{width:auto;margin:0;padding-inline:16px;}
+.chList{height:min(46vh,380px);overflow-y:auto;background:#121624;border:1px solid #2c3550;border-radius:6px;padding:8px;}
+.chM{margin:0 0 8px;}.chM b{color:#9fd8ff;font-size:14px;}.chM.me b{color:#ffe08a;}.chM span{color:var(--muted);font-size:12px;margin-left:6px;}.chM p{margin:2px 0 0;font-size:15px;word-break:break-word;}
+.arMe{background:#121624;border:1px solid #2c3550;border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.5;margin:6px 0;}
+.arRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #232a40;}.arRow small{display:block;color:var(--muted);font-size:12px;}.arRow .btn{width:auto;margin:0;padding:8px 12px;}
+.arOn{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7cf07a;}
+.arF{margin:6px 0;font-size:14px;}.arBar{height:12px;background:#121624;border:1px solid #2c3550;border-radius:4px;overflow:hidden;margin-top:3px;}.arBar i{display:block;height:100%;transition:width .1s;}
+.arLog{list-style:none;padding:0;margin:8px 0;font-size:13px;color:var(--muted);min-height:68px;}
+#clIn>.btn,#clOut .btn,#clPick .btn{display:block;width:100%;margin:6px 0;}
 #backup textarea{width:100%;box-sizing:border-box;background:#121624;color:var(--text);border:1px solid #2c3550;border-radius:6px;padding:7px;font:12px monospace;resize:vertical;word-break:break-all;}
 @media (hover:hover) and (pointer:fine){#joy,#joyZone{display:none}}
 </style>
@@ -425,7 +441,7 @@ body{font-weight:700;letter-spacing:.01em;}
         <div><span>Dia, noite e chuva</span><span>cada turno traz monstros diferentes</span></div>
       </div>
       <div class="zoomRow"><span>Câmera</span><div><button class="ibtn" id="bZoomOut" aria-label="Afastar câmera" title="Afastar"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="3" fill="#f1e8d4"/></svg></button><button class="ibtn" id="bZoomIn" aria-label="Aproximar câmera" title="Aproximar"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="3" fill="#f1e8d4"/><rect x="8.5" y="4.5" width="3" height="12" fill="#f1e8d4"/></svg></button></div></div>
-      <p>O jogo salva sozinho neste aparelho a cada poucos segundos.</p>
+      <p>O jogo salva sozinho neste aparelho a cada poucos segundos. Com a conta online, ele também guarda o herói na sua conta.</p>
       <p class="verTx" id="verTx"></p>
       <button class="btn ghost" id="bMUpd" hidden>Procurar atualização</button>
       <button class="btn" id="bResume">Voltar ao jogo</button>
@@ -434,6 +450,8 @@ body{font-weight:700;letter-spacing:.01em;}
       <div class="row2"><button class="btn ghost" id="bMCol">Mascotes e montarias</button><button class="btn ghost" id="bMMp">Jogar junto</button></div>
       <button class="btn ghost" id="bMLenda">Provas de lenda e dificuldade</button>
       <div class="row2"><button class="btn ghost" id="bMAttr">Atributos</button><button class="btn ghost" id="bMBeast">Bestiário</button></div>
+      <button class="btn ghost" id="bMCloud">Conta online</button>
+      <div class="row2"><button class="btn ghost" id="bMChat">Chat online</button><button class="btn ghost" id="bMArena">Arena (PvP)</button></div>
       <button class="btn ghost" id="bMBackup">Backup do personagem</button>
       <button class="btn ghost" id="bHero">Mudar herói (classe e visual)</button>
       <button class="btn danger" id="bReset">Recomeçar do zero</button>
@@ -471,6 +489,47 @@ body{font-weight:700;letter-spacing:.01em;}
       <p class="hint" id="bsSum"></p>
       <div class="bsList" id="bsList"></div>
       <button class="btn" id="bsClose">Voltar ao jogo</button>
+    </div>
+  </div>
+
+  <div id="chat" class="overlay" hidden>
+    <div class="card atCard">
+      <h2>Chat online</h2>
+      <div class="chList" id="chList"></div>
+      <p class="clMsg" id="chErr" hidden></p>
+      <div class="chRow"><input id="chIn" maxlength="140" autocomplete="off" placeholder="Escreva uma mensagem"><button class="btn" id="chSend">Enviar</button></div>
+      <p class="hint">Aparecem as últimas 30 mensagens. Seja gentil: todos os jogadores conectados leem. Uma mensagem a cada 5 segundos.</p>
+      <button class="btn ghost" id="chClose">Voltar ao jogo</button>
+    </div>
+  </div>
+
+  <div id="arena" class="overlay" hidden>
+    <div class="card atCard">
+      <h2>Arena (PvP)</h2>
+      <p class="hint">Você enfrenta o herói salvo de outro jogador, do jeito que ele está equipado. Só o seu placar muda: o do outro jogador continua igual.</p>
+      <div id="arBody"></div>
+      <button class="btn ghost" id="arClose">Voltar ao jogo</button>
+    </div>
+  </div>
+
+  <div id="cloud" class="overlay" hidden>
+    <div class="card atCard">
+      <h2>Conta online</h2>
+      <p class="hint" id="clSt"></p>
+      <p class="clMsg" id="clMsg" hidden></p>
+      <div id="clPick" hidden><p class="hint" id="clPickTx"></p><button class="btn" id="clUseC" data-cl="cloud"></button><button class="btn" id="clUseL" data-cl="local"></button><button class="btn ghost" id="clLater" data-cl="later">Decidir depois</button></div>
+      <div id="clIn" hidden>
+        <button class="btn" data-cl="google">Entrar com Google</button>
+        <p class="bkL or">ou com e-mail e senha</p>
+        <input id="clEmail" type="email" autocomplete="email" inputmode="email" placeholder="seu e-mail">
+        <input id="clPass" type="password" autocomplete="current-password" placeholder="senha (6 ou mais caracteres)">
+        <div class="row2"><button class="btn ghost" data-cl="in">Entrar</button><button class="btn ghost" data-cl="new">Criar conta</button></div>
+        <button class="btn ghost" data-cl="reset">Esqueci a senha</button>
+      </div>
+      <div id="clOut" hidden><button class="btn ghost" id="clSave" data-cl="save">Salvar na conta agora</button><button class="btn ghost" data-cl="out">Sair da conta</button></div>
+      <p class="hint" id="clOffTx" hidden>Para ligar, quem publica o jogo cola os dados do Firebase no arquivo firebase-config.js.</p>
+      <p class="hint">O jogo sempre salva neste aparelho também. Com a conta, você continua o mesmo herói em outro celular ou no computador.</p>
+      <button class="btn" data-cl="close">Voltar</button>
     </div>
   </div>
 
@@ -525,7 +584,8 @@ body{font-weight:700;letter-spacing:.01em;}
       <button class="btn ghost" id="bContinue" hidden>Continuar</button>
       <button class="btn ghost" id="bInstall" hidden>Instalar como app</button>
       <button class="btn ghost" id="bSManual"><span class="bookIco"></span>Manual do jogo</button>
-      <span class="tag" id="verTag">Versão 13 · salva no aparelho</span>
+      <button class="btn ghost" id="bSCloud" hidden>Conta online</button>
+      <span class="tag" id="verTag">Versão 14 · salva no aparelho</span>
     </div>
   </div>
 
@@ -1368,7 +1428,7 @@ $('bHero').onclick=()=>openCreate('edit');
 let resetArm=0;
 $('bReset').onclick=()=>{if(Date.now()-resetArm<3000){try{localStorage.removeItem(SAVE);}catch(e){}$('menu').hidden=true;resetArm=0;$('bReset').textContent='Recomeçar do zero';refreshStart();openCreate('new');}else{resetArm=Date.now();$('bReset').textContent='Toque de novo para confirmar';setTimeout(()=>{$('bReset').textContent='Recomeçar do zero';},3000);}};
 function toggleMenu(force){const m=$('menu');m.hidden=force===undefined?!m.hidden:!force;if(!m.hidden)save();}
-const running=()=>$('start').hidden&&$('menu').hidden&&$('bag').hidden&&$('create').hidden&&$('shop').hidden&&$('attr').hidden&&$('beast').hidden&&$('backup').hidden&&$('bank').hidden&&$('manual').hidden&&$('r10').hidden;
+const running=()=>$('start').hidden&&$('menu').hidden&&$('bag').hidden&&$('create').hidden&&$('shop').hidden&&$('attr').hidden&&$('beast').hidden&&$('backup').hidden&&$('bank').hidden&&$('manual').hidden&&$('r10').hidden&&$('cloud').hidden&&$('chat').hidden&&$('arena').hidden;
 
 /* ---------- missões ---------- */
 function nearest(list){let best=null,bd=1e9;for(const o of list){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<bd){bd=d;best=o;}}return best;}
@@ -2371,7 +2431,7 @@ function drawEnemyCore(e){
 /* ---------- salvar / carregar ---------- */
 const SAVE='lanternas-arvoredo-v1';
 function serialize(){const o=JSON.parse(JSON.stringify(P));o.clock=clock;o.sky={raining:sky.raining,t:sky.t};return o;}
-function save(){if(!P||!$('start').hidden||!$('create').hidden)return;try{localStorage.setItem(SAVE,JSON.stringify(serialize()));}catch(e){}}
+function save(){if(!P||!$('start').hidden||!$('create').hidden)return;try{localStorage.setItem(SAVE,JSON.stringify(serialize()));clMarkLocal();}catch(e){}}
 function loadSave(){try{const t=localStorage.getItem(SAVE);return t?JSON.parse(t):null;}catch(e){return null;}}
 function startWith(data){
   P=Object.assign(freshState(),data||{});
@@ -3037,7 +3097,7 @@ async function mpFinish(){const o=await unpackSig($('mpIn').value);if(!o||o.t!==
   try{await mp.pc.setRemoteDescription({type:'answer',sdp:o.sdp});mp.state='linking';mp.err='';}catch(e){mp.err='Não consegui usar esse código. Comecem de novo.';}renderR10();}
 function mpPanel(){const st=mp.state;let h=`<p class="mnP">Dois celulares na <b>mesma rede Wi-Fi</b> jogam juntos no mesmo mapa. Não precisa de servidor: os dois trocam um código, pelo WhatsApp por exemplo.</p>`;
   if(mp.err)h+=`<p class="mnP" style="color:#ff8a7a">${mp.err}</p>`;
-  if(st==='on')return h+`<p class="mnP" style="color:#7cf07a">Conectado com ${mp.mate?mp.mate.name:'o outro jogador'}. Vocês se veem no mapa, os monstros por perto são os mesmos e os dois ganham experiência quando derrotam um monstro juntos.</p><button class="btn ghost" data-r="mpStop">Desconectar</button>`;
+  if(st==='on')return h+`<p class="mnP" style="color:#7cf07a">Conectado com ${mp.mate?mp.mate.name:'o outro jogador'}. Vocês se veem no mapa, os monstros por perto são os mesmos e os dois ganham experiência quando derrotam um monstro juntos. Missões, itens e conquistas contam só para quem deu o golpe final, e cada um continua com o seu próprio jogo salvo.</p><button class="btn ghost" data-r="mpStop">Desconectar</button>`;
   if(st==='off')return h+`<div class="secT">Quem cria a sala</div><button class="btn" data-r="mpHost">Criar sala</button><div class="secT">Quem entra</div><p class="mnP">Cole o código de convite que recebeu:</p><textarea id="mpIn" class="mpTx" rows="3" placeholder="Cole aqui o código que começa com LAN"></textarea><button class="btn ghost" data-r="mpJoin">Entrar na sala</button>`
     +`<p class="mnP" style="color:var(--muted)">Limites: só funciona com os dois na mesma rede Wi-Fi, e a masmorra continua sendo de cada um. Cada um guarda o próprio progresso no seu aparelho.</p>`;
   if(st==='making')return h+'<p class="mnP">Preparando o código...</p>';
@@ -3060,7 +3120,9 @@ function mpRecv(m){if(m.t==='p'){let a=mp.mate;if(!a)a=mp.mate={x:m.x,y:m.y,age:
       if(mp.host&&Math.hypot(e.x-P.x,e.y-P.y)<170)continue;
       if(dd){if(!e.dead){e.dead=true;e.resp=18+R()*8;if(e._mh&&time-e._mh<6){const xp=Math.round(e.xp*0.6);addXp(xp);float(e.x,e.y-24,'+'+xp+' XP','#e3c14a');}}continue;}
       if(e.dead){setupEnemy(e);}e.x=x;e.y=y;e.max=mx;e.hp=Math.min(e.hp,hp);if(hp>e.hp+1)e.hp=hp;}}
-  else if(m.t==='h'){const e=enemies.find(o=>o.sid===m.sid);if(!e||e.dead||dg.on)return;e.hp-=m.d;e.hit=0.18;float(e.x,e.y-EH[e.type],String(m.d),'#9fe0ff');if(e.hp<=0)killEnemy(e);}
+  else if(m.t==='h'){const e=enemies.find(o=>o.sid===m.sid);if(!e||e.dead||dg.on)return;e.hp-=m.d;e.hit=0.18;float(e.x,e.y-EH[e.type],String(m.d),'#9fe0ff');
+    // golpe final do outro jogador: o monstro some aqui, mas missões, itens e conquistas contam só para quem derrotou; quem ajudou leva parte da experiência
+    if(e.hp<=0){e.hp=0;e.dead=true;e.resp=18+R()*8;if(e._mh&&time-e._mh<6){const xp=Math.round(e.xp*0.6);addXp(xp);float(e.x,e.y-24,'+'+xp+' XP','#e3c14a');}}}
   else if(m.t==='hi'){toast('O outro jogador entrou no seu mundo.',false,'#9fe0ff');}}
 function mpHit(e,d){if(!mpIn()||!e.sid||dg.on||r10Chain)return;e._mh=time;mpSend({t:'h',sid:e.sid,d:Math.round(d)});}
 function drawMate(){const m=mp.mate;if(!m||!m.lookOk)return;const fr=m.mv?Math.floor(time*9)%4:0,x=Math.round(m.x),y=Math.round(m.y);
@@ -3103,7 +3165,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=13,GAME_VER_TX='Versão 13';
+const GAME_VER=14,GAME_VER_TX='Versão 14';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -3186,7 +3248,7 @@ window.__lanNewVer=function(){if(document.getElementById('updBar'))return;if(!$(
 verInit();
 /* ---- ciclo ---- */
 let r11T=0,r11Aura=0;
-function r11Update(dt){if(P.lvl>(P.lvMax||0))P.lvMax=P.lvl;elUpdate(dt);elUI();
+function r11Update(dt){if(P.lvl>(P.lvMax||0))P.lvMax=P.lvl;elUpdate(dt);elUI();r12Update(dt);
   r11T-=dt;if(r11T<=0){r11T=1;const c=lpCur();if(c&&c.open&&lpStage(c)===2&&!lpBoss()&&!dg.on&&regionAt(P.x,P.y)==='santuario')lpSpawn(c);}
   if(perfN()>=8){r11Aura-=dt;if(r11Aura<=0){r11Aura=0.14;parts.push({x:P.x+ri(-9,9),y:P.y-ri(0,18),vx:ri(-8,8),vy:-ri(14,34),life:0.8,col:R()<0.5?'#ffe08a':'#fff8d0'});}}}
 function r11Start(){if(!P.diff||!DIFF[P.diff])P.diff='n';if(!P.lp||typeof P.lp!=='object')P.lp={n:0,k:0};P.lvMax=Math.max(P.lvMax||0,P.lvl);
@@ -3273,6 +3335,172 @@ const fragTx=v=>[v.g?v.g+(v.g>1?' joias':' joia'):'',v.s?v.s+(v.s>1?' pedras':' 
 function fragDo(it){const v=fragVal(it);P.gems+=v.g;P.stones=(P.stones||0)+v.s;P.bag=P.bag.filter(i=>i!==it);sfx('gem');
   for(let i=0;i<18;i++)parts.push({x:P.x+ri(-8,8),y:P.y-ri(2,18),vx:ri(-30,30),vy:-ri(20,60),life:0.7,col:i%2?'#4fd0e8':'#ffe68a'});return v;}
 
+/* ================= rodada 12: conta online (Firebase) ================= */
+// O jogo continua salvando no aparelho. Com a conta ligada, o mesmo progresso também vai para saves/{uid} no Firestore.
+const FB_VER='10.12.2',SAVE_T=SAVE+'-t',CL_LINK='lanternas-nuvem-uid',CL_EVERY=120;
+let fb=null,fbAuth=null,fbDb=null,clUser=null,clState='off',clMsgTx='',clBusy=false,clDirty=false,clTimer=0,clLast=0,clPick=null,clReady=false,clChecked='',clKey='';
+function fbCfg(){const c=window.LANTERNAS_FIREBASE_CONFIG;return c&&typeof c==='object'&&c.apiKey&&c.projectId&&!/COLE|EXEMPLO|SEU_/i.test(c.apiKey+c.projectId)?c:null;}
+const clLinked=()=>{try{return localStorage.getItem(CL_LINK)||'';}catch(e){return'';}};
+function clSetLink(uid){try{if(uid)localStorage.setItem(CL_LINK,uid);else localStorage.removeItem(CL_LINK);}catch(e){}}
+const localT=()=>{try{return+localStorage.getItem(SAVE_T)||0;}catch(e){return 0;}};
+function clMarkLocal(){try{localStorage.setItem(SAVE_T,String(Date.now()));}catch(e){}clDirty=true;}
+const clHM=t=>{if(!t)return'data desconhecida';const d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});};
+const clSum=o=>o?`${o.name||'Aventureiro'}, ${(CLS[o.cls]||CLS.guerreiro).name} nível ${o.lvl||1}`:'';
+function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=false;s.onload=ok;s.onerror=()=>no(new Error('script'));document.head.appendChild(s);});}
+async function fbLoad(){if(fb)return fb;const cfg=fbCfg();if(!cfg)return null;
+  if(!(window.firebase&&window.firebase.initializeApp)){const b='https://www.gstatic.com/firebasejs/'+FB_VER+'/';await loadJs(b+'firebase-app-compat.js');await loadJs(b+'firebase-auth-compat.js');await loadJs(b+'firebase-firestore-compat.js');}
+  const f=window.firebase;const app=f.apps&&f.apps.length?f.app():f.initializeApp(cfg);fbAuth=f.auth();fbDb=f.firestore();fb=f;return f;}
+function clErr(e){const c=(e&&e.code)||'';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return'E-mail ou senha não conferem.';
+  if(/email-already-in-use/.test(c))return'Esse e-mail já tem conta. Use Entrar.';
+  if(/weak-password/.test(c))return'A senha precisa ter pelo menos 6 caracteres.';
+  if(/invalid-email|missing-email/.test(c))return'Esse e-mail não parece certo. Confira e tente de novo.';
+  if(/missing-password/.test(c))return'Digite a senha.';
+  if(/network-request-failed|unavailable/.test(c))return'Sem internet agora. O jogo continua salvando neste aparelho.';
+  if(/popup-closed|cancelled-popup/.test(c))return'A janela do Google foi fechada antes de terminar.';
+  if(/popup-blocked|operation-not-supported/.test(c))return'O aparelho bloqueou a janela do Google. Tente de novo ou entre com e-mail e senha.';
+  if(/unauthorized-domain/.test(c))return'Este endereço do jogo ainda não está liberado no Firebase (Authentication, Configurações, Domínios autorizados).';
+  if(/operation-not-allowed/.test(c))return'Esse jeito de entrar ainda não está ativado no Firebase (Authentication, Método de login).';
+  if(/too-many-requests/.test(c))return'Muitas tentativas seguidas. Espere um pouco e tente de novo.';
+  if(/permission-denied/.test(c))return'O Firebase recusou o acesso ao jogo salvo. Confira as regras do Firestore.';
+  return'Não deu certo agora. Tente de novo em instantes.';}
+const clDoc=()=>fbDb.collection('saves').doc(clUser.uid);
+async function clPull(){const s=await clDoc().get();if(!s.exists)return null;const v=s.data()||{};let d=null;try{d=JSON.parse(v.d);}catch(e){}return d&&typeof d==='object'&&typeof d.lvl==='number'?{d,t:+v.t||0}:null;}
+function curData(){if(P&&$('start').hidden&&$('create').hidden)return serialize();return loadSave();}
+async function clPush(force){if(!clUser||!clReady||clBusy)return false;if(!force&&!clDirty)return true;const o=curData();if(!o)return false;
+  const s=JSON.stringify(o),key=JSON.stringify(Object.assign({},o,{clock:0,sky:0}));if(!force&&key===clKey){clDirty=false;return true;}if(s.length>900000){clMsgTx='O jogo salvo ficou grande demais para a nuvem.';clRender();return false;}
+  clBusy=true;clDirty=false;const t=Date.now();
+  try{await clDoc().set({d:s,t,n:String(o.name||''),l:o.lvl||1,c:String(o.cls||''),v:GAME_VER});clLast=t;clKey=key;try{localStorage.setItem(SAVE_T,String(t));}catch(e){}clState='on';clMsgTx='';profPush(false);}
+  catch(e){clDirty=true;clMsgTx=clErr(e);}finally{clBusy=false;clRender();}return!clDirty;}
+function useData(o,t){try{localStorage.setItem(SAVE,JSON.stringify(o));localStorage.setItem(SAVE_T,String(t||Date.now()));}catch(e){}
+  if(P&&$('start').hidden&&$('create').hidden){startWith(o);toast(`Personagem da conta carregado: ${P.name}, nível ${P.lvl}.`,true);}else refreshStart();}
+// ao entrar: decide entre o que está no aparelho e o que está na conta
+async function clSync(){if(!clUser)return;const uid=clUser.uid;clReady=false;clPick=null;clState='busy';clMsgTx='Conferindo o jogo salvo na sua conta...';clRender();
+  let cl;try{cl=await clPull();}catch(e){clState='err';clMsgTx=clErr(e);clRender();return;}
+  if(!clUser||clUser.uid!==uid)return;
+  const lo=curData(),lt=localT(),linked=clLinked()===uid;clChecked=uid;
+  if(!cl&&!lo){clSetLink(uid);clReady=true;clState='on';clMsgTx='Conta pronta. Seu próximo herói já vai salvar nela também.';clRender();return;}
+  if(!cl){clPick={k:'up',lo};clState='pick';clMsgTx='';clRender();clOpen();return;}
+  if(!lo){clSetLink(uid);clReady=true;useData(cl.d,cl.t);clLast=cl.t;clState='on';clMsgTx='Seu herói da conta foi carregado neste aparelho.';clRender();return;}
+  if(JSON.stringify(lo)===JSON.stringify(cl.d)||(linked&&lt>=cl.t)){clSetLink(uid);clReady=true;clLast=cl.t;clState='on';clMsgTx='';clDirty=lt>cl.t;clRender();if(clDirty)clPush();return;}
+  clPick={k:'both',lo,lt,cl:cl.d,ct:cl.t};clState='pick';clMsgTx='';clRender();clOpen();}
+async function clChoose(k){const p=clPick;if(!p||!clUser)return;clPick=null;clSetLink(clUser.uid);clReady=true;
+  if(k==='cloud'){useData(p.cl,p.ct);clLast=p.ct;clState='on';clMsgTx='Pronto: você está jogando com o herói da conta.';clDirty=false;clRender();}
+  else if(k==='local'){clMsgTx='Subindo o herói deste aparelho...';clRender();const ok=await clPush(true);if(ok)clMsgTx='Pronto: o herói deste aparelho foi salvo na conta.';clRender();}
+  else{clReady=false;clSetLink('');clState='paused';clMsgTx='Tudo bem. Por enquanto este aparelho não salva na conta. Toque em Salvar na conta quando quiser.';clRender();}}
+async function clStart(){const cfg=fbCfg();if(!cfg){clState='off';clRender();return;}
+  clState='load';clRender();
+  try{await fbLoad();}catch(e){clState='err';clMsgTx='Não consegui ligar a conta online agora (sem internet?). O jogo continua salvando neste aparelho.';clRender();return;}
+  fbAuth.onAuthStateChanged(u=>{clUser=u||null;clReady=false;clPick=null;
+    if(u){clSync();}else{clState='out';clRender();}});}
+// botões da tela de conta
+async function clAct(a){if(clBusy&&a!=='close')return;const em=($('clEmail').value||'').trim(),pw=$('clPass').value||'';
+  if(a==='close'){$('cloud').hidden=true;return;}
+  if(!fb){if(fbCfg()){clMsgTx='Ligando a conta online...';clRender();await clStart();}else{clRender();return;}if(!fb)return;}
+  try{clBusy=true;
+    if(a==='google'){clMsgTx='Abrindo o Google...';clRender();const pr=new fb.auth.GoogleAuthProvider();await fbAuth.signInWithPopup(pr);}
+    else if(a==='in'){clMsgTx='Entrando...';clRender();await fbAuth.signInWithEmailAndPassword(em,pw);}
+    else if(a==='new'){clMsgTx='Criando sua conta...';clRender();await fbAuth.createUserWithEmailAndPassword(em,pw);}
+    else if(a==='reset'){if(!em){clMsgTx='Digite seu e-mail no campo acima e toque de novo.';return;}await fbAuth.sendPasswordResetEmail(em);clMsgTx='Mandei um e-mail para '+em+' com o link para trocar a senha.';}
+    else if(a==='save'){clBusy=false;if(!clReady){clReady=true;clSetLink(clUser.uid);}clMsgTx='Salvando...';clRender();const ok=await clPush(true);if(ok)clMsgTx='Salvo na conta agora.';return;}
+    else if(a==='out'){clBusy=false;await clPush(false);chatClose();arClose();await fbAuth.signOut();profKey='';clMsgTx='Você saiu da conta. O jogo continua salvo neste aparelho.';}
+    $('clPass').value='';}
+  catch(e){clMsgTx=clErr(e);}finally{clBusy=false;clRender();}}
+function clOpen(){$('menu').hidden=true;$('cloud').hidden=false;clRender();}
+function clRender(){const w=$('cloud');if(!w)return;const cfg=fbCfg(),u=clUser;
+  const show=(id,on)=>{const e=$(id);if(e)e.hidden=!on;};
+  let st;if(!cfg)st='A conta online ainda não foi ligada nesta cópia do jogo. Por enquanto ele salva só neste aparelho.';
+  else if(clState==='load')st='Ligando a conta online...';
+  else if(!u)st=clState==='err'?'':'Entre para guardar seu herói na sua conta e continuar de qualquer aparelho.';
+  else st='Conectado como '+(u.email||u.displayName||'sua conta')+'.'+(clReady&&clLast?' Salvo na conta em '+clHM(clLast)+'.':'');
+  $('clSt').textContent=st;$('clMsg').textContent=clMsgTx;$('clMsg').hidden=!clMsgTx;
+  const p=clPick;show('clPick',!!p);
+  if(p){if(p.k==='up'){$('clPickTx').textContent=`Sua conta ainda não tem herói salvo. Quer subir ${clSum(p.lo)}, que está neste aparelho?`;$('clUseL').textContent='Subir este herói para a conta';$('clUseC').hidden=true;$('clLater').textContent='Agora não';}
+    else{const cNew=p.ct>=p.lt;$('clPickTx').textContent='Achei um herói neste aparelho e outro na conta. Qual você quer usar? O outro será substituído.';
+      $('clUseC').hidden=false;$('clUseC').textContent=`Da conta: ${clSum(p.cl)} · salvo ${clHM(p.ct)}${cNew?' (mais recente)':''}`;
+      $('clUseL').textContent=`Deste aparelho: ${clSum(p.lo)} · salvo ${clHM(p.lt)}${cNew?'':' (mais recente)'}`;
+      $('clUseC').classList.toggle('ghost',!cNew);$('clUseL').classList.toggle('ghost',cNew);$('clLater').textContent='Decidir depois';}}
+  show('clIn',!!cfg&&!!fb&&!u);show('clOut',!!u&&!p);show('clOffTx',!cfg);
+  $('clSave').textContent=clReady?'Salvar na conta agora':'Salvar na conta';
+  const b=$('bMCloud'),s=$('bSCloud');const lb=u?'Conta online: conectado':'Conta online: entrar';if(b)b.textContent=lb;if(s){s.textContent=lb;s.hidden=!cfg;}}
+function r12Update(dt){if(!clUser||!clReady)return;clTimer+=dt;if(clTimer>=CL_EVERY){clTimer=0;if(clDirty)clPush();}}
+function r12Init(){
+  $('bMCloud').onclick=()=>clOpen();$('bSCloud').onclick=()=>{audio();clOpen();};
+  $('cloud').addEventListener('click',e=>{const t=e.target.closest('[data-cl]');if(!t)return;const a=t.dataset.cl;
+    if(a==='cloud'||a==='local'||a==='later')clChoose(a);else clAct(a);});
+  $('clPass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clAct('in');}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&clDirty)clPush();});
+  clRender();clStart();}
+/* ---- online: ficha pública, chat e arena ---- */
+// Cada jogador só grava o que é seu: saves/{uid} (privado), profiles/{uid} (ficha pública), chat (mensagens com o próprio uid).
+const AR_DAY=10,AR_K=32,PROF_GAP=300,CHAT_N=30,CHAT_GAP=5;
+let profKey='',profT=0,chatUnsub=null,chatMsgs=[],chatLastSend=0,chatErr='',arList=null,arErr='',arFight=null,arAnim=null;
+const nowMs=()=>Date.now();
+const tsMs=v=>v&&typeof v.toMillis==='function'?v.toMillis():(typeof v==='number'?v:0);
+const serverT=()=>fb.firestore.FieldValue.serverTimestamp();
+const todayK=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function arSt(){if(!P)return null;const a=P.arena=P.arena&&typeof P.arena==='object'?P.arena:{};if(typeof a.rt!=='number')a.rt=1000;a.w=a.w||0;a.lo=a.lo||0;if(a.d!==todayK()){a.d=todayK();a.n=0;}return a;}
+function pvpStats(){const g=gear();return{hp:Math.round(maxHp()),at:Math.round(dmgBase()),df:Math.min(60,Math.round(g.def||0)),cr:Math.round(critCh()),cm:+critMul().toFixed(2),dg:Math.min(50,Math.round(dodgeCh())),sp:+atkSpdMul().toFixed(2),lc:Math.round(leechP()),ar:C().armor};}
+function profData(){const a=arSt();return{n:String(P.name||'Aventureiro').slice(0,20),c:P.cls,l:P.lvl,pw:heroPow(),rt:a.rt,w:a.w,lo:a.lo,st:pvpStats(),t:serverT(),v:GAME_VER};}
+async function profPush(force){if(!clUser||!clReady||!P||!$('start').hidden)return;const d=profData(),k=JSON.stringify([d.n,d.c,d.l,Math.round(d.pw/50),d.rt,d.w,d.lo]);
+  if(!force&&(k===profKey||nowMs()-profT<PROF_GAP*1000))return;
+  try{await fbDb.collection('profiles').doc(clUser.uid).set(d);profKey=k;profT=nowMs();}catch(e){arErr=clErr(e);}}
+const onlineCheck=()=>{if(!fbCfg()){toast('O jogo online ainda não foi ligado nesta cópia do jogo.');return false;}if(!clUser){toast('Entre na sua conta para usar o online.');clOpen();return false;}return true;};
+const escH=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* chat */
+function chatOpen(){if(!onlineCheck())return;$('menu').hidden=true;$('chat').hidden=false;chatErr='';chatRender();
+  if(!chatUnsub){chatUnsub=fbDb.collection('chat').orderBy('t','desc').limit(CHAT_N).onSnapshot(q=>{chatMsgs=q.docs.map(d=>Object.assign({id:d.id},d.data())).reverse();chatRender();},e=>{chatErr=clErr(e);chatRender();});}}
+function chatClose(){$('chat').hidden=true;if(chatUnsub){try{chatUnsub();}catch(e){}chatUnsub=null;}}
+async function chatSend(){const inp=$('chIn'),x=(inp.value||'').replace(/\s+/g,' ').trim().slice(0,140);if(!x||!clUser)return;
+  const wait=CHAT_GAP-(nowMs()-chatLastSend)/1000;if(wait>0){chatErr='Espere '+Math.ceil(wait)+' s para mandar outra mensagem.';chatRender();return;}
+  chatLastSend=nowMs();inp.value='';chatErr='';
+  try{const b=fbDb.batch(),uid=clUser.uid;b.set(fbDb.collection('chatRate').doc(uid),{t:serverT()});b.set(fbDb.collection('chat').doc(),{u:uid,n:String((P&&P.name)||'Aventureiro').slice(0,20),x,t:serverT()});await b.commit();}
+  catch(e){chatErr=/permission/.test((e&&e.code)||'')?'Mensagem não enviada: espere alguns segundos entre uma e outra.':clErr(e);inp.value=x;}chatRender();}
+function chatRender(){const w=$('chat');if(!w||w.hidden)return;const me=clUser&&clUser.uid,box=$('chList');
+  box.innerHTML=chatMsgs.length?chatMsgs.map(m=>{const t=tsMs(m.t);return`<div class="chM${m.u===me?' me':''}"><b>${escH(m.n)}</b><span>${t?new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'agora'}</span><p>${escH(m.x)}</p></div>`;}).join(''):'<p class="hint">Nenhuma mensagem ainda. Diga oi!</p>';
+  box.scrollTop=box.scrollHeight;$('chErr').textContent=chatErr;$('chErr').hidden=!chatErr;}
+/* arena */
+async function arOpen(){if(!onlineCheck())return;if(!P||!$('start').hidden){toast('Comece o jogo com o seu herói para entrar na arena.');return;}
+  $('menu').hidden=true;$('arena').hidden=false;arFight=null;arList=null;arErr='';arRender();await profPush(true);
+  try{const q=await fbDb.collection('profiles').orderBy('rt','desc').limit(25).get();arList=q.docs.filter(d=>d.id!==clUser.uid).map(d=>Object.assign({id:d.id},d.data())).filter(o=>o.st&&o.st.hp>0);}
+  catch(e){arErr=clErr(e);arList=[];}arRender();}
+function arClose(){$('arena').hidden=true;if(arAnim){clearInterval(arAnim);arAnim=null;}}
+const arReward=()=>({gold:200+P.lvl*20,gems:(arSt().w%3===0)?1:0});
+function arSim(A,B){// luta por turnos: cada lado ataca no seu ritmo; vida x3 para a luta durar
+  const f=[{s:A,hp:A.hp*3,mx:A.hp*3,nx:0},{s:B,hp:B.hp*3,mx:B.hp*3,nx:0.05}],ev=[];let t=0;
+  for(let i=0;i<400&&f[0].hp>0&&f[1].hp>0;i++){const k=f[0].nx<=f[1].nx?0:1,a=f[k],d=f[1-k];t=a.nx;a.nx+=Math.max(0.3,a.s.sp||1)*0.9;
+    if(R()*100<Math.min(50,d.s.dg||0)){ev.push({k,miss:1,h:[f[0].hp,f[1].hp]});continue;}
+    const cr=R()*100<(a.s.cr||0);let dm=a.s.at*(0.9+R()*0.2)*(cr?(a.s.cm||1.5):1)*(d.s.ar||1)*(1-Math.min(60,d.s.df||0)/100);dm=Math.max(1,Math.round(dm));
+    d.hp=Math.max(0,d.hp-dm);if(a.s.lc)a.hp=Math.min(a.mx,a.hp+dm*a.s.lc/100);ev.push({k,dm,cr,h:[Math.round(f[0].hp),Math.round(f[1].hp)]});if(t>90)break;}
+  const win=f[1].hp<=0?true:f[0].hp<=0?false:f[0].hp/f[0].mx>=f[1].hp/f[1].mx;return{ev,win,mx:[f[0].mx,f[1].mx]};}
+function arChallenge(id){const o=arList&&arList.find(x=>x.id===id),a=arSt();if(!o||arFight)return;
+  if(a.n>=AR_DAY){arErr=`Você já fez as ${AR_DAY} lutas de hoje. A arena libera de novo amanhã.`;arRender();return;}
+  const me=pvpStats(),r=arSim(me,o.st),E=1/(1+Math.pow(10,((o.rt||1000)-a.rt)/400)),d=r.win?Math.round(AR_K*(1-E)):-Math.round(AR_K*E);
+  a.n++;a.rt=Math.max(0,a.rt+d);if(r.win)a.w++;else a.lo++;let rw=null;if(r.win){rw=arReward();P.gold+=rw.gold;P.gems+=rw.gems;}
+  save();profPush(true);arFight={o,r,d,rw,i:0,me:{n:P.name,c:P.cls,l:P.lvl}};sfx('magic');arRender();
+  if(arAnim)clearInterval(arAnim);const step=Math.max(1,Math.ceil(r.ev.length/30));arAnim=setInterval(()=>{if(!arFight){clearInterval(arAnim);arAnim=null;return;}arFight.i=Math.min(r.ev.length,arFight.i+step);arRender();
+    if(arFight.i>=r.ev.length){clearInterval(arAnim);arAnim=null;sfx(r.win?'quest':'fail');}},110);}
+function arRender(){const w=$('arena');if(!w||w.hidden||!P)return;const a=arSt(),b=$('arBody');let h='';
+  h+=`<div class="arMe"><b>${escH(P.name)}</b> · ${CLS[P.cls].name} nível ${P.lvl}<br>Pontos de arena <b>${a.rt}</b> · ${a.w} ${a.w===1?'vitória':'vitórias'} · ${a.lo} ${a.lo===1?'derrota':'derrotas'} · lutas hoje ${a.n} de ${AR_DAY}</div>`;
+  if(arErr)h+=`<p class="clMsg">${escH(arErr)}</p>`;
+  if(arFight){const F=arFight,r=F.r,e=r.ev[Math.max(0,F.i-1)],hp=e?e.h:[r.mx[0],r.mx[1]],done=F.i>=r.ev.length;
+    const bar=(n,x,mx,c)=>`<div class="arF"><span>${escH(n)}</span><div class="arBar"><i style="width:${Math.max(0,Math.round(x/mx*100))}%;background:${c}"></i></div></div>`;
+    h+=`<div class="secT">Luta contra ${escH(F.o.n)}</div>`+bar(P.name,hp[0],r.mx[0],'#7cf07a')+bar(F.o.n,hp[1],r.mx[1],'#ff8a7a');
+    const last=r.ev.slice(Math.max(0,F.i-4),F.i).map(x=>`<li>${x.k?escH(F.o.n):'Você'} ${x.miss?'errou (esquiva)':'tirou '+fmtN(x.dm)+(x.cr?' com crítico':'')}</li>`).join('');h+=`<ul class="arLog">${last}</ul>`;
+    if(done)h+=`<p class="clMsg" style="color:${r.win?'#7cf07a':'#ff8a7a'}">${r.win?'Vitória!':'Derrota.'} ${F.d>=0?'+':''}${F.d} pontos de arena${F.rw?` · +${fmtN(F.rw.gold)} ouro${F.rw.gems?' · +1 joia':''}`:''}.</p><button class="btn" data-ar="back">Voltar para a lista</button>`;
+    else h+=`<button class="btn ghost" data-ar="skip">Ver resultado</button>`;}
+  else if(!arList)h+='<p class="hint">Procurando adversários...</p>';
+  else if(!arList.length)h+='<p class="hint">Ainda não há outros jogadores na arena. Chame um amigo para entrar na conta online!</p>';
+  else{h+='<div class="secT">Adversários</div>'+arList.map(o=>{const on=nowMs()-tsMs(o.t)<15*60*1000;return`<div class="arRow"><div><b>${escH(o.n)}</b>${on?' <i class="arOn" title="Jogando agora"></i>':''}<small>${(CLS[o.c]||CLS.guerreiro).name} nível ${o.l} · poder ${fmtN(o.pw||0)} · ${o.rt||1000} pontos</small></div><button class="btn ghost" data-ar="f" data-id="${escH(o.id)}">Desafiar</button></div>`;}).join('');}
+  b.innerHTML=h;}
+function r12Online(){
+  $('bMChat').onclick=()=>chatOpen();$('bMArena').onclick=()=>arOpen();
+  $('chSend').onclick=()=>chatSend();$('chIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatSend();}});$('chClose').onclick=()=>chatClose();
+  $('arClose').onclick=()=>arClose();
+  $('arBody').addEventListener('click',e=>{const t=e.target.closest('[data-ar]');if(!t)return;const a=t.dataset.ar;
+    if(a==='f')arChallenge(t.dataset.id);else if(a==='skip'&&arFight){arFight.i=arFight.r.ev.length;arRender();}else if(a==='back'){arFight=null;arErr='';arRender();}});}
+setTimeout(()=>{r12Init();r12Online();},0);
+
 /* ---------- manual do jogo: montado a partir dos dados do próprio jogo, então fica sempre atualizado ---------- */
 const MNT=[['inicio','Começo'],['classes','Classes'],['niveis','Níveis'],['itens','Equipamentos'],['loja','Loja'],['monstros','Monstros'],['regioes','Regiões'],['masmorra','Masmorra'],['missoes','Missões'],['evolucao','Árvore e renascer'],['lenda','Nível alto e lenda'],['colecao','Mascotes e conquistas'],['junto','Jogar junto']];
 let mnTab='inicio';
@@ -3292,6 +3520,8 @@ function mnInicio(){
   +mnP('O dia, a noite e a chuva mudam os monstros: morcegos só saem à noite e gosmas azuis só aparecem com chuva.')
   +mnP('Um ponto de exclamação (!) em cima de um morador quer dizer que ele tem algo para você. Um ponto de interrogação (?) quer dizer que você já pode entregar o que ele pediu.')
   +mnP('A seta dourada na tela aponta para a missão que você está seguindo. Quando houver mais de uma, toque na setinha do quadro de missão para trocar qual seguir.')
+  +mnH('Conta online')+mnP('Na tela inicial ou no Menu, toque em Conta online. Dá para entrar com a conta Google ou com e-mail e senha (toque em Criar conta na primeira vez). Conectado, o herói também fica guardado na sua conta a cada dois minutos e quando você fecha ou pausa o jogo, e você continua de outro celular ou do computador. Se o aparelho e a conta tiverem heróis diferentes, o jogo pergunta qual usar e mostra qual é o mais recente. Para sair, abra Conta online e toque em Sair da conta. Sem internet, o jogo segue salvando no aparelho.')
+  +mnH('Chat e arena')+mnP('Com a conta conectada, o Menu mostra o Chat online, onde aparecem as últimas 30 mensagens de todos os jogadores (uma mensagem a cada 5 segundos), e a Arena (PvP). Na arena você desafia o herói salvo de outro jogador, do jeito que ele está equipado, e a luta acontece sozinha. São 10 lutas por dia. Vitória dá ouro e pontos de arena, e a cada 3 vitórias vem uma joia; derrota tira pontos. Cada jogador tem o seu próprio jogo salvo, missões e placar: uma luta só muda o seu placar, nunca o do adversário.')
   +mnP('No menu você também encontra o Bestiário (os monstros que você já enfrentou) e o Backup do personagem (um código para guardar seu progresso).');}
 function mnClasses(){
   let h=mnP('Escolha a classe ao criar o herói. Dá para trocar depois em Menu, Mudar herói, sem perder o nível.');
@@ -3407,7 +3637,7 @@ function mnJunto(){return mnP('Dois celulares na mesma rede Wi-Fi podem jogar ju
 
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
-window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
+window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
   get P(){return P;},get enemies(){return enemies;},get pickups(){return pickups;},get dlg(){return dlg;},sky,
   talk,update,attack,skill,advance,quests,questInfo,openBag,closeBag,openShop,closeShop,buy,useCons,bagAction,makeItem,itemName,gear,maxHp,maxMp,dmgBase,isNight,isRain,
   setClock(v){clock=v;},setRain(on){sky.raining=on;sky.rain=on?1:0;sky.t=60;},select(k){selKey=k;renderBag();},save,startWith,serialize};
@@ -3416,7 +3646,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='f2290232';
+  var PAGE_VER='cd9a69e3';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
