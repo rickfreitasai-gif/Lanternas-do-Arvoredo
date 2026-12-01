@@ -360,6 +360,30 @@ body{font-weight:700;letter-spacing:.01em;}
 #clIn>.btn,#clOut .btn,#clPick .btn{display:block;width:100%;margin:6px 0;}
 #backup textarea{width:100%;box-sizing:border-box;background:#121624;color:var(--text);border:1px solid #2c3550;border-radius:6px;padding:7px;font:12px monospace;resize:vertical;word-break:break-all;}
 @media (hover:hover) and (pointer:fine){#joy,#joyZone{display:none}}
+#onRow .ibtn{position:relative;}
+#bPvp b{position:absolute;right:-6px;bottom:-6px;font:700 10px var(--font);line-height:13px;background:#a8281e;color:#fff;border-radius:6px;padding:0 3px;box-shadow:0 0 0 1px #000;}
+#bPvp b:empty{display:none;}
+#bPvp.on{border-color:#ffb070;box-shadow:0 0 0 2px rgba(255,150,80,.35);}
+#bPvp.on b{background:#c86a1e;}
+#bPvp.pk{border-color:#ff5a4a;box-shadow:0 0 0 2px rgba(255,80,60,.45);}
+#chatDot{position:absolute;right:-4px;top:-4px;width:11px;height:11px;border-radius:50%;background:#5ad06a;box-shadow:0 0 0 2px #000;}
+#chatDock{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:140px;width:min(320px,calc(100vw - 20px));box-sizing:border-box;background:rgba(20,24,38,.94);border:2px solid var(--brass-dim);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;z-index:6;}
+#chatDock .cdHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 15px var(--font);color:var(--brass,#f5c542);}
+.cdList{max-height:min(150px,26vh);overflow-y:auto;font:14px var(--font);color:var(--text);}
+.cdM{padding:2px 0;line-height:1.35;word-break:break-word;}
+.cdM b{color:#9fd8ff;}
+.cdM.me b{color:#ffe08a;}
+.cdM.gm b{color:#ffe08a;text-shadow:0 0 4px rgba(255,220,120,.5);}
+.cdDel{margin-left:6px;font:12px var(--font);background:none;border:1px solid #6a3030;color:#ff9a8a;border-radius:4px;padding:0 5px;}
+.cdErr{margin:0;color:#ffb070;font-size:13px;}
+#chatDock .chRow{margin:0;}
+#chatDock input{flex:1;min-width:0;box-sizing:border-box;background:#121624;color:var(--text);border:1px solid #2c3550;border-radius:6px;padding:8px;font:16px var(--font);}
+#chatDock .chRow .btn{padding-inline:12px;}
+.gmRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #2c3550;}
+.gmRow small{display:block;color:var(--muted);font-size:13px;}
+.gmRow span{display:flex;gap:4px;flex-shrink:0;}
+#backup.fromStart{z-index:40;}
+#backup.fromStart #bkOut,#backup.fromStart #bkCopy,#backup.fromStart label[for=bkOut]{display:none;}
 </style>
 </head>
 <body>
@@ -391,6 +415,11 @@ body{font-weight:700;letter-spacing:.01em;}
         <button class="ibtn" id="bBag" aria-label="Mochila" title="Mochila (I)"><svg viewBox="0 0 20 20"><path d="M7.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="#f1e8d4" stroke-width="1.7"/><path d="M4 7h12l-1 10H5z" fill="#f1e8d4"/><rect x="7" y="10" width="6" height="2.6" rx="1" fill="#8a6a2e"/></svg><i id="bagDot" hidden></i></button>
         <button class="ibtn" id="bMenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="2.6" fill="#f1e8d4"/><rect x="3" y="9" width="14" height="2.6" fill="#f1e8d4"/><rect x="3" y="14" width="14" height="2.6" fill="#f1e8d4"/></svg></button>
       </div>
+      <div class="iconRow" id="onRow" hidden>
+        <button class="ibtn" id="bGm" hidden aria-label="Painel do GM" title="Painel do GM"><svg viewBox="0 0 20 20"><path d="M3 15L2 6l5 4 3-6 3 6 5-4-1 9z" fill="#ffe08a"/><rect x="3" y="15.8" width="14" height="2" fill="#ffe08a"/></svg></button>
+        <button class="ibtn" id="bPvp" aria-label="PvP: atacar outros jogadores" aria-pressed="false" title="Ligar PvP (P)"><svg viewBox="0 0 20 20"><g fill="#e8eef8"><rect x="9" y="0.5" width="2.2" height="14" transform="rotate(45 10 10)"/><rect x="9" y="0.5" width="2.2" height="14" transform="rotate(-45 10 10)"/></g><g fill="#d9a441"><rect x="2" y="15" width="5" height="2.4" transform="rotate(-45 4.5 16.2)"/><rect x="13" y="15" width="5" height="2.4" transform="rotate(45 15.5 16.2)"/></g></svg><b id="pvpTx"></b></button>
+        <button class="ibtn" id="bChat" aria-label="Chat" title="Chat (T)"><svg viewBox="0 0 20 20"><path d="M2.5 3.5h15v10H9l-4.5 3.5v-3.5h-2z" fill="#f1e8d4"/><rect x="5.5" y="7" width="9" height="1.6" fill="#8a6a2e"/><rect x="5.5" y="10" width="6" height="1.6" fill="#8a6a2e"/></svg><i id="chatDot" hidden></i></button>
+      </div>
     </div>
 
     <div id="quest" class="panel">
@@ -403,6 +432,13 @@ body{font-weight:700;letter-spacing:.01em;}
     </div>
 
     <div id="toasts"></div>
+
+    <div id="chatDock" hidden>
+      <div class="cdHead"><span>Chat de todos</span><button class="small" id="cdClose">Fechar</button></div>
+      <div class="cdList" id="cdList"></div>
+      <p class="cdErr" id="cdErr" hidden></p>
+      <div class="chRow"><input id="cdIn" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Mensagem para todos"><button class="btn" id="cdSend">Enviar</button></div>
+    </div>
 
     <div id="actions">
       <button class="slot" id="bMp" aria-label="Poção de mana"><kbd>2</kbd><svg viewBox="0 0 16 16"><path d="M6 1h4v3l3 3v6l-2 2H5l-2-2V7l3-3z" fill="#1a1f2e"/><path d="M7 2h2v3l3 3v4.5L10.5 14h-5L4 12.5V8l3-3z" fill="#3f8ee0"/><rect x="7" y="2" width="2" height="2" fill="#c9b48a"/><rect x="5" y="8" width="2" height="2" fill="#a9d4ff"/></svg><b id="mpCount">1</b></button>
@@ -445,13 +481,14 @@ body{font-weight:700;letter-spacing:.01em;}
       <p class="verTx" id="verTx"></p>
       <button class="btn ghost" id="bMUpd" hidden>Procurar atualização</button>
       <button class="btn" id="bResume">Voltar ao jogo</button>
+      <button class="btn ghost" id="bMExit">Sair da conta</button>
       <button class="btn ghost" id="bMManual"><span class="bookIco"></span>Manual do jogo</button>
       <div class="row2"><button class="btn ghost" id="bMTree">Árvore e renascer</button><button class="btn ghost" id="bMAch">Conquistas</button></div>
       <div class="row2"><button class="btn ghost" id="bMCol">Mascotes e montarias</button><button class="btn ghost" id="bMMp">Jogar junto</button></div>
       <button class="btn ghost" id="bMLenda">Provas de lenda e dificuldade</button>
       <div class="row2"><button class="btn ghost" id="bMAttr">Atributos</button><button class="btn ghost" id="bMBeast">Bestiário</button></div>
       <button class="btn ghost" id="bMCloud">Conta online</button>
-      <div class="row2"><button class="btn ghost" id="bMChat">Chat online</button><button class="btn ghost" id="bMArena">Arena (PvP)</button></div>
+      <div class="row2"><button class="btn ghost" id="bMChat">Chat (abre na tela)</button><button class="btn ghost" id="bMArena">Arena (PvP)</button></div>
       <button class="btn ghost" id="bMBackup">Backup do personagem</button>
       <button class="btn ghost" id="bHero">Mudar herói (classe e visual)</button>
       <button class="btn danger" id="bReset">Recomeçar do zero</button>
@@ -500,6 +537,14 @@ body{font-weight:700;letter-spacing:.01em;}
       <div class="chRow"><input id="chIn" maxlength="140" autocomplete="off" placeholder="Escreva uma mensagem"><button class="btn" id="chSend">Enviar</button></div>
       <p class="hint">Aparecem as últimas 30 mensagens. Seja gentil: todos os jogadores conectados leem. Uma mensagem a cada 5 segundos.</p>
       <button class="btn ghost" id="chClose">Voltar ao jogo</button>
+    </div>
+  </div>
+
+  <div id="gmPanel" class="overlay" hidden>
+    <div class="card atCard">
+      <h2>Painel do GM</h2>
+      <div id="gmBody"></div>
+      <button class="btn" id="gmClose">Voltar ao jogo</button>
     </div>
   </div>
 
@@ -585,7 +630,9 @@ body{font-weight:700;letter-spacing:.01em;}
       <button class="btn ghost" id="bInstall" hidden>Instalar como app</button>
       <button class="btn ghost" id="bSManual"><span class="bookIco"></span>Manual do jogo</button>
       <button class="btn ghost" id="bSCloud" hidden>Conta online</button>
-      <span class="tag" id="verTag">Versão 14 · salva no aparelho</span>
+      <button class="btn ghost" id="bSBackup">Carregar código de backup</button>
+      <button class="btn ghost" id="bSOut" hidden>Sair da conta</button>
+      <span class="tag" id="verTag">Versão 15 · salva no aparelho</span>
     </div>
   </div>
 
@@ -636,7 +683,7 @@ body{font-weight:700;letter-spacing:.01em;}
 <script>
 (()=>{
 'use strict';
-const T=16, W=72, H=110;
+const T=16, W=136, H=110;
 
 /* ---------- utilidades ---------- */
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -715,6 +762,58 @@ const REALMS={
   santuario:{n:'Santuário das Estrelas',box:[18,83,54,110],exit:[36,108],dk:0.42,tint:'60,40,120'},
   masmorra:{n:'Masmorra das Lanternas',box:[55,83,72,110],exit:[63,106],dk:0.4,tint:'60,18,24'},
 };
+// ---- versão 15: terras do leste (colinas, floresta sombria, praia, mar e ilhas) e as Grutas do Eco ----
+const W0=72,HL=15,DF=16,OC=17,BR=18,AS=19,LV=20,GF=21,GW=22,AF=23,RK=24;
+function ellA(cx,cy,rx,ry,t,only){for(let y=Math.floor(cy-ry-1);y<=cy+ry+1;y++)for(let x=Math.floor(cx-rx-1);x<=cx+rx+1;x++)if(inB(x,y)&&x>=W0&&((x+0.5-cx)/rx)**2+((y+0.5-cy)/ry)**2<=1&&(only===undefined||only.includes(ground[id(x,y)])))ground[id(x,y)]=t;}
+function lineA(x0,y0,x1,y1,w,t,only){const n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2);for(let i=0;i<=n;i++)ellA(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,w,w,t,only);}
+const nzA=(x,y)=>Math.sin(x*0.37+y*0.11)*1.6+Math.sin(y*0.29-x*0.07)*1.3+Math.sin(x*0.13+y*0.41)*0.8;
+// terra firme
+for(let y=0;y<OVER;y++)for(let x=W0;x<W;x++){
+  let t=HL;
+  if(x>=98&&y<=18+Math.round(Math.sin(x*0.4)*1.2))t=DF;
+  const sea=(y>=21&&x>=101+nzA(x,y))||(x>=82&&y>=46+Math.sin(x*0.31)*1.4+Math.sin(x*0.11)*0.8)||(y>=20&&x>=W-3);
+  if(sea)t=OC;
+  ground[id(x,y)]=t;}
+// ilhas
+const ISL={tart:[113,33,5.6,4.2],farol:[127,30,4.6,3.6],vulc:[121,45,7,4.6]};
+ellA(113,33,5.6,4.2,SA,[OC]);ellA(113,33,4.2,3,HL,[SA]);
+ellA(127,30,4.6,3.6,SA,[OC]);ellA(127,30,3.2,2.4,GV,[SA]);
+ellA(121,45,7,4.6,AS,[OC]);ellA(119,45,1.7,1.2,LV,[AS]);ellA(124.5,46.5,1.5,1.1,LV,[AS]);ellA(122,42.8,1.1,0.8,LV,[AS]);
+// praia: areia em volta do mar
+{const sea=new Uint8Array(W*H);for(let y=0;y<OVER;y++)for(let x=W0;x<W;x++)sea[id(x,y)]=ground[id(x,y)]===OC?1:0;
+  for(let y=0;y<OVER;y++)for(let x=W0;x<W;x++){const k=id(x,y);if(ground[k]!==HL&&ground[k]!==DF)continue;
+    let near=0;for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){const a=x+dx,b=y+dy;if(inB(a,b)&&sea[id(a,b)]&&dx*dx+dy*dy<=5){near=1;break;}}
+    if(near||(y>=36&&x>=84+nzA(x,y)*1.5))ground[k]=SA;}}
+// estradas e trilhas
+rect(DI,70,14,96,15);rect(DI,85,5,86,15);rect(DI,88,15,89,40);rect(DI,60,43,84,44);rect(DI,97,13,104,14);rect(DI,104,9,105,14);
+ellA(115,10,4.4,3.2,DI,[DF]);lineA(105,10,111,10,0.9,DI,[DF]);
+// pedras e penhascos das colinas (sólidos)
+for(let x=74;x<97;x++){const h=(x>=83&&x<=88)?4:2+Math.round(1.2+Math.sin(x*0.7)*0.9);for(let y=2;y<=h;y++)ground[id(x,y)]=RK;}
+for(const [cx,cy,rx,ry] of [[79,10,1.8,1.3],[93,9,1.5,1.4],[78,24,2.2,1.5],[94,27,1.8,1.2],[82,31,1.6,1.1],[92,21,1.3,1]])ellA(cx,cy,rx,ry,RK,[HL]);
+// pontes de madeira até as ilhas (vão da terra até a outra margem)
+function bridge(x,y,dx,dy,w){let seen=0;for(let i=0;i<40;i++){const a=x+dx*i,b=y+dy*i;if(!inB(a,b))return;const water=ground[id(a,b)]===OC;if(seen&&!water)return;if(water)seen=1;
+  for(let j=0;j<w;j++){const c=a+(dy?j:0),d=b+(dx?j:0);if(inB(c,d)&&ground[id(c,d)]===OC)ground[id(c,d)]=BR;}}}
+bridge(98,33,1,0,2);bridge(117,31,1,0,2);bridge(116,35,0,1,2);
+// Grutas do Eco (abaixo da linha dos reinos, à direita)
+for(let y=OVER;y<H;y++)for(let x=W0;x<W;x++)ground[id(x,y)]=GW;
+const GRU_CH=[[80,58,4,3],[86,67,6,4],[77,77,4.5,4.5],[92,80,6,4.5],[83,92,7,5],[97,69,4.5,3.6],[96,99,5,4]];
+const ABI_CH=[[111,63,6,4.5],[125,71,6.5,5.5],[112,84,7,5],[126,95,6,5],[109,100,5,4]];
+for(const c of GRU_CH)ellA(c[0],c[1],c[2],c[3],GF);
+for(const c of ABI_CH)ellA(c[0],c[1],c[2],c[3],AF);
+const GRU_TN=[[80,58,86,67],[86,67,77,77],[77,77,92,80],[92,80,83,92],[86,67,97,69],[83,92,96,99],[97,69,111,63],[92,80,112,84],[111,63,125,71],[125,71,112,84],[112,84,126,95],[112,84,109,100],[96,99,109,100]];
+for(const [a,b,c,d] of GRU_TN)lineA(a,b,c,d,1.45,GF,[GW]);
+for(let y=OVER;y<H;y++)for(let x=104;x<W;x++)if(ground[id(x,y)]===GF)ground[id(x,y)]=AF;
+for(const [cx,cy,rx,ry] of [[127,73,1.6,1.2],[114,86,1.7,1.1],[124,97,1.4,1.1],[108,64,1.2,1]])ellA(cx,cy,rx,ry,LV,[AF]);
+REALMS.grutas={n:'Grutas do Eco',box:[W0,OVER,W,H],exit:[80,57],dk:0.44,tint:'50,36,30'};
+REALMS.abismo={n:'Abismo das Grutas',box:[W0,OVER,W,H],exit:[80,57],dk:0.5,tint:'90,24,16'};
+const CAVE_IN={x:85,y:4,tx:80,ty:59,ex:80,ey:57};
+// regiões das terras novas
+const ZONE_E={colinas:1,sombria:1,praia:1,ilhas:1,vulcao:1,grutas:1,abismo:1};
+function zoneE(x,y){if(y>=OVER)return x<104?'grutas':'abismo';
+  const inE=c=>((x+0.5-c[0])/(c[2]+1.5))**2+((y+0.5-c[1])/(c[3]+1.5))**2<=1;
+  if(inE(ISL.vulc))return'vulcao';if(inE(ISL.tart)||inE(ISL.farol))return'ilhas';
+  if(x>=98&&y<=20)return'sombria';if(y>=32||x>=100)return'praia';return'colinas';}
+
 const OVERBOX=[0,0,W,OVER];
 const PORTALS=[
   {k:'cav',realm:'caverna',x:62,y:6,tx:6,ty:59,col:'120,220,255',hue:'#7fe6f5'},
@@ -724,12 +823,12 @@ const PORTALS=[
 ];
 for(const pt of PORTALS){const r=REALMS[pt.realm];pt.ex=r.exit[0];pt.ey=r.exit[1];pt.bx=pt.x;pt.by=pt.y+1;}
 for(let i=0;i<W*H;i++)if(ground[i]===WA)solid[i]=1;
-for(let i=0;i<W*H;i++)if(ground[i]===VO||ground[i]===CW||ground[i]===TW)solid[i]=1;
+for(let i=0;i<W*H;i++)if(ground[i]===VO||ground[i]===CW||ground[i]===TW||ground[i]===OC||ground[i]===LV||ground[i]===GW||ground[i]===RK)solid[i]=1;
 
 const statics=[]; // {sp,x,y,sy}
 const glows=[];   // {x,y,r,col,kind}
 function reserve(x0,y0,x1,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inB(x,y))reserved[id(x,y)]=1;}
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=ground[id(x,y)];if(t!==GR&&t!==FO&&t!==MU)reserve(x-1,y-1,x+1,y+1);}
+for(let y=0;y<H;y++)for(let x=0;x<W0;x++){const t=ground[id(x,y)];if(t!==GR&&t!==FO&&t!==MU)reserve(x-1,y-1,x+1,y+1);}
 
 /* ---------- sprites estáticos ---------- */
 
@@ -892,8 +991,8 @@ for(const [x,y] of [[35,15],[44,21],[32,13]]){addStatic(rock,x*T,(y+1)*T-12,(y+1
 for(const [px,py,rx,ry] of ponds)for(let i=0;i<10;i++){const a=i/10*Math.PI*2+0.3;const x=Math.round(px+Math.cos(a)*(rx+1.2)),y=Math.round(py+Math.sin(a)*(ry+1));if(inB(x,y)&&ground[id(x,y)]===MU&&!solid[id(x,y)]&&!nearSpot(x,y)&&R()<0.75)addStatic(reedSp,x*T+3,(y+1)*T-14,(y+1)*T-2);}
 // árvores: bordas e muros de mata entre as regiões
 function treeAt(x,y,pineP){const pine=R()<pineP;const sp=pine?treePine:treeRound;const jx=ri(-3,3),jy=ri(-2,2);addStatic(sp,x*T+8-(sp.width>>1)+jx,(y+1)*T-sp.height+jy,(y+1)*T+jy);solid[id(x,y)]=1;reserved[id(x,y)]=1;}
-for(let y=0;y<OVER;y++)for(let x=0;x<W;x++){
-  const border=x<2||y<2||x>=W-2||y>=OVER-2;
+for(let y=0;y<OVER;y++)for(let x=0;x<W0;x++){
+  const border=x<2||y<2||x>=W0-2||y>=OVER-2;
   const wallV=(x===46||x===47)&&y<34&&!(y>=13&&y<=16);
   const wallH=(y===34||y===35)&&!((x>=14&&x<=17)||(x>=57&&x<=60));
   if(border||wallV||wallH)treeAt(x,y,(x>=48||y>=34)?0.6:0.45);
@@ -916,6 +1015,75 @@ for(let i=0;i<260;i++){const x=ri(2,69),y=ri(36,49);const k=id(x,y);if(reserved[
   else if(v<0.7){addStatic(reedSp,x*T+3,(y+1)*T-14,(y+1)*T-2);reserved[k]=1;}
   else{addStatic(bush,x*T+1,(y+1)*T-10,(y+1)*T-2);reserved[k]=1;}
 }
+// ---- versão 15: cenário das terras do leste e das grutas ----
+const R5=rng(515151);const r5=(a,b)=>a+Math.floor(R5()*(b-a+1));
+const DLEAF=['#1a2a2a','#243c38','#33524a','#4a6e5e'];
+const treeDark=recolor(treeRound,palMap(LEAF,DLEAF)),pineDark=recolor(treePine,palMap(PINE,['#141f24','#1c2e32','#2a4446','#3c5e5a']));
+const bushDark=recolor(bush,Object.assign(palMap(LEAF,DLEAF),{'#d8483e':'#9ad8ff'}));
+const palmSp=sprite(24,34,x=>{const TR=['#6a4a2a','#8a6438','#a8804a'];
+  for(let i=0;i<22;i++){const cx=11+Math.round(Math.sin(i*0.14)*2);p(x,TR[i%3===0?0:1],cx,12+i,3,1);p(x,TR[2],cx,12+i,1,1);}
+  const FR=['#1f5a2a','#2f7a36','#4a9a44','#7ac25e'];
+  for(const [dx,dy,l] of [[-1,-0.25,10],[1,-0.25,10],[-1,0.45,9],[1,0.45,9],[-0.35,-1,6],[0.35,-1,6],[0,0.8,5]]){
+    for(let i=0;i<l;i++){const X=12+dx*i,Y=11+dy*i+(Math.abs(dx)>0.5?i*i*0.06:0);p(x,FR[i<2?3:i<5?2:1],Math.round(X),Math.round(Y),2,2);if(i%2)p(x,FR[0],Math.round(X),Math.round(Y)+2,1,1);}}
+  p(x,'#6a4a2a',10,11,4,3);p(x,'#8a6438',11,12,1,1);});
+const LH=['#d8d8d8','#b83a30','#f4f4f4'];
+const lightSp=sprite(22,52,x=>{
+  for(let y=14;y<48;y++){const w=Math.round(5+(y-14)*0.12);const col=Math.floor((y-14)/6)%2?LH[1]:LH[2];p(x,col,11-w,y,w*2,1);p(x,'rgba(0,0,0,.18)',11+w-2,y,2,1);}
+  p(x,'#3a3a44',4,47,14,4);p(x,'#55555f',4,47,14,1);
+  p(x,'#2a2a34',5,12,12,3);p(x,'#3a3a44',7,4,8,8);p(x,'#ffe08a',8,5,6,6);p(x,'#fff8d0',9,6,3,3);p(x,'#2a2a34',6,2,10,2);p(x,'#b83a30',8,0,6,2);
+  p(x,'#4a2e1a',9,40,4,7);p(x,'#ffd77a',10,24,2,3);});
+const caveMouth=sprite(44,34,x=>{const S=['#3e3a36','#5e5852','#7e7870','#a09a90'];
+  blob(x,22,20,21,14,S);blob(x,22,26,12,9,['#0a0806','#120e0a','#1a1410','#221a14']);p(x,'#0a0806',12,27,20,7);
+  for(const [a,b] of [[6,12],[34,10],[14,6],[30,24],[9,25]])p(x,S[3],a,b,3,1);p(x,'#5d7a3a',3,26,4,3);p(x,'#5d7a3a',36,24,4,4);p(x,'#5d7a3a',18,3,5,2);});
+const caveExit=sprite(20,30,x=>{p(x,'rgba(255,236,170,.35)',4,0,12,30);p(x,'rgba(255,236,170,.25)',2,0,16,30);
+  for(const lx of [5,13])p(x,'#7a5634',lx,2,2,27);for(let y=5;y<28;y+=5)p(x,'#a87a4c',5,y,10,2);});
+const crystalFire=recolor(crystalSp,palMap(CRY,['#7a2a0a','#d8541a','#f8a040','#fff0c0']));
+const stalagSp=sprite(12,18,x=>{const S=['#2a221c','#4a3e34','#6a5c4e','#8a7a6a'];p(x,S[1],3,4,6,13);p(x,S[2],4,2,3,15);p(x,S[3],5,1,1,6);p(x,S[0],8,6,1,11);p(x,S[1],0,15,12,3);p(x,S[0],0,17,12,1);});
+const shellSp=sprite(7,6,x=>{p(x,'#f4d8c0',1,1,5,4);p(x,'#e8b8a0',2,1,1,4);p(x,'#e8b8a0',4,1,1,4);p(x,'#fff0e0',3,0,1,1);});
+const ventSp=sprite(14,10,x=>{blob(x,7,6,6,3,['#1a1416','#2e2428','#4a3a3e','#6a5458']);p(x,'#f08a3a',5,5,4,1);p(x,'#ffe08a',6,5,2,1);});
+const millSp=sprite(36,48,x=>{const S=['#8a7a68','#a8967e','#c4b296'];p(x,S[1],10,20,16,26);p(x,S[2],10,20,4,26);p(x,S[0],22,20,4,26);
+  for(let i=0;i<9;i++)p(x,'#8e3c30',9+i,20-i,18-2*i,1);p(x,'#4a2e1a',15,36,6,10);p(x,'#ffd77a',16,26,4,4);
+  for(const [a,b,c,d] of [[18,14,4,-8],[18,14,-8,-4],[18,14,-4,8],[18,14,8,4]]){for(let i=0;i<10;i++){const X=a+c*i/9*1.3,Y=b+d*i/9*1.3;p(x,'#6a4a2a',Math.round(X),Math.round(Y),2,2);}}
+  p(x,'#3a2a1a',17,13,3,3);});
+const E_DECOR=new Set([treeDark,pineDark,bushDark,palmSp,treeRound,treePine,bush,stalagSp,crystalFire,shellSp,rock,ventSp]);
+// abre o muro de árvores da borda antiga onde a estrada e a trilha passam para o leste
+for(let i=statics.length-1;i>=0;i--){const o=statics[i];if(o.sp!==treeRound&&o.sp!==treePine)continue;const tx=Math.floor((o.x+o.sp.width/2)/T),ty=Math.floor((o.sy-1)/T);
+  if(tx>=W0-3&&tx<=W0&&ty<OVER&&((ty>=12&&ty<=17)||(ty>=41&&ty<=46))){statics.splice(i,1);if(ground[id(tx,ty)]!==WA)solid[id(tx,ty)]=0;}}
+for(let y=12;y<=17;y++)for(let x=W0-3;x<W0;x++)if(ground[id(x,y)]!==WA&&!(y===12||y===17))solid[id(x,y)]=0;
+for(let y=41;y<=46;y++)for(let x=W0-3;x<W0;x++)if(ground[id(x,y)]!==WA&&!(y===41||y===46))solid[id(x,y)]=0;
+// pontos fixos das terras novas
+const E_NPC={mar:[100,31],farol:[127,29]};
+const E_SPOTS=[[85,6],[86,6],[CAVE_IN.tx,CAVE_IN.ty],[CAVE_IN.ex,CAVE_IN.ey],...Object.values(E_NPC)];
+const eFree=(x,y)=>inB(x,y)&&!solid[id(x,y)]&&![DI,BR,OC,LV,RK,GW].includes(ground[id(x,y)])&&!E_SPOTS.some(([a,b])=>Math.abs(a-x)<=2&&Math.abs(b-y)<=2)&&![DI,BR].some(t=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>inB(x+dx,y+dy)&&ground[id(x+dx,y+dy)]===t));
+function eTree(sp,x,y,solidToo){addStatic(sp,x*T+8-(sp.width>>1)+r5(-2,2),(y+1)*T-sp.height+r5(-1,1),(y+1)*T);if(solidToo){solid[id(x,y)]=1;reserved[id(x,y)]=1;}}
+// borda das terras novas (em cima, embaixo e à direita onde não é mar)
+for(let y=0;y<OVER;y++)for(let x=W0;x<W;x++){const t=ground[id(x,y)];if(t===OC||t===RK||t===DI)continue;
+  if(y<2||y>=OVER-2||x>=W-2){const dark=t===DF;eTree(t===SA?palmSp:dark?(R5()<0.5?pineDark:treeDark):(R5()<0.5?treePine:treeRound),x,y,true);}}
+// moinho e menires nas colinas
+addStatic(millSp,78*T,19*T-48+4,19*T+4);for(let y=17;y<=18;y++)for(let x=78;x<=79;x++)solid[id(x,y)]=1;E_SPOTS.push([78,18]);
+// árvores e arbustos
+const E_SPAWN_RES=[];
+for(let i=0;i<4200;i++){const x=r5(W0,W-3),y=r5(2,OVER-3),k=id(x,y),t=ground[k];if(!eFree(x,y)||reserved[k]&&t!==SA&&t!==AS)continue;
+  const v=R5();
+  if(t===DF){if(v<0.62)eTree(R5()<0.55?pineDark:treeDark,x,y,true);else if(v<0.75){addStatic(bushDark,x*T+1,(y+1)*T-10,(y+1)*T-2);reserved[k]=1;}}
+  else if(t===HL){if(v<0.07)eTree(R5()<0.4?treePine:treeRound,x,y,true);else if(v<0.1){addStatic(bush,x*T+1,(y+1)*T-10,(y+1)*T-2);reserved[k]=1;}else if(v<0.115){addStatic(rock,x*T,(y+1)*T-12,(y+1)*T-1);solid[k]=1;reserved[k]=1;}}
+  else if(t===SA&&y>2){if(v<0.05)eTree(palmSp,x,y,true);else if(v<0.09){addStatic(shellSp,x*T+r5(2,8),(y+1)*T-6,(y+1)*T-5);reserved[k]=1;}}
+  else if(t===AS){if(v<0.05){addStatic(ventSp,x*T+1,(y+1)*T-10,(y+1)*T-1);glows.push({x:x*T+8,y:y*T+10,r:18,col:'255,120,40',k:'cry'});reserved[k]=1;}else if(v<0.09){addStatic(rock,x*T,(y+1)*T-12,(y+1)*T-1);solid[k]=1;reserved[k]=1;}}
+  else if(t===GV&&y<36&&x>120){if(v<0.04){addStatic(rock,x*T,(y+1)*T-12,(y+1)*T-1);solid[k]=1;reserved[k]=1;}}}
+// farol na ilha
+addStatic(lightSp,127*T+8-11,27*T-52+2,27*T+2);for(let y=25;y<=26;y++)for(let x=126;x<=127;x++)solid[id(x,y)]=1;glows.push({x:127*T+8,y:27*T-44,r:60,col:'255,230,150',k:'lamp'});
+// entrada das grutas na encosta
+addStatic(caveMouth,CAVE_IN.x*T+16-22,(CAVE_IN.y+1)*T-34+2,(CAVE_IN.y+1)*T-8);glows.push({x:CAVE_IN.x*T+16,y:(CAVE_IN.y+1)*T-6,r:22,col:'255,180,90',k:'cry'});
+addStatic(caveExit,CAVE_IN.ex*T-2,(CAVE_IN.ey+1)*T-30,(CAVE_IN.ey+1)*T-12);glows.push({x:CAVE_IN.ex*T+8,y:CAVE_IN.ey*T,r:40,col:'255,236,170',k:'cry'});
+// grutas: estalagmites e cristais nas paredes; brilho da lava
+for(let y=OVER+1;y<H-1;y++)for(let x=W0+1;x<W-1;x++){const k=id(x,y),t=ground[k];if((t!==GF&&t!==AF)||E_SPOTS.some(([a,b])=>Math.abs(a-x)<=2&&Math.abs(b-y)<=2))continue;
+  const wall=ground[id(x,y-1)]===GW||ground[id(x-1,y)]===GW||ground[id(x+1,y)]===GW;
+  const corridor=(ground[id(x-1,y)]===GW&&ground[id(x+1,y)]===GW)||(ground[id(x,y-1)]===GW&&ground[id(x,y+1)]===GW);
+  if(!wall||corridor)continue;
+  const v=R5();if(v<0.1){addStatic(stalagSp,x*T+2,(y+1)*T-18,(y+1)*T-1);solid[k]=1;reserved[k]=1;}
+  else if(v<0.17){addStatic(t===AF?crystalFire:crystalSp,x*T+1,(y+1)*T-16,(y+1)*T-1);solid[k]=1;reserved[k]=1;glows.push({x:x*T+8,y:y*T+6,r:24,col:t===AF?'255,140,60':'90,200,255',k:'cry'});}}
+for(let y=0;y<H;y++)for(let x=W0;x<W;x++)if(ground[id(x,y)]===LV&&(x+y)%2===0)glows.push({x:x*T+8,y:y*T+8,r:22,col:'255,110,40',k:'cry'});
+
 // portais: abre espaço em volta (tira árvores e arbustos já sorteados), sem mudar o sorteio do resto
 const DECOR=new Set([treeRound,treePine,bush,reedSp]);
 for(const pt of PORTALS)for(const [px,py] of [[pt.x,pt.y],[pt.ex,pt.ey]]){
@@ -962,7 +1130,7 @@ statics.sort((a,b)=>a.sy-b.sy);
 const G=mk(W*T,H*T);const g=G.getContext('2d');
 const R2=rng(77);const r2=(a,b)=>a+Math.floor(R2()*(b-a+1));
 const gt=(x,y)=>inB(x,y)?ground[id(x,y)]:GR;
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+for(let y=0;y<H;y++)for(let x=0;x<W0;x++){
   const t=gt(x,y),X=x*T,Y=y*T;
   if(t===GR){p(g,'#4f8a3e',X,Y,T,T);for(let i=0;i<7;i++)p(g,'#5c9a48',X+r2(0,15),Y+r2(0,15));for(let i=0;i<4;i++)p(g,'#447a36',X+r2(0,15),Y+r2(0,15));
     if(R2()<0.25){const a=X+r2(1,13),b=Y+r2(2,13);p(g,'#6db354',a,b,1,2);p(g,'#6db354',a+2,b+1,1,2);}
@@ -992,7 +1160,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
 }
 // bordas suaves: vegetação invade terra/areia; espuma na água
 const EDGE={[GR]:'#4f8a3e',[FO]:'#3c6a33',[MU]:'#4d5636'};
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=gt(x,y),X=x*T,Y=y*T;
+for(let y=0;y<H;y++)for(let x=0;x<W0;x++){const t=gt(x,y),X=x*T,Y=y*T;
   if(t===DI||t===SA||t===GV){
     const e=(a,b)=>EDGE[gt(a,b)];let col;
     if((col=e(x,y-1)))for(let i=0;i<16;i+=1)if(R2()<0.55)p(g,col,X+i,Y,1,r2(1,2));
@@ -1001,12 +1169,52 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=gt(x,y),X=x*T,Y=y*T;
     if((col=e(x+1,y)))for(let i=0;i<16;i+=1)if(R2()<0.55)p(g,col,X+16-r2(1,2),Y+i,2,1);}
   if(t===WA){if(gt(x,y-1)!==WA)p(g,'#9cc8ee',X,Y,T,2);if(gt(x,y+1)!==WA)p(g,'#2a5482',X,Y+14,T,2);if(gt(x-1,y)!==WA)p(g,'#8fbde6',X,Y,2,T);if(gt(x+1,y)!==WA)p(g,'#8fbde6',X+14,Y,2,T);}
 }
-for(let y=OVER;y<H;y++)for(let x=0;x<W;x++){const t=gt(x,y),X=x*T,Y=y*T;
+for(let y=OVER;y<H;y++)for(let x=0;x<W0;x++){const t=gt(x,y),X=x*T,Y=y*T;
   if((t===CW||t===TW)&&(gt(x,y+1)===CF||gt(x,y+1)===TS)){p(g,t===CW?'#4a4060':'#55536a',X,Y+12,T,4);p(g,t===CW?'#5e5078':'#6a687e',X,Y+12,T,1);}
   if(t===VO&&gt(x,y+1)===FG){p(g,'#2a5a48',X,Y+13,T,3);}
   if(t===SS&&gt(x,y+1)===VO){p(g,'#1c1838',X,Y+12,T,4);p(g,'#8a70d8',X,Y+11,T,1);}
   if((t===CF||t===TS||t===FG||t===SS)&&gt(x,y-1)!==t&&gt(x,y-1)!==CF&&gt(x,y-1)!==TS&&gt(x,y-1)!==FG&&gt(x,y-1)!==SS)p(g,'rgba(0,0,0,.35)',X,Y,T,3);}
-const waterTiles=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(gt(x,y)===WA&&gt(x,y-1)===WA&&gt(x,y+1)===WA)waterTiles.push([x,y]);
+const waterTiles=[];for(let y=0;y<H;y++)for(let x=0;x<W0;x++)if(gt(x,y)===WA&&gt(x,y-1)===WA&&gt(x,y+1)===WA)waterTiles.push([x,y]);
+// ---- versão 15: chão das terras do leste e das grutas ----
+{const R6=rng(6161);const r6=(a,b)=>a+Math.floor(R6()*(b-a+1));
+const isW=t=>t===OC;
+for(let y=0;y<H;y++)for(let x=W0;x<W;x++){const t=gt(x,y),X=x*T,Y=y*T;
+  if(t===HL){p(g,'#5f9a48',X,Y,T,T);for(let i=0;i<7;i++)p(g,'#6dab52',X+r6(0,15),Y+r6(0,15));for(let i=0;i<4;i++)p(g,'#518a3e',X+r6(0,15),Y+r6(0,15));
+    if(R6()<0.3){const a=X+r6(1,13),b=Y+r6(2,13);p(g,'#86c060',a,b,1,2);p(g,'#86c060',a+2,b+1,1,2);p(g,'#86c060',a-2,b+1,1,2);}
+    if(R6()<0.08)p(g,'#9a948a',X+r6(2,12),Y+r6(2,12),2,2);
+    if(R6()<0.07){const col=['#f2d55a','#ffffff','#c8a8ff'][r6(0,2)];const a=X+r6(2,12),b=Y+r6(2,12);p(g,col,a-1,b,3,1);p(g,col,a,b-1,1,3);}}
+  else if(t===DF){p(g,'#26402e',X,Y,T,T);for(let i=0;i<8;i++)p(g,'#1e3426',X+r6(0,15),Y+r6(0,15));for(let i=0;i<5;i++)p(g,'#2f4c36',X+r6(0,15),Y+r6(0,15));
+    if(R6()<0.4)p(g,['#4a3a2a','#5a4630','#3a3024'][r6(0,2)],X+r6(1,13),Y+r6(1,13),2,1);
+    if(R6()<0.06){const a=X+r6(3,12),b=Y+r6(3,12);p(g,'#e8e0f0',a,b+1,2,2);p(g,'#8ad8ff',a-1,b,4,1);}}
+  else if(t===OC){p(g,'#1e4f86',X,Y,T,T);for(let i=0;i<3;i++)p(g,'#2a62a0',X+r6(0,12),Y+r6(1,14),r6(2,5),1);if(R6()<0.25)p(g,'#173f6e',X+r6(0,10),Y+r6(0,14),r6(3,6),1);}
+  else if(t===BR){p(g,'#1e4f86',X,Y,T,T);const hz=gt(x-1,y)===BR||gt(x+1,y)===BR;
+    if(hz){p(g,'#8a6038',X,Y+1,T,14);for(let i=0;i<16;i+=4){p(g,'#a87a4c',X+i,Y+1,3,14);p(g,'#5a3c22',X+i+3,Y+1,1,14);}if(gt(x,y-1)!==BR){p(g,'#5a3c22',X,Y+1,T,1);p(g,'#c9a46a',X,Y,T,1);}if(gt(x,y+1)!==BR){p(g,'#4a2e1a',X,Y+14,T,2);}}
+    else{p(g,'#8a6038',X+1,Y,14,T);for(let i=0;i<16;i+=4){p(g,'#a87a4c',X+1,Y+i,14,3);p(g,'#5a3c22',X+1,Y+i+3,14,1);}if(gt(x-1,y)!==BR)p(g,'#4a2e1a',X+1,Y,1,T);if(gt(x+1,y)!==BR)p(g,'#4a2e1a',X+14,Y,1,T);}}
+  else if(t===AS){p(g,'#3a3236',X,Y,T,T);for(let i=0;i<8;i++)p(g,r6(0,1)?'#2c2528':'#4a4044',X+r6(0,15),Y+r6(0,15));if(R6()<0.18)p(g,'#d8541a',X+r6(2,13),Y+r6(2,13));if(R6()<0.1)p(g,'#6a5a5a',X+r6(2,11),Y+r6(2,11),3,2);}
+  else if(t===LV){p(g,'#b8361a',X,Y,T,T);for(let i=0;i<5;i++)p(g,'#f07a2a',X+r6(0,12),Y+r6(0,13),r6(2,4),r6(1,2));for(let i=0;i<2;i++)p(g,'#ffe08a',X+r6(2,12),Y+r6(2,12),2,1);}
+  else if(t===GF){p(g,'#4a3f36',X,Y,T,T);for(let i=0;i<8;i++)p(g,r6(0,1)?'#55483e':'#3e342c',X+r6(0,15),Y+r6(0,15),r6(1,2),1);if(R6()<0.12)p(g,'#6a5e52',X+r6(2,12),Y+r6(2,12),2,2);if(R6()<0.05)p(g,'#7fe6f5',X+r6(2,13),Y+r6(2,13));}
+  else if(t===AF){p(g,'#3a2622',X,Y,T,T);for(let i=0;i<7;i++)p(g,r6(0,1)?'#46302a':'#2e1e1a',X+r6(0,15),Y+r6(0,15),r6(1,2),1);if(R6()<0.22){const a=X+r6(2,10),b=Y+r6(2,12);p(g,'#a8301a',a,b,r6(3,5),1);p(g,'#f07a2a',a+1,b,1,1);}}
+  else if(t===GW){p(g,'#1e1814',X,Y,T,T);for(let i=0;i<7;i++)p(g,r6(0,1)?'#2a221c':'#16110e',X+r6(0,13),Y+r6(0,13),r6(1,3),r6(1,2));}
+  else if(t===RK){p(g,'#6d6a66',X,Y,T,T);for(let i=0;i<6;i++)p(g,r6(0,1)?'#7e7b76':'#5c5955',X+r6(0,13),Y+r6(0,13),r6(2,4),r6(1,2));p(g,'#4e4b48',X,Y+12,T,1);if(R6()<0.3)p(g,'#5d7a3a',X+r6(1,11),Y+r6(1,10),3,2);}
+  else if(t===SA){p(g,'#e0cc96',X,Y,T,T);for(let i=0;i<6;i++)p(g,'#cbb582',X+r6(0,15),Y+r6(0,15));for(let i=0;i<3;i++)p(g,'#f0e0b0',X+r6(0,15),Y+r6(0,15));}
+  else if(t===GV){p(g,'#958c74',X,Y,T,T);for(let i=0;i<9;i++)p(g,r6(0,1)?'#7d7560':'#aaa186',X+r6(0,15),Y+r6(0,15));}
+  else if(t===DI){p(g,'#b38c5c',X,Y,T,T);for(let i=0;i<8;i++)p(g,'#9f7a4d',X+r6(0,15),Y+r6(0,15));for(let i=0;i<5;i++)p(g,'#c6a070',X+r6(0,15),Y+r6(0,15));}}
+// bordas: grama invade terra e areia, espuma no mar, sombra nas paredes da gruta e nos penhascos
+const EDG={[HL]:'#5f9a48',[DF]:'#26402e',[GR]:'#4f8a3e',[FO]:'#3c6a33'};
+for(let y=0;y<H;y++)for(let x=W0;x<W;x++){const t=gt(x,y),X=x*T,Y=y*T;
+  if(t===DI||t===SA){const e=(a,b)=>EDG[gt(a,b)];let col;
+    if((col=e(x,y-1)))for(let i=0;i<16;i++)if(R6()<0.55)p(g,col,X+i,Y,1,r6(1,2));
+    if((col=e(x,y+1)))for(let i=0;i<16;i++)if(R6()<0.55)p(g,col,X+i,Y+16-r6(1,2),1,2);
+    if((col=e(x-1,y)))for(let i=0;i<16;i++)if(R6()<0.55)p(g,col,X,Y+i,r6(1,2),1);
+    if((col=e(x+1,y)))for(let i=0;i<16;i++)if(R6()<0.55)p(g,col,X+16-r6(1,2),Y+i,2,1);}
+  if(isW(t)){const L=(a,b)=>inB(a,b)&&!isW(gt(a,b))&&gt(a,b)!==BR;if(L(x,y-1))p(g,'#cfe6f8',X,Y,T,2);if(L(x,y+1))p(g,'#173f6e',X,Y+14,T,2);if(L(x-1,y))p(g,'#bcdcf4',X,Y,2,T);if(L(x+1,y))p(g,'#bcdcf4',X+14,Y,2,T);}
+  if(t===LV){const L=(a,b)=>gt(a,b)!==LV;if(L(x,y-1))p(g,'#5a1a0a',X,Y,T,2);if(L(x,y+1))p(g,'#ffb050',X,Y+14,T,1);}
+  if(t===GW&&(gt(x,y+1)===GF||gt(x,y+1)===AF||gt(x,y+1)===LV)){p(g,'#4a3a2e',X,Y+12,T,4);p(g,'#6a5442',X,Y+12,T,1);}
+  if((t===GF||t===AF)&&gt(x,y-1)===GW)p(g,'rgba(0,0,0,.35)',X,Y,T,3);
+  if(t===RK&&gt(x,y+1)!==RK){p(g,'#3e3c3a',X,Y+13,T,3);}
+  if(t===RK&&gt(x,y-1)!==RK)p(g,'#9a968e',X,Y,T,2);}
+for(let y=0;y<H;y++)for(let x=W0;x<W;x++)if(gt(x,y)===OC&&gt(x,y-1)===OC&&gt(x,y+1)===OC&&(x+y)%2===0)waterTiles.push([x,y]);}
+
 
 /* ---------- personagens ---------- */
 const LOOKS={
@@ -1229,10 +1437,10 @@ const npcs=[
 ];
 const NPC=k=>npcs.find(n=>n.k===k);
 let enemies=[],pickups=[],shots=[],eshots=[],booms=[],floaters=[],parts=[],mushes=[],flowers=[];
-const zoneOf=(x,y)=>y>=OVER?(x>=55&&y>=83?'masmorra':y>=83?'santuario':x<25?'caverna':x<47?'jardim':'torre'):x>=47?'bosque':y>=35?'brejo':x>=28?'campo':'vila';
+const zoneOf=(x,y)=>x>=W0?zoneE(x,y):y>=OVER?(x>=55&&y>=83?'masmorra':y>=83?'santuario':x<25?'caverna':x<47?'jardim':'torre'):x>=47?'bosque':y>=35?'brejo':x>=28?'campo':'vila';
 const REALMK={caverna:'cav',jardim:'jar',torre:'tor',santuario:'est'};const realmHere=()=>REALMS[regionAt(P.x,P.y)]?regionAt(P.x,P.y):null;
 const regionAt=(px,py)=>zoneOf(Math.floor(px/T),Math.floor(py/T));
-const ZM={vila:1,campo:1,bosque:1.6,brejo:1.3,caverna:1.8,jardim:2.2,torre:2.8,santuario:3.6,masmorra:2};
+const ZM={vila:1,campo:1,bosque:1.6,brejo:1.3,caverna:1.8,jardim:2.2,torre:2.8,santuario:3.6,masmorra:2,colinas:1.8,praia:2,sombria:2.4,ilhas:3,vulcao:3.8,grutas:3.2,abismo:4.2};
 function addE(type,list,cond){for(const [x,y] of list)enemies.push({type,cond:cond||null,sx:x*T+8,sy:y*T+12,z:ZM[zoneOf(x,y)],t:R()*6,wx:0,wy:0,wt:0,kx:0,ky:0,kt:0,hit:0,cd:R()*2,resp:0,wind:0,dash:0,dvx:0,dvy:0,nextDash:3,hop:0,hvx:0,hvy:0,face:-1});}
 function makeEnemies(){enemies=[];
   addE('g',slimeSpawns.filter((_,i)=>!(i>=7||i===2)));addE('p',slimeSpawns.filter((_,i)=>i>=7||i===2));
@@ -1240,16 +1448,17 @@ function makeEnemies(){enemies=[];
   addE('p',eSlimes);addE('j',eBoars);addE('u',eSpits);addE('m',eBats,'night');addE('c',eRain,'rain');
   addE('f',sFrogs);addE('u',sSpits);addE('c',sRain,'rain');addE('m',sBats,'night');addE('g',sSlimes);
   addE('k',kSlimes);addE('q',kBats);addE('o',kStone);addE('r',jRoses);addE('d',jFrogs);addE('w',tWisps);addE('q',tBats);addE('o',tStone);addE('w',sWisps);addE('o',sStone);
+  r13Enemies();
   {let sid=0;for(const e of enemies)e.sid=++sid;}
   for(const e of enemies){setupEnemy(e);if(e.cond){e.dead=true;e.resp=1+R()*4;}}
 }
 /* faixa de nível de cada região do mapa aberto: os monstros acompanham o herói até o teto da região */
-const RLV={campo:[1,8],brejo:[4,12],bosque:[8,16],caverna:[12,22],jardim:[18,28],torre:[24,36],santuario:[32,999]};
+const RLV={campo:[1,8],brejo:[4,12],bosque:[8,16],caverna:[12,22],jardim:[18,28],torre:[24,36],santuario:[32,999],colinas:[10,20,1],praia:[14,24,1],sombria:[18,30,1],ilhas:[24,36,1],grutas:[28,40,1],vulcao:[34,48,1],abismo:[42,60,1]};
 function rlRange(e){if(e.sb||e.wb||e.dg||e.tmp||e.type==='b'||e.type==='n'||e.type==='v')return null;const z=zoneOf(Math.floor(e.sx/T),Math.floor(e.sy/T));return RLV[z==='vila'?'campo':z]||null;}
 const rlTxt=r=>r[1]>=999?'nível '+r[0]+' ou mais':'nível '+r[0]+' a '+r[1];
 function setupEnemy(e){const st=ET[e.type],z=e.z||1;e.max=Math.round(st.max*z);e.dmg=Math.round(st.dmg*(1+(z-1)*0.6));e.xp=Math.round(st.xp*z);e.spd=st.spd;
   const tr=P?Math.min(P.cn||0,90):0;e.max=Math.round(e.max*(1+0.07*tr));e.dmg=Math.round(e.dmg*(1+0.045*tr));e.xp=Math.round(e.xp*(1+0.05*tr));
-  {const rr=P?rlRange(e):null;e.rl=0;if(rr){const L=Math.min(P.lvl,rr[1]);e.rl=L;e.max=Math.max(e.max,Math.round(Math.sqrt(st.max/34)*7.2*L*2.2));e.dmg=Math.max(e.dmg,Math.round(Math.sqrt(st.dmg/8)*(4+3*L)));e.xp=Math.max(e.xp,Math.round(st.xp*(1+0.08*L)));if(P.lvl>rr[1]+5)e.xp=Math.ceil(e.xp/2);}r11Adj(e,rr);}
+  {const rr=P?rlRange(e):null;e.rl=0;if(rr){const L=Math.max(rr[2]?rr[0]:0,Math.min(P.lvl,rr[1]));e.rl=L;e.max=Math.max(e.max,Math.round(Math.sqrt(st.max/34)*7.2*L*2.2));e.dmg=Math.max(e.dmg,Math.round(Math.sqrt(st.dmg/8)*(4+3*L)));e.xp=Math.max(e.xp,Math.round(st.xp*(1+0.08*L)));if(P.lvl>rr[1]+5)e.xp=Math.ceil(e.xp/2);}r11Adj(e,rr);}
   if(e.elite){const b=e.type==='b';e.max=Math.round(e.max*(b?1+0.25*e.rank:4+e.rank));e.dmg=Math.round(e.dmg*(b?1:1.5));e.xp=Math.round(e.xp*(b?2:5));if(!b)e.sc=1.5;}
   if(e.sb){const d=SB[e.sb];e.max=Math.round(e.max*d.hp*(e.echo?1.4:1));e.dmg=Math.round(e.dmg*d.dmg*(e.echo?1.2:1));e.xp=Math.round(e.xp*d.xp);e.sc=d.sc;}
   e.hp=e.max;e.dead=false;e.x=e.sx;e.y=e.sy;e.wind=0;e.dash=0;e.hop=0;e.kt=0;}
@@ -1428,7 +1637,7 @@ $('bHero').onclick=()=>openCreate('edit');
 let resetArm=0;
 $('bReset').onclick=()=>{if(Date.now()-resetArm<3000){try{localStorage.removeItem(SAVE);}catch(e){}$('menu').hidden=true;resetArm=0;$('bReset').textContent='Recomeçar do zero';refreshStart();openCreate('new');}else{resetArm=Date.now();$('bReset').textContent='Toque de novo para confirmar';setTimeout(()=>{$('bReset').textContent='Recomeçar do zero';},3000);}};
 function toggleMenu(force){const m=$('menu');m.hidden=force===undefined?!m.hidden:!force;if(!m.hidden)save();}
-const running=()=>$('start').hidden&&$('menu').hidden&&$('bag').hidden&&$('create').hidden&&$('shop').hidden&&$('attr').hidden&&$('beast').hidden&&$('backup').hidden&&$('bank').hidden&&$('manual').hidden&&$('r10').hidden&&$('cloud').hidden&&$('chat').hidden&&$('arena').hidden;
+const running=()=>$('start').hidden&&$('menu').hidden&&$('bag').hidden&&$('create').hidden&&$('shop').hidden&&$('attr').hidden&&$('beast').hidden&&$('backup').hidden&&$('bank').hidden&&$('manual').hidden&&$('r10').hidden&&$('cloud').hidden&&$('chat').hidden&&$('arena').hidden&&$('gmPanel').hidden;
 
 /* ---------- missões ---------- */
 function nearest(list){let best=null,bd=1e9;for(const o of list){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<bd){bd=d;best=o;}}return best;}
@@ -2365,7 +2574,7 @@ function render(){
   ctx.textAlign='center';ctx.textBaseline='bottom';
   for(const n of npcs){const X=sx(n.x),Y=sy(n.y-23);if(X<-80||X>VW+80||Y<-40||Y>VH+40)continue;plate(n.name.split(',')[0],X,Y,'#f1e8d4');
     const mk=npcMarker(n);if(mk){const by=Y-24-Math.abs(Math.sin(time*4))*5;ctx.font='900 20px "Nunito",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1424';ctx.strokeText(mk,X,by);ctx.fillStyle=mk==='?'?'#7cf07a':'#f5c542';ctx.fillText(mk,X,by);}}
-  {const hy=P.y-(LOOKS.hero.hat==='wizard'?27:23)-heroOff;plate(P.name,sx(P.x),sy(hy),'#f5c542');r10Plates(sx,sy,hy);}
+  {const hy=P.y-(LOOKS.hero.hat==='wizard'?27:23)-heroOff;plate((isGM?'[GM] ':'')+P.name,sx(P.x),sy(hy),myNameCol());r10Plates(sx,sy,hy);}
   for(const e of enemies){if(e.dead||e.hp>=e.max)continue;const X=sx(e.x),Y=sy(e.y-EH[e.type]);if(X<-60||X>VW+60)continue;const w=e.type==='b'||e.sb?70:e.elite?50:30;ctx.fillStyle='#0b0d14';ctx.fillRect(X-w/2-1,Y-6,w+2,6);ctx.fillStyle='#d8483e';ctx.fillRect(X-w/2,Y-5,w*e.hp/e.max,4);}
   for(const e of enemies)if(!e.dead&&(e.type==='b'||e.elite||e.sb||e.wb||e.dgb||e.trait))plate(e.ename||'Gosmão',sx(e.x),sy(e.y-(e.type==='b'||e.type==='n'||e.type==='v'?(e.wind>0?36:32):EH[e.type]*(e.sc||1)+6)),e.sb?(e.echo?'#c8b8ff':'#ff9a7a'):e.wb||e.dgb?'#ff7a5a':e.trait?'#e0a0ff':e.elite?'#ffcf5a':'#ffb070');
   for(const f of floaters){ctx.globalAlpha=clamp(f.life*2,0,1);ctx.font='900 '+(f.t.length>4?14:17)+'px "Nunito",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1424';ctx.strokeText(f.t,sx(f.x),sy(f.y));ctx.fillStyle=f.col;ctx.fillText(f.t,sx(f.x),sy(f.y));}ctx.globalAlpha=1;
@@ -2414,6 +2623,7 @@ function drawEnemy(e){
   drawEnemyCore(e);}
 function drawEnemyCore(e){
   const t=bhv(e.type),X=Math.round(e.x),Y=Math.round(e.y);
+  if(r13Draw(e))return;
   if(t==='f'){const air=e.hop>0;const sp=(e.type==='d'?frogGold:frogSp)[air?1:0];const hy=air?Math.sin((1-e.hop/0.42)*Math.PI)*7:0;shadow(e.x,e.y,5);ctx.drawImage(sp,X-(sp.width>>1),Math.round(Y-sp.height+1-hy));return;}
   if(t==='m'){const sp=(e.type==='q'?batCave:batSp)[Math.floor(e.t*8)%2];const fy=e.y-14+Math.sin(e.t*5)*2;shadow(e.x,e.y,3);ctx.drawImage(sp,X-9,Math.round(fy-5));return;}
   if(t==='u'){const sp=(e.type==='w'?wispSp:spitSp)[e.wind>0?1:0];shadow(e.x,e.y,5);ctx.drawImage(sp,X-8,Math.round(Y-15-(e.type==='w'?3+Math.sin(e.t*2.5)*2:0)));return;}
@@ -2429,7 +2639,7 @@ function drawEnemyCore(e){
 }
 
 /* ---------- salvar / carregar ---------- */
-const SAVE='lanternas-arvoredo-v1';
+const SAVE0='lanternas-arvoredo-v1';let SAVE=SAVE0; // com conta online, SAVE passa a ser o jogo salvo daquela conta
 function serialize(){const o=JSON.parse(JSON.stringify(P));o.clock=clock;o.sky={raining:sky.raining,t:sky.t};return o;}
 function save(){if(!P||!$('start').hidden||!$('create').hidden)return;try{localStorage.setItem(SAVE,JSON.stringify(serialize()));clMarkLocal();}catch(e){}}
 function loadSave(){try{const t=localStorage.getItem(SAVE);return t?JSON.parse(t):null;}catch(e){return null;}}
@@ -2648,7 +2858,7 @@ $('bkCopy').onclick=async()=>{const t=$('bkOut');t.value=backupCode();let ok=fal
   $('bkMsg').textContent=ok?'Código copiado! Cole em um lugar seguro.':'Não consegui copiar sozinho. Toque e segure no código, depois em Copiar.';};
 $('bkLoad').onclick=()=>{const o=readCode($('bkIn').value);if(!o){$('bkMsg').textContent='Esse código não é válido. Confira se copiou ele inteiro.';sfx('fail');bkArm=0;$('bkLoad').textContent='Carregar este código';return;}
   if(!bkArm){bkArm=1;$('bkMsg').textContent=`Código de ${o.name}, nível ${o.lvl}. Carregar substitui o jogo atual deste aparelho. Toque de novo para confirmar.`;$('bkLoad').textContent='Toque de novo para carregar';return;}
-  bkArm=0;try{localStorage.setItem(SAVE,JSON.stringify(o));}catch(e){}startWith(o);$('backup').hidden=true;save();toast(`Personagem carregado: ${P.name}, nível ${P.lvl}.`,true);};
+  bkArm=0;try{localStorage.setItem(SAVE,JSON.stringify(o));}catch(e){}if(SAVE===SAVE0)clSetLink('');$('start').hidden=true;$('create').hidden=true;$('backup').classList.remove('fromStart');startWith(o);$('backup').hidden=true;save();toast(`Personagem carregado: ${P.name}, nível ${P.lvl}.`,true);};
 $('bkClose').onclick=()=>{$('backup').hidden=true;};
 
 /* ---------- versão 7: masmorra, chefes mundiais, banco e evolução de classe ---------- */
@@ -3165,7 +3375,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=14,GAME_VER_TX='Versão 14';
+const GAME_VER=15,GAME_VER_TX='Versão 15';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -3248,7 +3458,7 @@ window.__lanNewVer=function(){if(document.getElementById('updBar'))return;if(!$(
 verInit();
 /* ---- ciclo ---- */
 let r11T=0,r11Aura=0;
-function r11Update(dt){if(P.lvl>(P.lvMax||0))P.lvMax=P.lvl;elUpdate(dt);elUI();r12Update(dt);
+function r11Update(dt){if(P.lvl>(P.lvMax||0))P.lvMax=P.lvl;elUpdate(dt);elUI();r12Update(dt);r13Update(dt);
   r11T-=dt;if(r11T<=0){r11T=1;const c=lpCur();if(c&&c.open&&lpStage(c)===2&&!lpBoss()&&!dg.on&&regionAt(P.x,P.y)==='santuario')lpSpawn(c);}
   if(perfN()>=8){r11Aura-=dt;if(r11Aura<=0){r11Aura=0.14;parts.push({x:P.x+ri(-9,9),y:P.y-ri(0,18),vx:ri(-8,8),vy:-ri(14,34),life:0.8,col:R()<0.5?'#ffe08a':'#fff8d0'});}}}
 function r11Start(){if(!P.diff||!DIFF[P.diff])P.diff='n';if(!P.lp||typeof P.lp!=='object')P.lp={n:0,k:0};P.lvMax=Math.max(P.lvMax||0,P.lvl);
@@ -3337,13 +3547,13 @@ function fragDo(it){const v=fragVal(it);P.gems+=v.g;P.stones=(P.stones||0)+v.s;P
 
 /* ================= rodada 12: conta online (Firebase) ================= */
 // O jogo continua salvando no aparelho. Com a conta ligada, o mesmo progresso também vai para saves/{uid} no Firestore.
-const FB_VER='10.12.2',SAVE_T=SAVE+'-t',CL_LINK='lanternas-nuvem-uid',CL_EVERY=120;
+const FB_VER='10.12.2',CL_LINK='lanternas-nuvem-uid',CL_EVERY=120;
 let fb=null,fbAuth=null,fbDb=null,clUser=null,clState='off',clMsgTx='',clBusy=false,clDirty=false,clTimer=0,clLast=0,clPick=null,clReady=false,clChecked='',clKey='';
 function fbCfg(){const c=window.LANTERNAS_FIREBASE_CONFIG;return c&&typeof c==='object'&&c.apiKey&&c.projectId&&!/COLE|EXEMPLO|SEU_/i.test(c.apiKey+c.projectId)?c:null;}
 const clLinked=()=>{try{return localStorage.getItem(CL_LINK)||'';}catch(e){return'';}};
 function clSetLink(uid){try{if(uid)localStorage.setItem(CL_LINK,uid);else localStorage.removeItem(CL_LINK);}catch(e){}}
-const localT=()=>{try{return+localStorage.getItem(SAVE_T)||0;}catch(e){return 0;}};
-function clMarkLocal(){try{localStorage.setItem(SAVE_T,String(Date.now()));}catch(e){}clDirty=true;}
+const localT=()=>{try{return+localStorage.getItem((SAVE+'-t'))||0;}catch(e){return 0;}};
+function clMarkLocal(){try{localStorage.setItem((SAVE+'-t'),String(Date.now()));}catch(e){}clDirty=true;}
 const clHM=t=>{if(!t)return'data desconhecida';const d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});};
 const clSum=o=>o?`${o.name||'Aventureiro'}, ${(CLS[o.cls]||CLS.guerreiro).name} nível ${o.lvl||1}`:'';
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=false;s.onload=ok;s.onerror=()=>no(new Error('script'));document.head.appendChild(s);});}
@@ -3370,29 +3580,16 @@ function curData(){if(P&&$('start').hidden&&$('create').hidden)return serialize(
 async function clPush(force){if(!clUser||!clReady||clBusy)return false;if(!force&&!clDirty)return true;const o=curData();if(!o)return false;
   const s=JSON.stringify(o),key=JSON.stringify(Object.assign({},o,{clock:0,sky:0}));if(!force&&key===clKey){clDirty=false;return true;}if(s.length>900000){clMsgTx='O jogo salvo ficou grande demais para a nuvem.';clRender();return false;}
   clBusy=true;clDirty=false;const t=Date.now();
-  try{await clDoc().set({d:s,t,n:String(o.name||''),l:o.lvl||1,c:String(o.cls||''),v:GAME_VER});clLast=t;clKey=key;try{localStorage.setItem(SAVE_T,String(t));}catch(e){}clState='on';clMsgTx='';profPush(false);}
+  try{await clDoc().set({d:s,t,n:String(o.name||''),l:o.lvl||1,c:String(o.cls||''),v:GAME_VER});clLast=t;clKey=key;try{localStorage.setItem((SAVE+'-t'),String(t));}catch(e){}clState='on';clMsgTx='';profPush(false);}
   catch(e){clDirty=true;clMsgTx=clErr(e);}finally{clBusy=false;clRender();}return!clDirty;}
-function useData(o,t){try{localStorage.setItem(SAVE,JSON.stringify(o));localStorage.setItem(SAVE_T,String(t||Date.now()));}catch(e){}
+function useData(o,t){try{localStorage.setItem(SAVE,JSON.stringify(o));localStorage.setItem((SAVE+'-t'),String(t||Date.now()));}catch(e){}
   if(P&&$('start').hidden&&$('create').hidden){startWith(o);toast(`Personagem da conta carregado: ${P.name}, nível ${P.lvl}.`,true);}else refreshStart();}
-// ao entrar: decide entre o que está no aparelho e o que está na conta
-async function clSync(){if(!clUser)return;const uid=clUser.uid;clReady=false;clPick=null;clState='busy';clMsgTx='Conferindo o jogo salvo na sua conta...';clRender();
-  let cl;try{cl=await clPull();}catch(e){clState='err';clMsgTx=clErr(e);clRender();return;}
-  if(!clUser||clUser.uid!==uid)return;
-  const lo=curData(),lt=localT(),linked=clLinked()===uid;clChecked=uid;
-  if(!cl&&!lo){clSetLink(uid);clReady=true;clState='on';clMsgTx='Conta pronta. Seu próximo herói já vai salvar nela também.';clRender();return;}
-  if(!cl){clPick={k:'up',lo};clState='pick';clMsgTx='';clRender();clOpen();return;}
-  if(!lo){clSetLink(uid);clReady=true;useData(cl.d,cl.t);clLast=cl.t;clState='on';clMsgTx='Seu herói da conta foi carregado neste aparelho.';clRender();return;}
-  if(JSON.stringify(lo)===JSON.stringify(cl.d)||(linked&&lt>=cl.t)){clSetLink(uid);clReady=true;clLast=cl.t;clState='on';clMsgTx='';clDirty=lt>cl.t;clRender();if(clDirty)clPush();return;}
-  clPick={k:'both',lo,lt,cl:cl.d,ct:cl.t};clState='pick';clMsgTx='';clRender();clOpen();}
-async function clChoose(k){const p=clPick;if(!p||!clUser)return;clPick=null;clSetLink(clUser.uid);clReady=true;
-  if(k==='cloud'){useData(p.cl,p.ct);clLast=p.ct;clState='on';clMsgTx='Pronto: você está jogando com o herói da conta.';clDirty=false;clRender();}
-  else if(k==='local'){clMsgTx='Subindo o herói deste aparelho...';clRender();const ok=await clPush(true);if(ok)clMsgTx='Pronto: o herói deste aparelho foi salvo na conta.';clRender();}
-  else{clReady=false;clSetLink('');clState='paused';clMsgTx='Tudo bem. Por enquanto este aparelho não salva na conta. Toque em Salvar na conta quando quiser.';clRender();}}
+// clSync e clChoose ficam na versão 15 (jogo salvo separado por conta)
 async function clStart(){const cfg=fbCfg();if(!cfg){clState='off';clRender();return;}
   clState='load';clRender();
   try{await fbLoad();}catch(e){clState='err';clMsgTx='Não consegui ligar a conta online agora (sem internet?). O jogo continua salvando neste aparelho.';clRender();return;}
   fbAuth.onAuthStateChanged(u=>{clUser=u||null;clReady=false;clPick=null;
-    if(u){clSync();}else{clState='out';clRender();}});}
+    if(u){clSync();}else{clState='out';clLeave();clRender();}});}
 // botões da tela de conta
 async function clAct(a){if(clBusy&&a!=='close')return;const em=($('clEmail').value||'').trim(),pw=$('clPass').value||'';
   if(a==='close'){$('cloud').hidden=true;return;}
@@ -3403,7 +3600,7 @@ async function clAct(a){if(clBusy&&a!=='close')return;const em=($('clEmail').val
     else if(a==='new'){clMsgTx='Criando sua conta...';clRender();await fbAuth.createUserWithEmailAndPassword(em,pw);}
     else if(a==='reset'){if(!em){clMsgTx='Digite seu e-mail no campo acima e toque de novo.';return;}await fbAuth.sendPasswordResetEmail(em);clMsgTx='Mandei um e-mail para '+em+' com o link para trocar a senha.';}
     else if(a==='save'){clBusy=false;if(!clReady){clReady=true;clSetLink(clUser.uid);}clMsgTx='Salvando...';clRender();const ok=await clPush(true);if(ok)clMsgTx='Salvo na conta agora.';return;}
-    else if(a==='out'){clBusy=false;await clPush(false);chatClose();arClose();await fbAuth.signOut();profKey='';clMsgTx='Você saiu da conta. O jogo continua salvo neste aparelho.';}
+    else if(a==='out'){clBusy=false;await acctOut();return;}
     $('clPass').value='';}
   catch(e){clMsgTx=clErr(e);}finally{clBusy=false;clRender();}}
 function clOpen(){$('menu').hidden=true;$('cloud').hidden=false;clRender();}
@@ -3415,14 +3612,14 @@ function clRender(){const w=$('cloud');if(!w)return;const cfg=fbCfg(),u=clUser;
   else st='Conectado como '+(u.email||u.displayName||'sua conta')+'.'+(clReady&&clLast?' Salvo na conta em '+clHM(clLast)+'.':'');
   $('clSt').textContent=st;$('clMsg').textContent=clMsgTx;$('clMsg').hidden=!clMsgTx;
   const p=clPick;show('clPick',!!p);
-  if(p){if(p.k==='up'){$('clPickTx').textContent=`Sua conta ainda não tem herói salvo. Quer subir ${clSum(p.lo)}, que está neste aparelho?`;$('clUseL').textContent='Subir este herói para a conta';$('clUseC').hidden=true;$('clLater').textContent='Agora não';}
+  if(p){if(p.k==='up'){$('clPickTx').textContent=`Esta conta ainda não tem herói. Quer levar ${clSum(p.lo)}, que está neste aparelho sem conta?`;$('clUseL').textContent='Levar este herói para a conta';$('clUseC').hidden=true;$('clLater').textContent='Começar do zero nesta conta';}
     else{const cNew=p.ct>=p.lt;$('clPickTx').textContent='Achei um herói neste aparelho e outro na conta. Qual você quer usar? O outro será substituído.';
       $('clUseC').hidden=false;$('clUseC').textContent=`Da conta: ${clSum(p.cl)} · salvo ${clHM(p.ct)}${cNew?' (mais recente)':''}`;
       $('clUseL').textContent=`Deste aparelho: ${clSum(p.lo)} · salvo ${clHM(p.lt)}${cNew?'':' (mais recente)'}`;
       $('clUseC').classList.toggle('ghost',!cNew);$('clUseL').classList.toggle('ghost',cNew);$('clLater').textContent='Decidir depois';}}
   show('clIn',!!cfg&&!!fb&&!u);show('clOut',!!u&&!p);show('clOffTx',!cfg);
   $('clSave').textContent=clReady?'Salvar na conta agora':'Salvar na conta';
-  const b=$('bMCloud'),s=$('bSCloud');const lb=u?'Conta online: conectado':'Conta online: entrar';if(b)b.textContent=lb;if(s){s.textContent=lb;s.hidden=!cfg;}}
+  const b=$('bMCloud'),s=$('bSCloud');const lb=u?'Conta: '+(u.email||'conectado')+' (trocar ou sair)':'Conta online: entrar';if(b)b.textContent=lb;if(s){s.textContent=lb;s.hidden=!cfg;}}
 function r12Update(dt){if(!clUser||!clReady)return;clTimer+=dt;if(clTimer>=CL_EVERY){clTimer=0;if(clDirty)clPush();}}
 function r12Init(){
   $('bMCloud').onclick=()=>clOpen();$('bSCloud').onclick=()=>{audio();clOpen();};
@@ -3501,6 +3698,312 @@ function r12Online(){
     if(a==='f')arChallenge(t.dataset.id);else if(a==='skip'&&arFight){arFight.i=arFight.r.ev.length;arRender();}else if(a==='back'){arFight=null;arErr='';arRender();}});}
 setTimeout(()=>{r12Init();r12Online();},0);
 
+/* ---------- versão 15: monstros e passagens das terras do leste ---------- */
+Object.assign(ET,{a:{max:30,dmg:7,xp:20,spd:40,coin:[2,4]},h:{max:44,dmg:10,xp:30,spd:38,coin:[3,6]},x:{max:38,dmg:8,xp:24,spd:44,coin:[3,5]},
+  l:{max:46,dmg:10,xp:30,spd:40,coin:[3,6]},t:{max:60,dmg:11,xp:36,spd:26,coin:[4,6]},i:{max:32,dmg:9,xp:26,spd:0,coin:[3,5]},y:{max:24,dmg:8,xp:20,spd:60,coin:[2,4]}});
+Object.assign(BEH,{a:'g',h:'g',x:'g',l:'j',t:'j',i:'u',y:'m'});
+Object.assign(HR,{a:10,h:10,x:10,l:12,t:12,i:9,y:9});Object.assign(EYC,{a:5,h:5,x:5,l:6,t:6,i:7,y:14});Object.assign(EH,{a:13,h:13,x:12,l:16,t:16,i:19,y:24});
+Object.assign(SLIME_COL,{a:['#0f4a4a','#1f8a80','#4fd0c0','#d0fff4'],h:['#5a1a0a','#b8361a','#f07a2a','#ffe08a']});
+const CRAB=['#6a1a14','#b83a2a','#e8704a','#ffd0b0'],WOLF=['#16141c','#2e2a38','#4e4860','#8a84a0'],MOSS=['#1e3a1e','#3a6a32','#6a9a4a','#a8d080'],SEAW=['#0f4a4a','#2a8a80','#7ad8c8','#e0fff8'],EMB=['#3a0e06','#8a2a10','#e0661e','#ffd08a'];
+Object.assign(ECOL,{a:SLIME_COL.a,h:SLIME_COL.h,x:CRAB,l:WOLF,t:MOSS,i:SEAW,y:EMB});
+Object.assign(DROP,{a:[.12,.09],h:[.18,.13],x:[.14,.1],l:[.16,.12],t:[.2,.14],i:[.16,.12],y:[.12,.1]});
+BEST.push(['a','Gosma marinha'],['x','Caranguejo-de-pedra'],['t','Golem de musgo'],['l','Lobo sombrio'],['i','Espírito do mar'],['h','Gosma de magma'],['y','Morcego de brasa']);
+for(const [k,n] of BEST.slice(-7))BESTN[k]=n;
+Object.assign(ZNM,{colinas:'Colinas do Vento',sombria:'Floresta Sombria',praia:'Praia das Conchas',ilhas:'Ilhas do Mar',vulcao:'Ilha Vulcânica'});
+// desenhos (cores novas sobre os que já existem, e o caranguejo)
+const wolfSp=boarSp.map(s=>recolor(s,Object.assign(palMap(BOAR,WOLF),{'#d8b890':'#5a5470','#f4ecd8':'#ffffff','#c86a6a':'#ff4a3a'}))),wolfSpR=wolfSp.map(mirror);
+const mossSp=stoneSp.map(s=>recolor(s,Object.assign(palMap(STONE,MOSS),{'#7fe6f5':'#e8f070','#d6fbff':'#ffffff','#4fd0e8':'#c8e050'}))),mossSpR=mossSp.map(mirror);
+const seaWisp=wispSp.map(s=>recolor(s,palMap(WISP,SEAW)));
+const emberBat=batSp.map(s=>recolor(s,Object.assign(palMap(BAT,EMB),{'#ff5a4a':'#fff2a8'})));
+function crab(f){return sprite(18,12,x=>{const C=CRAB;blob(x,9,7,6,3,C);p(x,C[0],4,10,10,1);
+  for(const [lx,o] of f?[[3,1],[5,0],[12,0],[14,1]]:[[3,0],[5,1],[12,1],[14,0]]){p(x,C[0],lx,9+o,1,3-o);}
+  blob(x,2,4,2,2,C);blob(x,15,4,2,2,C);p(x,C[0],2,2,1,1);p(x,C[0],15,2,1,1);p(x,'#1a1424',7,4,1,2);p(x,'#1a1424',10,4,1,2);p(x,'#ffffff',7,3,1,1);p(x,'#ffffff',10,3,1,1);});}
+const crabSp=[crab(0),crab(1)];
+function r13Draw(e){const t=e.type,X=Math.round(e.x),Y=Math.round(e.y);
+  if(t==='x'){const sp=crabSp[Math.floor(e.t*8)%2];shadow(e.x,e.y,6);ctx.drawImage(sp,X-9,Y-11);return true;}
+  if(t==='l'||t==='t'){const fr=Math.floor(e.t*(e.dash>0?14:(e.wx?6:3)))%2;const sp=(t==='l'?(e.face>0?wolfSpR:wolfSp):(e.face>0?mossSpR:mossSp))[fr];shadow(e.x,e.y,7);ctx.drawImage(sp,X-10,Y-13);
+    if(e.wind>0&&Math.floor(time*12)%2){ctx.fillStyle='rgba(255,230,200,.45)';ctx.fillRect(X-9,Y-11,18,11);}return true;}
+  if(t==='i'){const sp=seaWisp[e.wind>0?1:0];shadow(e.x,e.y,5);ctx.drawImage(sp,X-8,Math.round(Y-18-Math.sin(e.t*2.5)*2));return true;}
+  if(t==='y'){const sp=emberBat[Math.floor(e.t*8)%2];const fy=e.y-14+Math.sin(e.t*5)*2;shadow(e.x,e.y,3);ctx.drawImage(sp,X-9,Math.round(fy-5));return true;}
+  return false;}
+// onde nascem os monstros novos (lugares fixos, sorteados uma vez)
+const E13=[];
+{const RR=rng(13013);const rr=(a,b)=>a+Math.floor(RR()*(b-a+1));
+  const box={colinas:[72,2,97,33],sombria:[98,2,133,20],praia:[72,30,104,48],ilhas:[106,22,133,36],vulcao:[113,39,129,51],grutas:[73,53,103,108],abismo:[104,53,134,108]};
+  const used=[];
+  const okAt=(x,y,z)=>inB(x,y)&&zoneOf(x,y)===z&&!solid[id(x,y)]&&!boxHit(x*T+8,y*T+12)&&![DI,BR].includes(ground[id(x,y)])&&!used.some(([a,b])=>Math.abs(a-x)<3&&Math.abs(b-y)<3)&&Math.hypot(x-CAVE_IN.tx,y-CAVE_IN.ty)>5&&!statics.some(o=>{const px=x*T+8,py=y*T+12;return px>=o.x-2&&px<=o.x+o.sp.width+2&&py-8>=o.y&&py-8<=o.y+o.sp.height&&o.sy>py;});
+  const put=(z,type,n,cond)=>{const b=box[z];let k=0;for(let i=0;i<4000&&k<n;i++){const x=rr(b[0],b[2]),y=rr(b[1],b[3]);if(!okAt(x,y,z))continue;used.push([x,y]);E13.push([type,x,y,cond||null]);k++;}};
+  put('colinas','t',5);put('colinas','j',5);put('colinas','u',3);put('colinas','m',4,'night');put('colinas','c',3,'rain');
+  put('sombria','l',8);put('sombria','i',3);put('sombria','u',3);put('sombria','y',3,'night');
+  put('praia','x',7);put('praia','a',6);put('praia','c',3,'rain');
+  put('ilhas','x',4);put('ilhas','a',3);put('ilhas','i',4);
+  put('vulcao','h',6);put('vulcao','y',4);
+  put('grutas','k',4);put('grutas','q',4);put('grutas','o',3);put('grutas','t',3);
+  put('abismo','h',5);put('abismo','y',4);put('abismo','o',3);put('abismo','l',3);}
+function r13Enemies(){for(const [t,x,y,c] of E13)addE(t,[[x,y]],c);}
+// passagem das grutas: entrar pela boca na encosta e sair pela escada
+let cvLock=1,r13Rg='';
+function r13Go(inside){const X=inside?CAVE_IN.tx*T+8:CAVE_IN.x*T+16,Y=inside?CAVE_IN.ty*T+12:(CAVE_IN.y+2)*T+10;
+  for(let i=0;i<14;i++)parts.push({x:P.x+ri(-8,8),y:P.y-ri(0,16),vx:ri(-30,30),vy:-ri(10,40),life:0.6,col:'#d8b890'});
+  P.x=X;P.y=Y;P.dir=inside?0:0;cvLock=1;warpFlash=0.35;shots=[];eshots=[];sfx('warp');
+  toast(inside?REALMS.grutas.n+' · monstros '+rlTxt(RLV.grutas):'De volta às Colinas do Vento',true,'#d8b890');hudCache='';save();}
+function r13Update(dt){if(!P||dg.on)return;
+  const a=Math.hypot(P.x-(CAVE_IN.x*T+16),P.y-((CAVE_IN.y+1)*T+6)),b=Math.hypot(P.x-(CAVE_IN.ex*T+8),P.y-(CAVE_IN.ey*T+12));
+  if(Math.min(a,b)>26)cvLock=0;
+  if(!cvLock){if(a<11)r13Go(true);else if(b<10)r13Go(false);}
+  const rg=regionAt(P.x,P.y);if(rg!==r13Rg){r13Rg=rg;const rr=RLV[rg];if(rr&&ZONE_E[rg]&&P.lvl<rr[0]-1){if(!r13Warn[rg]||performance.now()-r13Warn[rg]>120000){r13Warn[rg]=performance.now();setTimeout(()=>toast(`Cuidado: ${znm(rg)} é perigosa para o nível ${P.lvl}. Os monstros daqui têm nível ${rr[0]} ou mais.`,true,'#ff7a5a'),1600);}}}
+  r13Online(dt);}
+const r13Warn={};
+function r13Online(dt){r15Update(dt);}
+
+/* ================= versão 15: mapa compartilhado ao vivo, PvP no mapa, assassinos e guardas, chat na tela, GM e jogo salvo por conta ================= */
+// Cada jogador só grava o que é seu. No Realtime Database: live/{região}/{uid} (onde o próprio herói está),
+// hits/{vítima} (golpes que eu dei, a vítima aplica em si mesma), kills/{quem derrotou} (a vítima avisa quem a derrotou)
+// e pardon/{uid} (só um GM grava). A lista de GMs (gm/{uid}) só se muda pelo site do Firebase.
+const PVP_LVL=10,PVP_M=0.35,PK_KILL=600,PK_MAX=3600,GUARD_N=2;
+let rt=null,rtOn=false,rtZone='',rtRef=null,rtZRef=null,rtSendT=0,rtBeat=0,rtLastK='',rtSent={},rtErr='',rtWarned=0,rtFail=0;
+let others={},gmSet={},isGM=false,pvpOn=false,pvpFightT=0,pvpHitT={},myHits={},lastHitBy='',lastHitT=-99,bubbles={},guards=[],guardT=0,guardPaid=0;
+let cdOpen=false,cdUnread=0,chatSeen={},chatSub15=null;
+const accKey=uid=>SAVE0+'-u-'+uid;
+const devSave=()=>{try{const t=localStorage.getItem(SAVE0);return t?JSON.parse(t):null;}catch(e){return null;}};
+const devTime=()=>{try{return+localStorage.getItem(SAVE0+'-t')||0;}catch(e){return 0;}};
+const inGameNow=()=>!!P&&$('start').hidden&&$('create').hidden;
+const safeAt=(x,y)=>regionAt(x,y)==='vila';
+const RTS=()=>fb.database.ServerValue.TIMESTAMP;
+const dbUrl=()=>{const c=fbCfg();return c.databaseURL||('https://'+c.projectId+'-default-rtdb.firebaseio.com');};
+const pkMin=()=>Math.ceil((P&&P.pk||0)/60);
+
+/* ---------- jogo salvo separado por conta ---------- */
+// Sem conta: o herói fica em SAVE0. Com conta: cada conta tem o seu, e trocar de conta nunca mistura os dois.
+function clEnter(uid,d,t,ct){
+  const inG=inGameNow();if(inG&&SAVE!==accKey(uid))save();
+  SAVE=accKey(uid);clReady=true;clLast=ct||0;clState='on';clKey='';
+  if(d){try{localStorage.setItem(SAVE,JSON.stringify(d));localStorage.setItem(SAVE+'-t',String(t||Date.now()));}catch(e){}}
+  clDirty=!!d&&(!ct||t>ct);
+  if(d){clMsgTx='';if(inG){const k=o=>JSON.stringify(Object.assign({},o,{clock:0,sky:0,gv:0}));if(k(serialize())!==k(d)){startWith(d);toast(`Herói da conta: ${P.name}, nível ${P.lvl}.`,true);}}else refreshStart();}
+  else{clMsgTx='Esta conta ainda não tem herói. Crie um novo ou carregue um código de backup na tela inicial.';if(inG)toTitle(true);else refreshStart();}
+  clRender();if(clDirty)clPush();on15Start();}
+function clLeave(){if(SAVE===SAVE0)return;const inG=inGameNow();if(inG)save();on15Stop();SAVE=SAVE0;clReady=false;clLast=0;clDirty=false;if(inG)toTitle(true);else refreshStart();}
+function toTitle(noSave){if(!noSave&&inGameNow())save();
+  for(const id of ['menu','bag','shop','attr','beast','backup','bank','manual','r10','chat','arena','gmPanel'])if($(id))$(id).hidden=true;
+  if(dlg.open)closeDlg();cdShow(false);keys.clear();joy.x=0;joy.y=0;$('start').hidden=false;refreshStart();}
+async function clSync(){if(!clUser)return;const uid=clUser.uid;clReady=false;clPick=null;clState='busy';clMsgTx='Conferindo o jogo salvo na sua conta...';clRender();
+  let cl;try{cl=await clPull();}catch(e){clState='err';clMsgTx=clErr(e);clRender();return;}
+  if(!clUser||clUser.uid!==uid)return;clChecked=uid;
+  const K=accKey(uid);let acc=null;try{const s=localStorage.getItem(K);if(s)acc={d:JSON.parse(s),t:+localStorage.getItem(K+'-t')||0};}catch(e){}
+  const dev=devSave(),linked=clLinked();
+  if(!acc&&dev&&linked===uid)acc={d:dev,t:devTime()}; // jogo salvo da versão 14, que já era desta conta
+  const use=acc&&cl?(cl.t>acc.t?cl:acc):(cl||acc);
+  if(!use&&dev&&!linked){clPick={k:'up',lo:dev};clState='pick';clMsgTx='';clRender();clOpen();return;}
+  clEnter(uid,use?use.d:null,use?use.t:0,cl?cl.t:0);}
+async function clChoose(k){const p=clPick;if(!p||!clUser)return;clPick=null;const uid=clUser.uid;
+  if(k==='local'){clSetLink(uid);clEnter(uid,p.lo,devTime()||Date.now(),0);clMsgTx='Pronto: este herói agora também está na sua conta.';clRender();}
+  else clEnter(uid,null,0,0);}
+// sair da conta: guarda na nuvem, volta para a tela inicial e o aparelho volta para o herói sem conta
+async function acctOut(){if(!clUser){toTitle();return;}clMsgTx='Salvando e saindo...';clRender();try{await clPush(true);}catch(e){}
+  on15Stop();try{chatClose();arClose();}catch(e){}try{await fbAuth.signOut();}catch(e){}profKey='';clMsgTx='Você saiu da conta. Entre com outro e-mail para jogar com o herói daquela conta.';clLeave();clRender();}
+
+/* ---------- presença ao vivo e PvP ---------- */
+const zoneKey=()=>{if(!P||dg.on||dead>0&&0)return'';const rh=realmHere();return rh?(rh==='abismo'?'grutas':rh):'o';};
+function lookSig(){const e=s=>P.eq[s]?{r:P.eq[s].r}:null;return JSON.stringify({lk:P.look,eq:{cabeca:e('cabeca'),corpo:e('corpo'),pes:e('pes')}});}
+function myState(){return{x:Math.round(P.x),y:Math.round(P.y),d:P.dir,m:moving?1:0,a:atkT>0?1:0,l:P.lvl,hp:Math.max(0,Math.round(P.hp)),mh:maxHp(),pv:pvpOn?1:0,pk:pkMin(),wr:P.eq.arma?P.eq.arma.r:0,w:P.wing||'',mo:P.mount||''};}
+async function on15Start(){if(!clUser||!fb||rtOn)return;const me=clUser.uid;
+  try{if(!fb.database){await loadJs('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-database-compat.js');}rt=fb.app().database(dbUrl());}
+  catch(e){rtErr='O mapa ao vivo não ligou (sem internet ou o Realtime Database ainda não foi criado).';return;}
+  rtOn=true;rtErr='';rtFail=0;
+  rt.ref('gm').on('value',s=>{gmSet=s.val()||{};const g=gmSet[me]===true;if(g!==isGM){isGM=g;rtSent={};if(isGM){pvpOn=false;guards=[];clearProxies();}}gmUi();pvpUi();},e=>{gmSet={};rtDenied(e);});
+  try{await rt.ref('hits/'+me).remove();await rt.ref('kills/'+me).remove();}catch(e){rtDenied(e);}
+  if(!rtOn||!clUser||clUser.uid!==me)return;
+  rt.ref('hits/'+me).on('child_added',s=>{const v=s.val();s.ref.remove().catch(()=>{});if(v)onHit(v);},rtDenied);
+  rt.ref('kills/'+me).on('child_added',s=>{const v=s.val();s.ref.remove().catch(()=>{});if(v)onKill(v);},rtDenied);
+  rt.ref('pardon/'+me).on('value',s=>{if(s.val()){s.ref.remove().catch(()=>{});if(P&&P.pk>0){P.pk=0;guards=[];toast('Um GM perdoou a sua pena. Seu nome voltou ao normal.',true,'#ffe08a');save();}}},()=>{});
+  chatSub();pvpUi();}
+function rtDenied(e){const c=String((e&&(e.code||e.message))||'');if(rtWarned)return;rtWarned=1;
+  rtErr=/permission|PERMISSION/.test(c)?'O mapa ao vivo foi recusado pelo Firebase. Confira as regras do Realtime Database no passo a passo.':'O mapa ao vivo não respondeu. Confira se o Realtime Database foi criado no Firebase.';
+  toast(rtErr,false,'#ffb070');}
+function on15Stop(){leaveZone();if(rt&&clUser){const me=clUser.uid;for(const p of ['hits/','kills/','pardon/'])try{rt.ref(p+me).off();}catch(e){}try{rt.ref('gm').off();}catch(e){}}
+  if(chatSub15){try{chatSub15();}catch(e){}chatSub15=null;}
+  rtOn=false;isGM=false;gmSet={};pvpOn=false;others={};guards=[];clearProxies();cdShow(false);gmUi();pvpUi();}
+function leaveZone(){if(rtZRef){try{rtZRef.off();}catch(e){}rtZRef=null;}if(rtRef){try{rtRef.onDisconnect().cancel();rtRef.remove();}catch(e){}rtRef=null;}rtZone='';others={};clearProxies();}
+function enterZone(z){if(!rt||!clUser)return;const me=clUser.uid;rtZone=z;rtSent={};rtLastK='';
+  rtRef=rt.ref('live/'+z+'/'+me);try{rtRef.onDisconnect().remove();}catch(e){}
+  const s=Object.assign(myState(),{n:String(P.name||'Aventureiro').slice(0,20),c:P.cls,k:lookSig(),gm:!!isGM,t:RTS()});rtSent=Object.assign({},s);rtLastK=s.k;
+  rtRef.set(s).catch(e=>{rtDenied(e);});rtSendT=0.25;rtBeat=15;
+  rtZRef=rt.ref('live/'+z);
+  const up=(snap,isNew)=>{const id=snap.key;if(id===me)return;const v=snap.val();if(!v||typeof v.x!=='number')return;let o=others[id];
+    if(!o){o=others[id]={uid:id,x:v.x,y:v.y,age:0};if(isNew&&v.n&&$('start').hidden)toast(v.n+' está por perto.',false,'#9fe0ff');}
+    Object.assign(o,{tx:v.x,ty:v.y,d:v.d|0,m:v.m|0,a:v.a|0,n:String(v.n||'Aventureiro').slice(0,20),c:CLS[v.c]?v.c:'guerreiro',l:v.l|0,hp:+v.hp||0,mh:+v.mh||1,pv:v.pv|0,pk:v.pk|0,gm:v.gm===true&&gmSet[id]===true,w:WINGS[v.w]?v.w:'',mo:MOUNTS[v.mo]?v.mo:'',wr:RAR[v.wr]?v.wr:0,age:0});
+    if(typeof v.k==='string'&&v.k!==o.k){o.k=v.k;try{const q=JSON.parse(v.k);LOOKS['op'+id]=gearLook(buildLook(q.lk||{}),q.eq||null,o.c);for(const k of [...charCache.keys()])if(k.startsWith('op'+id))charCache.delete(k);o.ok=1;}catch(e){o.ok=0;}}};
+  rtZRef.on('child_added',s=>up(s,true),rtDenied);rtZRef.on('child_changed',s=>up(s,false));rtZRef.on('child_removed',s=>{delete others[s.key];});}
+function rtSend(dt){rtSendT-=dt;rtBeat-=dt;if(!rtRef)return;const s=myState(),d={};let n=0;
+  if(rtSendT<=0){for(const k in s)if(s[k]!==rtSent[k]){d[k]=s[k];n++;}
+    if(time%2<dt||rtLastK===''){const k=lookSig();if(k!==rtLastK){d.k=k;rtLastK=k;n++;}}
+    if(n){rtSendT=moving?0.25:0.4;}}
+  if(n||rtBeat<=0){d.t=RTS();rtBeat=15;Object.assign(rtSent,d);rtRef.update(d).catch(e=>{rtFail++;if(rtFail>3)rtDenied(e);});}}
+function r15Update(dt){
+  if(P&&P.pk>0&&running()){P.pk=Math.max(0,P.pk-dt);if(P.pk<=0){guards=[];toast('Sua pena acabou. Seu nome voltou ao normal.',true,'#7cf07a');save();pvpUi();}}
+  pvpFightT-=dt;
+  updGuards(dt);
+  if(rtOn&&clUser){const z=inGameNow()?zoneKey():'';if(z!==rtZone){leaveZone();if(z)enterZone(z);}if(rtZone)rtSend(dt);}
+  for(const id in others){const o=others[id];o.age+=dt;o.x+=(o.tx-o.x)*Math.min(1,dt*10);o.y+=(o.ty-o.y)*Math.min(1,dt*10);
+    if(o.age>45){delete others[id];continue;}
+    // esbarrar: os heróis não atravessam um ao outro
+    if(inGameNow()&&dead<=0){const dx=P.x-o.x,dy=P.y-o.y,L=Math.hypot(dx,dy);if(L<9&&L>0.01)tryMove(dx/L*(9-L)*0.5,dy/L*(9-L)*0.5);else if(L<=0.01)tryMove(1,0);}}
+  syncProxies();
+  for(const k in bubbles)if(time-bubbles[k].t>6)delete bubbles[k];
+  pvpUi();}
+// quem pode ser atacado: fora da vila, os dois com nível 10 ou mais, e nenhum dos dois é GM
+const canHit=o=>pvpOn&&!isGM&&!o.gm&&o.ok&&P.lvl>=PVP_LVL&&o.l>=PVP_LVL&&!safeAt(P.x,P.y)&&!safeAt(o.x,o.y)&&o.age<20&&o.hp>0&&Math.hypot(o.x-P.x,o.y-P.y)<260;
+function clearProxies(){if(enemies.some(e=>e.pv))enemies=enemies.filter(e=>!e.pv);}
+function syncProxies(){const want=new Set();if(rtZone&&dead<=0)for(const id in others){const o=others[id];if(canHit(o))want.add(id);}
+  for(const e of enemies)if(e.pv&&!want.has(e.uid))e._rm=1;
+  if(enemies.some(e=>e._rm))enemies=enemies.filter(e=>!e._rm);
+  for(const id of want){const o=others[id];let e=enemies.find(q=>q.pv&&q.uid===id);
+    if(!e){e={pv:1,uid:id,type:'g',sc:1.3,x:o.x,y:o.y,sx:o.x,sy:o.y,hp:1e9,max:1e9,dead:false,t:0,hit:0,cd:9,xp:0,ename:o.n,lvl:o.l};enemies.push(e);}
+    e.x=o.x;e.y=o.y;e.hp=e.max;e.dead=false;}}
+// o golpe acertou outro jogador: manda para ele, e é ele quem aplica em si mesmo
+function pvpStrike(e,d){const o=others[e.uid];if(!o||!canHit(o)||!rtOn)return;if(time-(pvpHitT[e.uid]||-9)<0.3)return;pvpHitT[e.uid]=time;
+  const crit=R()*100<critCh();if(crit)d=Math.round(d*critMul());d=Math.max(1,Math.round(d));
+  float(o.x,o.y-26,(crit?d+'!':String(d)),'#ffb0d0');sfx('hit');for(let i=0;i<4;i++)parts.push({x:o.x,y:o.y-10,vx:ri(-40,40),vy:ri(-50,-10),life:0.4,col:'#ff8a8a'});
+  myHits[e.uid]=time;pvpFightT=10;
+  rt.ref('hits/'+e.uid).push({f:clUser.uid,d,n:String(P.name||'').slice(0,20),t:RTS()}).catch(()=>{});}
+function onHit(h){if(!P||!inGameNow()||dead>0||isGM)return;const o=others[h.f];
+  if(!o||!o.pv||o.gm||o.l<PVP_LVL||P.lvl<PVP_LVL||safeAt(P.x,P.y)||Math.hypot(o.x-P.x,o.y-P.y)>320)return;
+  const d=Math.max(1,Math.round((+h.d||0)*PVP_M));const hp0=P.hp,was=dead;
+  hurtPlayer(d,P.x-o.x,P.y-o.y);pvpFightT=10;lastHitBy=h.f;lastHitT=time;
+  if(!pvpOn&&P.hp<hp0&&(!o._warn||time-o._warn>8)){o._warn=time;toast(o.n+' está te atacando! Ligue o PvP para revidar, ou corra para a vila.',true,'#ff9a7a');}
+  if(was<=0&&dead>0){ // fui derrotado por outro jogador: aviso quem foi
+    const ag=myHits[h.f]&&time-myHits[h.f]<60?1:0;
+    rt.ref('kills/'+h.f).push({f:clUser.uid,n:String(P.name||'').slice(0,20),pk:P.pk>0?1:0,ag,l:P.lvl,t:RTS()}).catch(()=>{});
+    setTimeout(()=>toast('Você foi derrotado por '+o.n+'.',true,'#ff9a7a'),300);}}
+function onKill(k){if(!P)return;const o=others[k.f];const nm=String(k.n||(o&&o.n)||'um jogador').slice(0,20);
+  if(!o||!myHits[k.f]||time-myHits[k.f]>15)return; // só vale se eu realmente acertei essa pessoa agora há pouco
+  P.pvpK=(P.pvpK||0)+1;
+  if(k.pk){const g=50*Math.max(1,k.l|0);P.gold+=g;toast(`Você derrotou ${nm}, um assassino procurado. A Guarda te paga ${fmtN(g)} de ouro.`,true,'#ffe08a');}
+  else if(k.ag){toast(`Você derrotou ${nm}, que te atacou primeiro. Foi legítima defesa.`,true,'#9fe0ff');}
+  else{P.pk=Math.min(PK_MAX,(P.pk||0)+PK_KILL);guardT=2;toast(`Você derrotou ${nm}. Agora você é um assassino: nome vermelho por ${pkMin()} minutos de jogo e os guardas vão te caçar.`,true,'#ff5a4a');sfx('fail');}
+  save();pvpUi();}
+
+/* ---------- guardas que caçam assassinos ---------- */
+const overworld=()=>!dg.on&&!realmHere()&&P.y<OVER*T;
+function guardSpot(){for(let i=0;i<40;i++){const a=R()*6.283,r=120+R()*60,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;const tx=Math.floor(x/T),ty=Math.floor(y/T);
+  if(!inB(tx,ty)||ty>=OVER)continue;if(solid[id(tx,ty)]||boxHit(x,y))continue;return{x,y};}return null;}
+function gMove(g,dx,dy){if(dx&&!boxHit(g.x+dx,g.y))g.x+=dx;if(dy&&!boxHit(g.x,g.y+dy))g.y+=dy;}
+function updGuards(dt){guardT-=dt;
+  if(!P||!(P.pk>0)||isGM||!inGameNow()||!overworld()){if(guards.length&&P&&!(P.pk>0))guards=[];return;}
+  if(!running())return;
+  if(guards.length<GUARD_N&&guardT<=0){const s=guardSpot();if(s){guards.push({x:s.x,y:s.y,dir:0,cd:1,stuck:0,fr:0});guardT=6;if(guards.length===1)toast('Guardas da vila estão atrás de você!',true,'#ff7a5a');}}
+  const sp=C().spd*1.12;
+  for(const g of guards){const dx=P.x-g.x,dy=P.y-g.y,L=Math.hypot(dx,dy)||1;g.cd-=dt;
+    if(L>420){const s=guardSpot();if(s){g.x=s.x;g.y=s.y;}continue;}
+    if(L>12&&dead<=0){const ox=g.x,oy=g.y;gMove(g,dx/L*sp*dt,dy/L*sp*dt);g.mv=1;g.fr+=dt;if(Math.hypot(g.x-ox,g.y-oy)<sp*dt*0.3){g.stuck+=dt;if(g.stuck>1.5){g.stuck=0;const s=guardSpot();if(s){g.x=s.x;g.y=s.y;}}}else g.stuck=0;}
+    else g.mv=0;
+    g.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0);
+    if(L<16&&g.cd<=0&&dead<=0&&hurtCd<=0){g.cd=1.2;const d=Math.max(1,Math.round(maxHp()*0.3));P.hp-=d;hurtCd=0.6;lastHurt=0;sfx('hurt');shake=0.25;float(P.x,P.y-22,'-'+d,'#ff5a4a');
+      if(P.hp<=0){P.hp=0;dead=2.2;P.pk=Math.floor(P.pk/2);guards=[];guardT=20;toast(P.pk>0?`Os guardas te pegaram. Metade da pena foi cumprida: faltam ${pkMin()} minutos.`:'Os guardas te pegaram. Sua pena terminou.',true,'#ff7a5a');save();}}}}
+function drawGuard(g){const fr=g.mv?Math.floor(g.fr*9)%4:0;shadow(g.x,g.y,5);ctx.drawImage(charSprite('bento',g.dir,fr),Math.round(g.x)-9,Math.round(g.y)-21);
+  ctx.fillStyle='#c8c8d0';const [dx,dy]=DIRV[g.dir];ctx.fillRect(Math.round(g.x+dx*7)-1,Math.round(g.y-14+dy*4),2,10);ctx.fillStyle='#e8eef8';ctx.fillRect(Math.round(g.x+dx*7)-2,Math.round(g.y-16+dy*4),4,3);}
+// pagar para limpar a pena (com o Capitão Bento ou pelo botão PvP)
+const pkGold=()=>pkMin()*(200+20*P.lvl),pkGems=()=>Math.max(1,Math.ceil(pkMin()/2));
+function pkPay(){if(!(P.pk>0))return;const g=pkGold(),j=pkGems();
+  say([{who:'bento',text:`${P.name}, seu nome está na lista de assassinos por mais ${pkMin()} minutos de jogo. Posso limpar agora por ${fmtN(g)} de ouro ou ${j} ${j>1?'joias':'joia'}. Ou espere a pena passar, longe dos guardas.`,
+    choices:[{label:`Pagar ${fmtN(g)} de ouro`,fn:()=>{closeDlg();if(P.gold<g){toast('Ouro insuficiente.');sfx('fail');return;}P.gold-=g;pkClear();}},
+      {label:`Pagar ${j} ${j>1?'joias':'joia'}`,fn:()=>{closeDlg();if(P.gems<j){toast('Joias insuficientes.');sfx('fail');return;}P.gems-=j;pkClear();}},
+      {label:'Agora não',fn:()=>closeDlg()}]}]);}
+function pkClear(){P.pk=0;guards=[];sfx('quest');toast('Pena paga. Seu nome voltou ao normal e os guardas pararam de te seguir.',true,'#7cf07a');save();pvpUi();}
+
+/* ---------- botões e desenho ---------- */
+function pvpToggle(){if(!P||!inGameNow())return;
+  if(P.pk>0&&!pvpOn){pkPay();return;}
+  if(!fbCfg()){toast('O jogo online ainda não foi ligado nesta cópia do jogo.');return;}
+  if(!clUser){toast('Entre na sua conta para jogar com outras pessoas no mapa.');clOpen();return;}
+  if(isGM){toast('Como GM você não entra no PvP: ninguém te ataca e você não ataca ninguém.');return;}
+  if(pvpOn){if(pvpFightT>0){toast(`Você está em luta. O PvP só desliga ${Math.ceil(pvpFightT)} s depois do último golpe.`);return;}pvpOn=false;toast('PvP desligado. Você não ataca outros jogadores.');}
+  else{if(P.lvl<PVP_LVL){toast(`O PvP libera no nível ${PVP_LVL}.`);return;}pvpOn=true;sfx('swing');toast('PvP ligado: seus golpes acertam outros jogadores fora da vila. Derrotar quem não te atacou deixa seu nome vermelho.',true,'#ffb070');}
+  rtSendT=0;pvpUi();}
+let pvpSig='';
+function pvpUi(){const b=$('bPvp');if(!b)return;const r=$('onRow');const show=!!fbCfg()||(P&&P.pk>0);if(r&&r.hidden===show)r.hidden=!show;
+  const pk=P&&P.pk>0,s=(pvpOn?1:0)+'|'+(pk?pkMin():0)+'|'+(isGM?1:0);if(s===pvpSig)return;pvpSig=s;
+  b.classList.toggle('on',pvpOn);b.classList.toggle('pk',!!pk);$('pvpTx').textContent=pk?pkMin()+'m':pvpOn?'on':'';
+  b.setAttribute('aria-pressed',pvpOn?'true':'false');b.title=pk?'Assassino: toque para pagar a pena':pvpOn?'PvP ligado (P)':'Ligar PvP (P)';}
+function gmUi(){const b=$('bGm');if(b)b.hidden=!isGM;}
+const nameCol=(pk,pv,gm)=>gm?'#ffe08a':pk?'#ff5a4a':pv?'#ffb070':'#bfe8ff';
+function drawOther(o){if(!o.ok)return;const fr=o.m?Math.floor(time*9)%4:0,x=Math.round(o.x),y=Math.round(o.y);
+  const mo=o.mo&&MOUNTS[o.mo];let off=0;if(mo){off=6;ctx.fillStyle=mo.c;ctx.fillRect(x-8,y-7,16,6);ctx.fillStyle=mo.c2;ctx.fillRect(x-8,y-2,16,1);ctx.fillRect(x-6,y-1,2,2);ctx.fillRect(x+4,y-1,2,2);}
+  shadow(o.x,o.y,5);ctx.save();ctx.translate(0,-off);const w=o.w&&WINGS[o.w];if(w&&o.d!==1)drawWingsAt(w,x,y);
+  if(o.hp<=0)ctx.globalAlpha=0.45;
+  ctx.drawImage(charSprite('op'+o.uid,o.d,fr),x-9,y-21);drawWeapon(ctx,x,y,o.d,o.c,!!o.a,RAR[o.wr].c);if(w&&o.d===1)drawWingsAt(w,x,y);ctx.globalAlpha=1;ctx.restore();}
+function myNameCol(){return isGM?'#ffe08a':P.pk>0?'#ff5a4a':pvpOn?'#ffb070':'#f5c542';}
+function bubble(t,X,Y){ctx.font='500 12px "Nunito",sans-serif';const s=t.length>34?t.slice(0,33)+'…':t,w=ctx.measureText(s).width+12;
+  ctx.fillStyle='rgba(250,246,232,.95)';ctx.fillRect(Math.round(X-w/2),Math.round(Y-18),Math.round(w),17);ctx.fillRect(Math.round(X-2),Math.round(Y-1),4,3);ctx.fillStyle='#1a1424';ctx.fillText(s,X,Y-3);}
+// ganchos no desenho e na lógica existentes (sem mudar o que já funcionava)
+{const _l=r10List;r10List=function(list){_l(list);if(rtZone)for(const id in others){const o=others[id];if(o.ok)list.push({sy:o.y,r10:()=>drawOther(o)});}for(const g of guards)list.push({sy:g.y,r10:()=>drawGuard(g)});};
+ const _p=r10Plates;r10Plates=function(sx,sy,hy){_p(sx,sy,hy);
+   if(bubbles.me)bubble(bubbles.me.x,sx(P.x),sy(hy)-(P.title?36:20));
+   if(rtZone)for(const id in others){const o=others[id];if(!o.ok)continue;const hy2=o.y-(LOOKS['op'+id]&&LOOKS['op'+id].hat==='wizard'?27:23)-(o.mo?6:0),X=sx(o.x),Y=sy(hy2);if(X<-80||X>VW+80||Y<-40||Y>VH+60)continue;
+     plate((o.gm?'[GM] ':'')+o.n+' · '+o.l,X,Y,nameCol(o.pk,o.pv,o.gm));
+     if(o.pk)plateS('Assassino · '+o.pk+' min',X,Y-18,'#ff8a7a');else if(o.pv&&!o.gm)plateS('PvP',X,Y-18,'#ffcf9a');
+     const w=30;ctx.fillStyle='#0b0d14';ctx.fillRect(X-w/2-1,Y+2,w+2,5);ctx.fillStyle=o.pk?'#ff5a4a':'#5ad06a';ctx.fillRect(X-w/2,Y+3,w*clamp(o.hp/(o.mh||1),0,1),3);
+     if(bubbles[id])bubble(bubbles[id].x,X,Y-(o.pk||o.pv?36:20));}
+   for(const g of guards)plate('Guarda',sx(g.x),sy(g.y-23),'#ff9a7a');};
+ const _d=damageEnemy;damageEnemy=function(e,d,dx,dy){if(e&&e.pv){pvpStrike(e,d);return;}return _d(e,d,dx,dy);};
+ const _u=updateEnemies;updateEnemies=function(dt){if(!enemies.some(e=>e.pv))return _u(dt);const px=enemies.filter(e=>e.pv);enemies=enemies.filter(e=>!e.pv);try{_u(dt);}finally{enemies.push(...px);}};
+ const _r=render;render=function(){if(!enemies.some(e=>e.pv))return _r();const px=enemies.filter(e=>e.pv);enemies=enemies.filter(e=>!e.pv);try{_r();}finally{enemies.push(...px);}};
+ const _ob=openBackup;openBackup=function(){$('backup').classList.remove('fromStart');_ob();};
+ const _rs=refreshStart;refreshStart=function(){_rs();const u=clUser,b=$('bSOut');if(b){b.hidden=!u;if(u)b.textContent='Sair da conta ('+(u.email||'conta')+')';}};
+ const _bt=bentoMenu;bentoMenu=function(){if(P&&P.pk>0){pkPay();return;}return _bt.apply(this,arguments);};}
+
+/* ---------- chat na tela ---------- */
+function chatSub(){if(chatSub15||!fbDb||!clUser)return;let first=true;
+  chatSub15=fbDb.collection('chat').orderBy('t','desc').limit(CHAT_N).onSnapshot(q=>{chatMsgs=q.docs.map(d=>Object.assign({id:d.id},d.data())).reverse();
+    const me=clUser&&clUser.uid;
+    for(const m of chatMsgs){if(chatSeen[m.id])continue;chatSeen[m.id]=1;if(first)continue;const mine=m.u===me;
+      if(mine)bubbles.me={x:m.x,t:time};else{bubbles[m.u]={x:m.x,t:time};if(!cdOpen)cdUnread++;}}
+    first=false;chatRender();cdRender();},e=>{chatErr=clErr(e);cdRender();});}
+function cdShow(on){cdOpen=!!on;const d=$('chatDock');if(!d)return;d.hidden=!on;if(on){const tr=$('topRight');d.style.top=(tr.offsetTop+tr.offsetHeight+8)+'px';cdUnread=0;cdRender();}const dot=$('chatDot');if(dot)dot.hidden=!cdUnread||on;}
+function cdToggle(){if(cdOpen){cdShow(false);return;}if(!onlineCheck())return;$('menu').hidden=true;chatSub();cdShow(true);setTimeout(()=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches)$('cdIn').focus();},50);}
+function cdRender(){const dot=$('chatDot');if(dot)dot.hidden=!cdUnread||cdOpen;if(!cdOpen)return;const me=clUser&&clUser.uid,box=$('cdList');
+  box.innerHTML=chatMsgs.length?chatMsgs.slice(-20).map(m=>{const gm=gmSet[m.u]===true;return`<div class="cdM${m.u===me?' me':''}${gm?' gm':''}"><b>${gm?'[GM] ':''}${escH(m.n)}</b> ${escH(m.x)}${isGM&&m.u!==me?`<button class="cdDel" data-del="${escH(m.id)}" aria-label="Apagar mensagem">apagar</button>`:''}</div>`;}).join(''):'<p class="hint">Nenhuma mensagem ainda. Diga oi!</p>';
+  box.scrollTop=box.scrollHeight;$('cdErr').textContent=chatErr;$('cdErr').hidden=!chatErr;}
+async function cdSend(){const inp=$('cdIn'),x=(inp.value||'').replace(/\s+/g,' ').trim().slice(0,140);if(!x||!clUser)return;
+  const wait=CHAT_GAP-(nowMs()-chatLastSend)/1000;if(wait>0){chatErr='Espere '+Math.ceil(wait)+' s para mandar outra mensagem.';cdRender();return;}
+  chatLastSend=nowMs();inp.value='';chatErr='';
+  try{const b=fbDb.batch(),uid=clUser.uid;b.set(fbDb.collection('chatRate').doc(uid),{t:serverT()});b.set(fbDb.collection('chat').doc(),{u:uid,n:String((P&&P.name)||'Aventureiro').slice(0,20),x,t:serverT()});await b.commit();}
+  catch(e){chatErr=/permission/.test((e&&e.code)||'')?'Mensagem não enviada: espere alguns segundos entre uma e outra.':clErr(e);inp.value=x;}cdRender();}
+async function cdDel(id){if(!isGM||!fbDb)return;try{await fbDb.collection('chat').doc(id).delete();toast('Mensagem apagada.');}catch(e){chatErr='O Firebase não deixou apagar. Confira se a sua conta está na coleção admins do Firestore.';cdRender();}}
+
+/* ---------- painel do GM ---------- */
+function gmOpen(){if(!isGM)return;$('menu').hidden=true;$('gmPanel').hidden=false;gmRender();}
+function gmRender(){const w=$('gmBody');if(!w||$('gmPanel').hidden)return;const L=Object.values(others).filter(o=>o.ok).sort((a,b)=>(b.pk-a.pk)||a.n.localeCompare(b.n));
+  w.innerHTML=`<p class="hint">${rtZone?'Jogadores nesta região agora: '+L.length+'.':'Você não está no mapa ao vivo agora.'} Como GM você não entra no PvP, os guardas não te seguem e você pode apagar mensagens do chat.</p>`+
+    (L.length?L.map(o=>`<div class="gmRow"><div><b style="color:${nameCol(o.pk,o.pv,o.gm)}">${escH(o.n)}</b><small>${(CLS[o.c]||CLS.guerreiro).name} nível ${o.l}${o.pk?' · assassino por '+o.pk+' min':''}${o.pv?' · PvP ligado':''}</small></div><span><button class="small" data-gm="go" data-id="${escH(o.uid)}">Ir até</button>${o.pk?`<button class="small" data-gm="pd" data-id="${escH(o.uid)}">Perdoar</button>`:''}</span></div>`).join(''):'');}
+function gmAct(a,id){const o=others[id];if(!o||!isGM)return;
+  if(a==='go'){for(const [dx,dy] of [[14,0],[-14,0],[0,14],[0,-14],[0,0]]){if(!boxHit(o.x+dx,o.y+dy)){P.x=o.x+dx;P.y=o.y+dy;break;}}$('gmPanel').hidden=true;warpFlash=0.3;toast('Você foi até '+o.n+'.');}
+  else if(a==='pd'){rt.ref('pardon/'+id).set(RTS()).then(()=>toast('Pena de '+o.n+' perdoada.',true,'#ffe08a')).catch(()=>toast('O Firebase não deixou perdoar. Confira a lista gm no Realtime Database.'));}}
+
+/* ---------- ligar tudo ---------- */
+setTimeout(()=>{
+  $('bChat').onclick=()=>cdToggle();$('bPvp').onclick=()=>pvpToggle();$('bGm').onclick=()=>gmOpen();
+  $('cdClose').onclick=()=>cdShow(false);$('cdSend').onclick=()=>cdSend();
+  $('cdIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cdSend();}else if(e.key==='Escape'){e.preventDefault();cdShow(false);$('cdIn').blur();}});
+  $('cdList').addEventListener('click',e=>{const t=e.target.closest('[data-del]');if(t)cdDel(t.dataset.del);});
+  $('bMChat').onclick=()=>{$('menu').hidden=true;cdToggle();};
+  $('gmClose').onclick=()=>{$('gmPanel').hidden=true;};
+  $('gmBody').addEventListener('click',e=>{const t=e.target.closest('[data-gm]');if(t)gmAct(t.dataset.gm,t.dataset.id);});
+  $('bMExit').onclick=()=>{$('menu').hidden=true;if(clUser)acctOut();else toTitle();};
+  $('bSOut').onclick=()=>acctOut();
+  $('bSBackup').onclick=()=>{const b=$('backup');b.classList.add('fromStart');b.hidden=false;$('bkIn').value='';$('bkOut').value='';bkArm=0;$('bkLoad').textContent='Carregar este código';$('bkMsg').textContent=clUser?'Cole o código do herói. Ele vai ficar nesta conta ('+(clUser.email||'conta')+').':'Cole o código do herói. Sem entrar numa conta, ele fica salvo só neste aparelho.';};
+  window.addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(!running()||dlg.open)return;
+    if(e.code==='KeyT'&&!e.repeat){e.preventDefault();cdToggle();}else if(e.code==='KeyP'&&!e.repeat)pvpToggle();});
+  setInterval(()=>{if(!$('gmPanel').hidden)gmRender();const b=$('bMExit');if(b)b.textContent=clUser?'Sair da conta':'Voltar à tela inicial';},1000);
+  pvpUi();refreshStart();
+},0);
+// usado só pelos testes automáticos
+window.__on15={st:()=>({rtZone,rtOn,isGM,pvpOn,guards:guards.map(g=>[Math.round(g.x),Math.round(g.y)]),pk:P&&P.pk,SAVE,px:enemies.filter(e=>e.pv).length,others:Object.values(others).map(o=>({n:o.n,x:Math.round(o.x),y:Math.round(o.y),pk:o.pk,pv:o.pv,gm:o.gm,ok:o.ok,hp:o.hp})),cdOpen,cdUnread,dead,hp:P&&P.hp,rtErr}),
+  strike:()=>{const e=enemies.find(q=>q.pv);if(e)damageEnemy(e,dmgBase()*3,1,0);return!!e;},hit:o=>onHit(o),pvp:v=>{pvpOn=v;}};
+// herói novo ou código carregado sem conta: o herói do aparelho deixa de ser de uma conta antiga
+{const _ng=newGame;newGame=function(){if(SAVE===SAVE0)clSetLink('');return _ng.apply(this,arguments);};}
+
 /* ---------- manual do jogo: montado a partir dos dados do próprio jogo, então fica sempre atualizado ---------- */
 const MNT=[['inicio','Começo'],['classes','Classes'],['niveis','Níveis'],['itens','Equipamentos'],['loja','Loja'],['monstros','Monstros'],['regioes','Regiões'],['masmorra','Masmorra'],['missoes','Missões'],['evolucao','Árvore e renascer'],['lenda','Nível alto e lenda'],['colecao','Mascotes e conquistas'],['junto','Jogar junto']];
 let mnTab='inicio';
@@ -3520,8 +4023,14 @@ function mnInicio(){
   +mnP('O dia, a noite e a chuva mudam os monstros: morcegos só saem à noite e gosmas azuis só aparecem com chuva.')
   +mnP('Um ponto de exclamação (!) em cima de um morador quer dizer que ele tem algo para você. Um ponto de interrogação (?) quer dizer que você já pode entregar o que ele pediu.')
   +mnP('A seta dourada na tela aponta para a missão que você está seguindo. Quando houver mais de uma, toque na setinha do quadro de missão para trocar qual seguir.')
-  +mnH('Conta online')+mnP('Na tela inicial ou no Menu, toque em Conta online. Dá para entrar com a conta Google ou com e-mail e senha (toque em Criar conta na primeira vez). Conectado, o herói também fica guardado na sua conta a cada dois minutos e quando você fecha ou pausa o jogo, e você continua de outro celular ou do computador. Se o aparelho e a conta tiverem heróis diferentes, o jogo pergunta qual usar e mostra qual é o mais recente. Para sair, abra Conta online e toque em Sair da conta. Sem internet, o jogo segue salvando no aparelho.')
-  +mnH('Chat e arena')+mnP('Com a conta conectada, o Menu mostra o Chat online, onde aparecem as últimas 30 mensagens de todos os jogadores (uma mensagem a cada 5 segundos), e a Arena (PvP). Na arena você desafia o herói salvo de outro jogador, do jeito que ele está equipado, e a luta acontece sozinha. São 10 lutas por dia. Vitória dá ouro e pontos de arena, e a cada 3 vitórias vem uma joia; derrota tira pontos. Cada jogador tem o seu próprio jogo salvo, missões e placar: uma luta só muda o seu placar, nunca o do adversário.')
+  +mnH('Conta online')+mnP('Na tela inicial ou no Menu, toque em Conta online. Dá para entrar com a conta Google ou com e-mail e senha (toque em Criar conta na primeira vez). Conectado, o herói também fica guardado na sua conta a cada dois minutos e quando você fecha ou pausa o jogo, e você continua de outro celular ou do computador. Se o aparelho e a conta tiverem heróis diferentes, o jogo pergunta qual usar e mostra qual é o mais recente. Cada conta tem o seu próprio herói: ao entrar com outro e-mail, o jogo carrega o herói daquela conta, sem misturar. Para sair, use Menu, Sair da conta: o jogo guarda tudo na nuvem e volta para a tela inicial. Sem internet, o jogo segue salvando no aparelho.')
+  +mnH('Mapa ao vivo')+mnP('Com a conta conectada, você vê os outros jogadores que estão na mesma região, andando de verdade, com nome e nível. Dá para se encontrar, esbarrar e caçar juntos. O mundo aberto é uma região só; cada terra mágica e as Grutas do Eco são outra.')
+  +mnH('PvP: lutar contra outros jogadores')+mnP('A partir do nível 10, toque no botão das espadas cruzadas (ou tecla P) para ligar o PvP. Ligado, seus golpes e especiais acertam outros jogadores, com 35% da força normal. A vila é segura: lá ninguém luta. Quem está com o PvP desligado ainda pode ser atacado; o jogo avisa para você ligar e revidar ou correr para a vila.')
+  +mnTable(['Nome','O que quer dizer'],[['Azul claro','outro jogador (o seu nome fica amarelo)'],['Laranja','PvP ligado'],['Vermelho, com "Assassino"','derrotou alguém que não tinha atacado primeiro'],['Dourado, com [GM]','mestre do jogo']])
+  +mnP('Quem derrota um jogador que não começou a briga vira assassino por 10 minutos de jogo (somam até 60). Os guardas da vila saem atrás de assassinos no mundo aberto e batem forte. Derrotar um assassino não dá pena e ainda paga ouro. Se você revidou, não conta como assassinato.')
+  +mnP('Para limpar o nome: espere o tempo passar jogando, ou toque nas espadas (ou fale com o Capitão Bento) e pague em ouro ou em joias. Ser derrotado pelos guardas corta o tempo pela metade.')
+  +mnH('Chat na tela')+mnP('O botão do balão abre o chat por cima do jogo, sem pausar (tecla T). Um pontinho verde avisa mensagem nova, e a fala aparece num balão em cima de quem está perto. Até 140 letras, uma mensagem a cada 5 segundos.')
+  +mnH('Arena')+mnP('No Menu fica também a Arena. Na arena você desafia o herói salvo de outro jogador, do jeito que ele está equipado, e a luta acontece sozinha. São 10 lutas por dia. Vitória dá ouro e pontos de arena, e a cada 3 vitórias vem uma joia; derrota tira pontos. Cada jogador tem o seu próprio jogo salvo, missões e placar: uma luta só muda o seu placar, nunca o do adversário.')
   +mnP('No menu você também encontra o Bestiário (os monstros que você já enfrentou) e o Backup do personagem (um código para guardar seu progresso).');}
 function mnClasses(){
   let h=mnP('Escolha a classe ao criar o herói. Dá para trocar depois em Menu, Mudar herói, sem perder o nível.');
@@ -3578,8 +4087,9 @@ function mnMonstros(){
   return h;}
 function mnRegioes(){
   let h=mnP('Cada região tem uma faixa de nível. Os monstros acompanham o seu nível até o teto da região. Se você estiver mais de 5 níveis acima do teto, eles dão metade da experiência, então vale a pena ir para lugares mais fortes.');
-  const R=[['campo','Milharal e vila'],['brejo','Brejo das Rãs'],['bosque','Bosque Antigo'],['caverna',REALMS.caverna.n],['jardim',REALMS.jardim.n],['torre',REALMS.torre.n],['santuario',REALMS.santuario.n]];
+  const R=[['campo','Milharal e vila'],['brejo','Brejo das Rãs'],['bosque','Bosque Antigo'],['colinas',ZNM.colinas],['praia',ZNM.praia],['sombria',ZNM.sombria],['ilhas',ZNM.ilhas],['grutas',REALMS.grutas.n],['vulcao',ZNM.vulcao],['abismo',REALMS.abismo.n],['caverna',REALMS.caverna.n],['jardim',REALMS.jardim.n],['torre',REALMS.torre.n],['santuario',REALMS.santuario.n]].filter(([k])=>RLV[k]);
   h+=mnTable(['Região','Monstros'],R.map(([k,n])=>[n,rlTxt(RLV[k])]));
+  h+=mnH('Terras do leste')+mnP('Depois do Bosque Antigo o mundo continua: Colinas do Vento, Floresta Sombria ao norte, Praia das Conchas e o mar. Pontes de madeira levam às Ilhas do Mar, com um farol, e à Ilha Vulcânica. Na encosta das colinas fica a entrada das Grutas do Eco; lá no fundo, o Abismo das Grutas é o lugar mais perigoso fora dos portais.');
   h+=mnH('Portais')+mnP('As quatro regiões mágicas ficam atrás de portais. Cada portal abre por uma missão da história e pede um nível mínimo e equipamentos de uma raridade, todos funcionando.')
   +mnTable(['Portal','Nível','Equipamentos'],[['cav',REALMS.caverna.n],['jar',REALMS.jardim.n],['tor',REALMS.torre.n],['est',REALMS.santuario.n]].map(([k,n])=>{const g=GATE[k];return[n,g.lvl,`${g.n} peças ${RAR[g.r].n} ou melhores`];}));
   return h;}
@@ -3646,7 +4156,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='cd9a69e3';
+  var PAGE_VER='ea0eb18c';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
