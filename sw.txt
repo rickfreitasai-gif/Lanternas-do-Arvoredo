@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho para abrir sem internet. Versão muda a cada atualização do jogo.
-const CACHE='lanternas-e6707217';
+const CACHE='lanternas-98544762';
 const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "fonts/fonts.css", "fonts/nunito-0.woff2", "fonts/nunito-1.woff2", "fonts/pixelify-2.woff2", "fonts/pixelify-3.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
