@@ -482,6 +482,7 @@ body{font-weight:700;letter-spacing:.01em;}
       <button class="btn ghost" id="bMUpd" hidden>Procurar atualização</button>
       <button class="btn" id="bResume">Voltar ao jogo</button>
       <button class="btn ghost" id="bMExit">Sair da conta</button>
+      <button class="btn ghost" id="bMTrail">Especializações</button>
       <button class="btn ghost" id="bMManual"><span class="bookIco"></span>Manual do jogo</button>
       <div class="row2"><button class="btn ghost" id="bMTree">Árvore e renascer</button><button class="btn ghost" id="bMAch">Conquistas</button></div>
       <div class="row2"><button class="btn ghost" id="bMCol">Mascotes e montarias</button><button class="btn ghost" id="bMMp">Jogar junto</button></div>
@@ -636,6 +637,37 @@ body{font-weight:700;letter-spacing:.01em;}
     </div>
   </div>
 
+<style>#trail28{display:grid;gap:8px;min-width:0;color:#edeefa;font:600 13px/1.3 Nunito,sans-serif}
+#trail28 button{font:inherit;min-width:0;cursor:pointer;color:inherit;touch-action:manipulation}
+#trail28 button:disabled{cursor:default}
+#trail28 button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.head28,.choices28,.pair28{display:flex;align-items:stretch;gap:6px}
+.head28{justify-content:space-between;align-items:center;color:#abb7d2;font-size:12px}
+.head28 b{color:#ffe6a0;text-align:right}
+.choices28 button,.tile28,.node28{border-radius:9px;background:#151e30;border:1px solid #3d4962;text-align:center}
+.choices28 button,.pair28 button{flex:1 1 0;display:grid;place-items:center;align-content:center;padding:7px 2px;gap:4px;min-height:58px}
+#trail28 .choices28 button{color:var(--tone);font-weight:800;font-size:12px;overflow-wrap:anywhere}
+#trail28 [aria-pressed=true]{background:linear-gradient(140deg,#2e3446,#192130);border-color:var(--path);box-shadow:inset 0 -2px var(--path)}
+#trail28 .tier28{color:var(--path);text-align:center;font-size:14px;font-weight:800}
+.node28{padding:9px 2px;background:#182132;border-color:var(--path);font-size:12px}
+.node28 em{display:inline-block;color:#101624;background:var(--path);padding:1px 5px;border-radius:5px;margin-right:7px;font-style:normal;font-weight:900}
+#trail28 .locked28,.pair28 button:disabled{opacity:.66;border-color:#53637c}
+#trail28 small,#trail28 p{color:#bfcbe0;font-size:12px;margin:0}
+#trail28 p{text-align:center}
+.fork28,.join28{width:50%;margin:0 auto -8px;border:1px solid #6e7b93;border-bottom:none;text-align:center;height:10px}
+.fork28{margin-top:8px}.fork28 span{background:#161c2b;padding:0 6px;position:relative;top:-10px;color:#c7d2e7;font-size:11px}
+.join28{transform:rotate(180deg);margin:-8px auto 0}
+#trail28 .apply28{padding:10px;border:0;background:var(--path);color:#121725;border-radius:8px;font-weight:900;min-height:42px}
+#trail28 .apply28:disabled{background:#2b3449;color:#c2cee3}
+#r10Tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;max-width:100%;padding-bottom:3px}
+#r10Tabs button{flex:none}
+#r10 .mnCard{grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 54px)}
+@media(max-height:500px){#r10 .mnCard{gap:4px;padding:6px 12px}#r10 h2{font-size:16px;margin:0}#r10Close{padding:5px}}
+#r10{grid-template-columns:minmax(0,1fr)}
+#r10 .mnCard{min-width:0;width:min(100%,440px);box-sizing:border-box}
+#r10Body{grid-template-columns:minmax(0,1fr)}
+@media(max-width:360px){#r10 .mnCard{padding:10px}#trail28 .choices28 button{font-size:11px}#trail28 .node28{font-size:11px}}
+</style>
   <div id="r10" class="overlay" hidden>
     <div class="card atCard mnCard">
       <h2 id="r10T">Árvore de habilidades</h2>
@@ -1426,7 +1458,7 @@ let P=null; // jogador (dados + runtime)
 const C=()=>CLS[P.cls]||CLS.guerreiro;
 let gearC=null;const gearChanged=()=>{gearC=null;heroDirty=true;};
 function gear(){if(gearC)return gearC;const g={atk:0,hp:0,def:0,spd:0,crit:0,dodge:0,leech:0,hpP:0,atkP:0,sets:[]};for(const s of SLOTS){const it=P.eq[s];if(!it||!reqOk(it))continue;const st=itemStats(it);for(const k in st)g[k]+=st[k];}
-  applySets(g);evoGear(g);r10Gear(g);r11Gear(g);g.def=Math.min(60,g.def);g.spd=Math.min(30,g.spd);return gearC=g;}
+  applySets(g);evoGear(g);r10Gear(g);r11Gear(g);stats28(g);g.def=Math.min(60,g.def);g.spd=Math.min(30,g.spd);return gearC=g;}
 const maxHp=()=>{const c=C(),g=gear();return Math.round((c.hp[0]+(P.lvl-1)*c.hp[1]+g.hp+attrHp())*(1+g.hpP/100));};
 const maxMp=()=>{const c=C();return Math.round((c.mp[0]+(P.lvl-1)*c.mp[1]+attrMp())*(P.evo&&P.cls==='mago'?1.25:1));};
 const xpNext=()=>40+(P.lvl-1)*30;
@@ -2282,7 +2314,7 @@ function attack(){if(atkCd>0)return;const c=C();atkT=0.22;atkCd=c.cd*atkSpdMul()
   for(const e of enemies){if(e.dead)continue;if(Math.hypot(e.x-hx,(e.y-EYCe(e))-hy)<HRe(e)+5+(rc>1?7:0))damageEnemy(e,dmgBase()+ri(0,3),dx,dy);}}
 function skill(){if(!running()||dlg.open||dead>0||magCd>0)return;const c=C();
   const cost=r10Cost(c.cost,'s');if(P.mp<cost){toast('Sem mana para '+c.skill+'. Ela volta sozinha, ou beba uma poção azul.');return;}
-  P.mp-=cost;if(r10Free)float(P.x,P.y-24,'Eco!','#c8b8ff');magCd=0.6;const [dx,dy]=DIRV[P.dir];
+  P.mp-=cost;sigil28();if(r10Free)float(P.x,P.y-24,'Eco!','#c8b8ff');magCd=0.6;const [dx,dy]=DIRV[P.dir];
   if(P.cls==='guerreiro'){sfx('spin');spinT=0.35;atkCd=0.3;booms.push({x:P.x,y:P.y-6,t:0,k:'spin',r:36});shake=Math.max(shake,0.1);
     for(const e of enemies){if(e.dead)continue;const ex=e.x-P.x,ey=(e.y-EYCe(e))-(P.y-6),d=Math.hypot(ex,ey);if(d<36+HRe(e)*0.5){const L=d||1;damageEnemy(e,Math.round(dmgBase()*1.5*skM())+ri(0,3),ex/L,ey/L);}}return;}
   if(P.cls==='arqueiro'){sfx('bow');const a=Math.atan2(dy,dx);for(const o of [-0.28,0,0.28])shots.push({k:'arrow',x:P.x+dx*6,y:P.y-8+dy*6,vx:Math.cos(a+o)*240,vy:Math.sin(a+o)*240,life:0.7,dmg:Math.round(dmgBase()*0.8*skM())+ri(0,2),aoe:1});return;}
@@ -2345,7 +2377,7 @@ function rollDrops(e){const luck=(P.buffs.sorte>0?2:1)*r11Luck();
   const [pi,pg]=DROP[e.type];if(R()<pi*luck)dropItem(e,e.z||1);if(R()<pg*luck)dropGem(e);if((e.z||1)>=1.8)dropStone(e,0.015*luck);}
 function dropItem(e,k){const it=makeItem(randSlot(),P.lvl+ri(-1,1)+((e.z||1)>1.4?1:0),rollRarity(k));pickups.push({k:'item',it,x:e.x,y:e.y,vx:ri(-40,40),vy:ri(-40,40),t:0});}
 function dropGem(e){pickups.push({k:'gem',x:e.x,y:e.y,vx:ri(-40,40),vy:ri(-40,40),t:0});}
-function addXp(n){P.xp+=n;while(P.xp>=xpNext()){P.xp-=xpNext();P.lvl++;P.pts=(P.pts||0)+ptsPerLvl();P.hp=maxHp();P.mp=maxMp();toast('Subiu para o nível '+P.lvl+'! +'+ptsPerLvl()+' pontos de atributo',true);sfx('lvl');
+function addXp(n){P.xp+=n;while(P.xp>=xpNext()){P.xp-=xpNext();P.lvl++;if(P.evo&&(P.lvl===30||P.lvl===40)){gearChanged();if((P.lvMax||0)<P.lvl)toast(P.lvl===40&&fork28()?'Talento final ativado!':'Veja as especializações no menu.',true)}P.pts=(P.pts||0)+ptsPerLvl();P.hp=maxHp();P.mp=maxMp();toast('Subiu para o nível '+P.lvl+'! +'+ptsPerLvl()+' pontos de atributo',true);sfx('lvl');
   for(let i=0;i<24;i++)parts.push({x:P.x+ri(-8,8),y:P.y-ri(0,16),vx:ri(-20,20),vy:-ri(20,60),life:0.9,col:i%2?'#f5c542':'#fff3a8'});}}
 function hurtPlayer(d,fx,fy){if(hurtCd>0||dead>0)return;if(R()*100<dodgeCh()){hurtCd=0.35;float(P.x,P.y-22,'Esquivou!','#9fe0ff');return;}d=Math.max(1,Math.round(d*C().armor*(1-gear().def/100)));d=r10Hurt(d);if(d<=0){hurtCd=0.35;return;}P.hp-=d;hurtCd=0.8;lastHurt=0;sfx('hurt');shake=0.18;float(P.x,P.y-22,'-'+d,'#ff7a6a');
   const L=Math.hypot(fx,fy)||1;tryMove(fx/L*8,fy/L*8);
@@ -2604,7 +2636,7 @@ function render(){
     if(o.en){drawEnemy(o.en);continue;}
     if(o.pl)drawPlayer();else if(o.r10)o.r10();
   }
-  r10Fx();elFx();
+  r10Fx();elFx();glow28();
   // tiros
   for(const sh of shots){trail25(sh);const X=Math.round(sh.x),Y=Math.round(sh.y);
     if(sh.k==='arrow'){const L=Math.hypot(sh.vx,sh.vy)||1,ux=sh.vx/L,uy=sh.vy/L;ctx.strokeStyle='#c9a46a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sh.x-ux*7,sh.y-uy*7);ctx.lineTo(sh.x,sh.y);ctx.stroke();ctx.fillStyle='#e8eef8';ctx.fillRect(Math.round(sh.x+ux*1)-1,Math.round(sh.y+uy*1)-1,2,2);ctx.fillStyle='#e8e0c8';ctx.fillRect(Math.round(sh.x-ux*7)-1,Math.round(sh.y-uy*7)-1,2,2);}
@@ -2730,7 +2762,7 @@ function serialize(){const o=JSON.parse(JSON.stringify(P));o.clock=clock;o.sky={
 let saveFailed24=false;
 function save(){if(!P||!$('start').hidden||!$('create').hidden)return;try{localStorage.setItem(SAVE,JSON.stringify(serialize()));clMarkLocal();saveFailed24=false;}catch(e){if(!saveFailed24)toast('Falha ao salvar no aparelho. Copie o código no menu Backup do personagem.',true);saveFailed24=true;}}
 function loadSave(){try{const t=localStorage.getItem(SAVE);return t?JSON.parse(t):null;}catch(e){return null;}}
-function startWith(data){fx22.length=0;field22=null;
+function startWith(data){pulse28=null;fx22.length=0;field22=null;
   P=Object.assign(freshState(),data||{});
   // saves antigos: sem classe, sem itens
   if(!CLS[P.cls])P.cls='guerreiro';
@@ -2959,7 +2991,7 @@ const DGE=[26,17],DGIN=[63,104],DGOUT=[63,106],DG_LVL=10,EVO_LVL=20,BANKMAX=30;
 npcs.push({k:'iara',name:'Mestra Iara, a mentora',x:13*T+8,y:17*T+12,dir:0},{k:'cida',name:'Dona Cida, a banqueira',x:17*T+8,y:17*T+12,dir:0},{k:'doran',name:'Doran, o guardião da masmorra',x:(DGE[0]+1)*T+8,y:DGE[1]*T+12,dir:2});
 const EVO={guerreiro:'Paladino das Lanternas',arqueiro:'Patrulheiro do Vento',mago:'Arcanista Estelar'};
 const EVOD={guerreiro:'+15% de vida, +8% de defesa e +10% de ataque',arqueiro:'+8% de crítico, ataques 10% mais rápidos e +10% de ataque',mago:'+25% de mana, especiais 20% mais fortes e +10% de ataque'};
-const clsName=()=>P.evo&&EVO[P.cls]?EVO[P.cls]:C().name;
+const clsName=()=>path28()?path28()[0]:P.evo&&EVO[P.cls]?EVO[P.cls]:C().name;
 function evoGear(g){if(!P.evo)return;g.atkP+=10;if(P.cls==='guerreiro'){g.hpP+=15;g.def+=8;}else if(P.cls==='arqueiro')g.crit+=8;}
 const ptsPerLvl=()=>P.evo?7:5;
 const dg={on:0,floor:0,clearT:0,lock:0,started:0};
@@ -3312,9 +3344,9 @@ function r10Plates(sx,sy,hy){if(P.title)plateS(P.title,sx(P.x),sy(hy)-18,'#ffe08
     const X=sx(m.x),Y=sy(mhy)+2,w=30;ctx.fillStyle='#0b0d14';ctx.fillRect(X-w/2-1,Y,w+2,5);ctx.fillStyle='#5ad06a';ctx.fillRect(X-w/2,Y+1,w*clamp(m.hp/(m.mh||1),0,1),3);}}
 function plateS(t,X,Y,col){ctx.font='600 11px "Nunito",sans-serif';const w=ctx.measureText(t).width+8;ctx.fillStyle='rgba(15,18,27,.7)';ctx.fillRect(Math.round(X-w/2),Math.round(Y-14),Math.round(w),14);ctx.fillStyle=col;ctx.fillText(t,X,Y-2);}
 /* ================= painel ================= */
-const R10T=[['lenda','Lenda'],['tree','Árvore'],['pets','Mascotes'],['ride','Asas e montarias'],['ach','Conquistas'],['rb','Renascer'],['mp','Jogar junto']];
+const R10T=[['trail','Especializações'],['lenda','Lenda'],['tree','Árvore'],['pets','Mascotes'],['ride','Asas e montarias'],['ach','Conquistas'],['rb','Renascer'],['mp','Jogar junto']];
 let r10Tab='tree',r10Msg='',r10Arm='';
-function openR10(tab){if(!P)return;$('menu').hidden=true;$('attr').hidden=true;r10Tab=tab||r10Tab;r10Msg='';r10Arm='';$('r10').hidden=false;renderR10();}
+function openR10(tab){if(!P)return;$('menu').hidden=true;$('attr').hidden=true;r10Tab=tab||r10Tab;init28();$('r10Body').scrollTop=0;r10Msg='';r10Arm='';$('r10').hidden=false;renderR10();}
 function closeR10(){$('r10').hidden=true;hudCache='';save();}
 const own=(k,list)=>(P[list]||[]).includes(k);
 function costTx(d){const a=[];if(d.gold)a.push(fmtN(d.gold)+' ouro');if(d.gems)a.push(d.gems+' joias');if(d.stones)a.push(d.stones+' pedras');return a.join(' + ');}
@@ -3324,10 +3356,10 @@ function colRow(kind,k,d,list,cur){const has=own(k,list),on=cur===k,ach=d.ach&&A
   const how=has?(on?'Em uso':'Seu'):ach?'Prêmio da conquista "'+ach.n+'"':(d.lvl&&P.lvl<d.lvl&&!P.rb?'Libera no nível '+d.lvl+' · ':'')+costTx(d);
   const btn=has?`<button data-r="use" data-k="${kind}:${k}">${on?'Guardar':'Usar'}</button>`:ach?'':`<button data-r="buy" data-k="${kind}:${k}"${canBuy(d)?'':' disabled'}>Comprar</button>`;
   return`<div class="bsRow r10Row"><i style="background:${d.c}"></i><div><b>${d.n}</b><small>${d.d}</small><small>${how}</small></div>${btn}</div>`;}
-function renderR10(){if($('r10').hidden)return;const T={tree:'Árvore de habilidades',pets:'Mascotes',ride:'Asas e montarias',ach:'Conquistas e títulos',rb:'Renascimento',mp:'Jogar junto',lenda:'Provas de lenda'};
+function renderR10(){if($('r10').hidden)return;const T={trail:'Trilhas da Mestra',tree:'Árvore de habilidades',pets:'Mascotes',ride:'Asas e montarias',ach:'Conquistas e títulos',rb:'Renascimento',mp:'Jogar junto',lenda:'Provas de lenda'};
   $('r10T').textContent=T[r10Tab];$('r10Tabs').innerHTML=R10T.map(([k,n])=>`<button class="chip${k===r10Tab?' on':''}" data-rt="${k}">${n}</button>`).join('');
   let h='';
-  if(r10Tab==='tree'){h=`<p class="mnP">Pontos livres: <b style="color:#ffe08a">${tFree()}</b>. Você ganha 1 ponto a cada 2 níveis, mais a cada renascimento e 3 a cada prova de lenda. Cada ramo libera uma habilidade especial com ${TCAPN} pontos gastos nele.</p><p class="mnP">Limite por habilidade: <b style="color:#ffe08a">${tMax()}</b>. ${tNext()?'Sobe +1 no nível '+tNext()+' e em cada faixa lendária (100, 125, 150, 175, 200, 250, 300, 400 e 500).':'Você chegou ao limite máximo.'}</p>`;
+  if(r10Tab==='trail')h=panel28();else if(r10Tab==='tree'){h=`<p class="mnP">Pontos livres: <b style="color:#ffe08a">${tFree()}</b>. Você ganha 1 ponto a cada 2 níveis, mais a cada renascimento e 3 a cada prova de lenda. Cada ramo libera uma habilidade especial com ${TCAPN} pontos gastos nele.</p><p class="mnP">Limite por habilidade: <b style="color:#ffe08a">${tMax()}</b>. ${tNext()?'Sobe +1 no nível '+tNext()+' e em cada faixa lendária (100, 125, 150, 175, 200, 250, 300, 400 e 500).':'Você chegou ao limite máximo.'}</p>`;
     for(const br of TBR){const sp=tSpentB(br.k);h+=`<div class="secT">${br.n[P.cls]} · ${sp} pontos</div>`;
       br.nodes.forEach((nd,i)=>{const k=tKey(br.k,i),r=tRank(k),lvl=tLvLock(nd,r),lock=(sp<tReq(i)&&!r)||lvl;
         h+=`<div class="bsRow r10Row"><i style="background:${lock?'#2a3048':'#5aa8ff'}"></i><div><b>${nd.n} ${r}/${tMax()}</b><small>${nd.d} por ponto${r?' · agora '+nd.d.replace(/\d+/g,m=>String(+m*r)):''}</small>${lvl?`<small>Libera no nível ${nd.lv}</small>`:lock?`<small>Precisa de ${tReq(i)} pontos neste ramo</small>`:''}</div><button data-r="tp" data-k="${k}"${lock||r>=tMax()||!tFree()?' disabled':''}>+1</button></div>`;});
@@ -3352,9 +3384,10 @@ function renderR10(){if($('r10').hidden)return;const T={tree:'Árvore de habilid
   else if(r10Tab==='lenda')h=r11Panel();
   else h=mpPanel();
   if(r10Msg)h=`<p class="mnP" style="color:#7cf07a">${r10Msg}</p>`+h;
+  const tab28=$('r10Tabs').querySelector('.on');if(tab28)$('r10Tabs').scrollLeft=Math.max(0,tab28.offsetLeft-$('r10Tabs').offsetLeft-10);
   const sc=$('r10Body').scrollTop;$('r10Body').innerHTML=h;$('r10Body').scrollTop=sc;}
 function r10Click(b){const a=b.dataset.r,k=b.dataset.k||'';r10Msg='';
-  if(a==='tp'){if(!tFree())return;const cap=k.endsWith('c');if(cap){const br=k[0];if(tSpentB(br)<TCAPN||tRank(k))return;}else{const i=+k[1],nd=(TBR.find(b=>b.k===k[0])||{nodes:[]}).nodes[i];if(!nd||tRank(k)>=tMax()||tSpentB(k[0])<tReq(i)||tLvLock(nd,tRank(k)))return;}
+  if(a==='trail'){action28(k);return}if(a==='tp'){if(!tFree())return;const cap=k.endsWith('c');if(cap){const br=k[0];if(tSpentB(br)<TCAPN||tRank(k))return;}else{const i=+k[1],nd=(TBR.find(b=>b.k===k[0])||{nodes:[]}).nodes[i];if(!nd||tRank(k)>=tMax()||tSpentB(k[0])<tReq(i)||tLvLock(nd,tRank(k)))return;}
     P.tree[k]=tRank(k)+1;gearChanged();sfx('equip');if(cap){r10Msg='Habilidade liberada: '+TCAP[P.cls][k[0]].n+'!';sfx('quest');}}
   else if(a==='treset'){const rc=P.lvl<=20&&!P.rb?0:P.lvl*30;if(r10Arm!=='tree'){r10Arm='tree';renderR10();return;}r10Arm='';if(P.gold<rc){r10Msg='Faltam moedas para refazer a árvore.';}else{P.gold-=rc;P.tree={};gearChanged();r10Msg='Todos os pontos voltaram. Distribua de novo.';sfx('coin');}}
   else if(a==='buy'||a==='use'){const[kind,id]=k.split(':'),T={pet:[PETS,'pets','pet'],wing:[WINGS,'wings','wing'],mount:[MOUNTS,'mounts','mount']}[kind];const d=T[0][id];
@@ -3436,10 +3469,10 @@ function r10Start(){for(const k of ['pets','wings','mounts'])if(!Array.isArray(P
   if(!P.tree||typeof P.tree!=='object')P.tree={};if(!P.ach||typeof P.ach!=='object')P.ach={};if(typeof P.rb!=='number')P.rb=0;
   if(typeof P.tpE!=='number'){P.tpE=Math.floor(P.lvl/2);P.tpL=P.lvl;}if(typeof P.tpL!=='number')P.tpL=P.lvl;
   petPos=null;achT=3;gearChanged();}
-$('r10Tabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;r10Tab=b.dataset.rt;r10Msg='';r10Arm='';renderR10();$('r10Body').scrollTop=0;});
+$('r10Tabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;r10Tab=b.dataset.rt;init28();r10Msg='';r10Arm='';renderR10();$('r10Body').scrollTop=0;});
 $('r10Body').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&!b.disabled)r10Click(b);});
 $('r10Close').onclick=()=>closeR10();
-$('bMTree').onclick=()=>openR10('tree');$('bMCol').onclick=()=>openR10('pets');$('bMAch').onclick=()=>openR10('ach');$('bMMp').onclick=()=>openR10('mp');$('atTree').onclick=()=>openR10('tree');
+$('bMTrail').onclick=()=>openR10('trail');$('bMTree').onclick=()=>openR10('tree');$('bMCol').onclick=()=>openR10('pets');$('bMAch').onclick=()=>openR10('ach');$('bMMp').onclick=()=>openR10('mp');$('atTree').onclick=()=>openR10('tree');
 
 /* ---- armas novas aparecem nos drops depois do nível 15 e 30 ---- */
 const wkMax=()=>!P?0:P.rb>0||P.lvl>=WK_LVL[2]?2:P.lvl>=WK_LVL[1]?1:0;
@@ -3465,7 +3498,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=27,GAME_VER_TX='Versão 27';
+const GAME_VER=28,GAME_VER_TX='Versão 28';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -8033,6 +8066,79 @@ function stream27(i,x,y){
 MNT.splice(1,0,['v27','Novidades 27']);
 MNF.v27=()=>mnP('Margens de Arvoredo • Versão 27')+mnTable(['Recurso','Novidade'],[['Qualidade gráfica','No menu, toque para alternar entre baixa, média e alta. Alta acrescenta sombras e reflexos.'],['Masmorras','Os pisos mudam conforme o tema e ganham detalhes dourados no andar do chefe.'],['Criaturas','Novos sapos, javalis, cogumelos cuspidores e monstros de pedra.'],['Herói','As cores do equipamento aparecem nos ombros, cabeça e botas quando o visual novo está ativo.']]);
 
+// V28 • Trilhas da Mestra. A escolha é independente de P.tree e P.tpE.
+const paths28={
+ guerreiro:[
+ ['Paladino','#ffd075','Vida e proteção',['Voto solar','hpP',10],['Égide','def',5],['Aurora','skP',12],['Fortaleza','hpP',15]],
+ ['Berserker','#ff8c64','Ataques pesados',['Ímpeto','atkP',8],['Frenesi','crit',4],['Sangue quente','leech',2],['Ruptura','cdm',25]],
+ ['Cavaleiro Negro','#c5a0ff','Drenagem de vida',['Pacto','leech',2],['Cota de ônix','def',5],['Lâmina sombria','atkP',7],['Eclipse','skP',18]]],
+ mago:[
+ ['Necromante','#8de8ab','Drenagem e resistência',['Ceifa','leech',2],['Ossos antigos','hpP',10],['Toque espectral','atkP',7],['Réquiem','skP',18]],
+ ['Elementalista','#ff9961','Dano de habilidades',['Centelha','skP',12],['Gelo vivo','def',5],['Chama dupla','crit',4],['Tempestade','skP',16]],
+ ['Arcano','#b9abff','Recarga e precisão',['Pulso','cdr',7],['Passo astral','dodge',4],['Convergência','skP',12],['Dobra temporal','cdr',9]]],
+ arqueiro:[
+ ['Caçador','#aadc79','Mobilidade e resistência',['Passo leve','spd',7],['Instinto','dodge',4],['Flecha farpada','atkP',7],['Vigor da mata','hpP',16]],
+ ['Assassino','#e69cfa','Críticos e esquiva',['Emboscada','crit',5],['Névoa','dodge',4],['Sanguessuga','leech',2],['Execução','cdm',25]],
+ ['Atirador','#74d9ff','Precisão a distância',['Mira firme','atkP',8],['Ponta de aço','cdm',18],['Respiração','crit',4],['Alvo marcado','atkP',10]]]
+};
+const explain28={hpP:'vida máxima',atkP:'ataque',skP:'dano de habilidades',crit:'chance de crítico',cdm:'dano crítico',leech:'roubo de vida',dodge:'esquiva',def:'defesa',spd:'movimento',cdr:'redução de recarga'};
+const glyph28=[
+ 'M4 4L12 1L20 4V11Q20 17 12 22Q4 17 4 11Z M12 5V17 M7 10H17',
+ 'M5 21L19 4 M12 3L20 2L22 10L17 8L16 5Z M4 4L19 21 M2 10L4 2L12 3L8 5L7 8Z',
+ 'M12 2L21 8L17 18L12 22L7 18L3 8Z M7 10L11 12 M17 10L13 12 M12 15V20',
+ 'M8 20V16Q2 14 4 8Q6 2 12 2Q18 2 20 8Q22 14 16 16V20Z M8 10L10 11 M16 10L14 11 M12 17V20',
+ 'M11 2Q21 12 19 17Q17 22 12 22Q2 21 5 10L8 13Z M12 14L10 19L14 19Z',
+ 'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z M4 3L5 4 M19 20L20 21',
+ 'M4 20Q1 5 21 3Q19 23 4 20L16 8 M10 14V9 M10 14H15',
+ 'M3 21L17 7 M12 8L21 3L16 12 M6 13L11 18 M7 3L4 6 M20 17L17 20',
+ 'M3 21L21 3 M14 3H21V10 M5 4Q20 4 20 19L5 4 M3 16L8 21'];
+let pick28=0,side28=0,pulse28=null;
+function path28(){
+ const v=P&&P.trail28;
+ return P&&P.evo&&v&&v.cls===P.cls&&Number.isInteger(v.id)?paths28[P.cls]?.[v.id]:null
+}
+function fork28(){return path28()&&[1,2].includes(P.trail28.side)&&lvTop()>=30?P.trail28.side:0}
+function init28(){pick28=path28()?P.trail28.id:0;side28=fork28()}
+function stats28(g){
+ const p=path28();if(!p)return;
+ function add(node){const [,k,v]=node;g[k]=(g[k]||0)+v}
+ add(p[3]);const side=fork28();if(side){add(p[3+side]);if(lvTop()>=40)add(p[6])}
+}
+function action28(k){
+ if(/^p[012]$/.test(k)){pick28=+k[1];side28=path28()===paths28[P.cls][pick28]?fork28():0}
+ else if(/^s[12]$/.test(k)&&P.evo&&lvTop()>=30)side28=+k[1];
+ else if(k==='apply'&&P.evo&&paths28[P.cls][pick28]&&(lvTop()<30||side28)){
+  P.trail28={cls:P.cls,id:pick28,side:lvTop()>=30?side28:0};
+  gearChanged();P.hp=Math.min(P.hp,maxHp());P.mp=Math.min(P.mp,maxMp());hudCache='';hud();save();sfx('equip');
+  toast('Especialização ativa: '+path28()[0],true,path28()[1]);
+ }
+ renderR10();
+}
+function panel28(){
+ const list=paths28[P.cls],p=list[pick28],n=lvTop(),active=path28(),has=P.evo&&n>=30;
+ const icon=i=>'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+glyph28[Object.keys(paths28).indexOf(P.cls)*3+i]+'"/></svg>';
+ const desc=a=>'+'+a[2]+'% '+explain28[a[1]];
+ const branch=i=>'<button class="tile28" data-r="trail" data-k="s'+i+'" aria-pressed="'+(side28===i)+'" '+(has?'':'disabled')+'><b>'+p[i+3][0]+'</b><small>'+desc(p[i+3])+'</small></button>';
+ const same=active===p&&fork28()===side28;
+ const can=P.evo&&(!has||side28)&&!same;
+ const hint=!P.evo?'No nível 20, fale com a Mestra Iara na vila, vença o andar 5 da masmorra e volte até ela.':!has?'Escolha uma especialização. O próximo talento abre no nível 30.':!side28?'Escolha um dos dois talentos do nível 30.':n<40?'O último talento será ativado no nível 40.':'O talento final acompanha sua escolha de nível 30.';
+ return '<section id="trail28" style="--path:'+p[1]+'"><div class="head28"><span>'+C().name+' · Nv '+P.lvl+'</span><b>'+(active?'Ativa · '+active[0]:'Sem especialização')+'</b></div><div class="choices28">'+list.map((x,i)=>'<button style="--tone:'+x[1]+'" data-r="trail" data-k="p'+i+'" aria-pressed="'+(i===pick28)+'">'+icon(i)+'<span>'+x[0]+'</span></button>').join('')+'</div><div class="tier28">'+p[2]+'</div><div class="node28 '+(!P.evo?'locked28':'')+'"><em>20</em><b>'+p[3][0]+'</b> · '+desc(p[3])+'</div><div class="fork28"><span>Nv 30 · escolha um</span></div><div class="pair28">'+branch(1)+branch(2)+'</div><div class="join28"></div><div class="node28 '+(!side28||n<40?'locked28':'')+'"><em>40</em><b>'+p[6][0]+'</b> · '+desc(p[6])+'</div><p>'+hint+'</p><button class="apply28" data-r="trail" data-k="apply" '+(can?'':'disabled')+'>'+(!P.evo?'Aguardando evolução':has&&!side28?'Escolha um talento':same?'Escolha ativa':active?'Aplicar mudança':'Ativar '+p[0])+'</button><small>Troca gratuita. Seus pontos da árvore original ficam intactos. Valem os limites de atributos do jogo.</small></section>';
+}
+function sigil28(){
+ const p=path28();if(!p||!V19.on||quiet22.matches||ui16.low)return;
+ pulse28={x:P.x,y:P.y-2,t:time,c:p[1],id:P.trail28.id}
+}
+function glow28(){
+ if(!pulse28)return;
+ const {x,y,t,c,id}=pulse28,k=(time-t)/.55;
+ if(k<0||k>=1){pulse28=null;return}
+ ctx.save();ctx.translate(x,y);ctx.scale(1,.52);ctx.rotate(k*.6);ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.globalAlpha=(1-k)*.85;
+ const r=14+19*k;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();ctx.fillStyle=c;
+ const count=4+id*2;for(let i=0;i<count;i++){ctx.rotate(Math.PI*2/count);ctx.beginPath();ctx.moveTo(r-5,0);ctx.lineTo(r,2);ctx.lineTo(r+4,0);ctx.lineTo(r,-2);ctx.fill()}ctx.restore()
+}
+MNT.splice(1,0,['v28','Novidades 28']);
+MNF.v28=()=>mnP('Trilhas da Mestra • Nível 20')+mnP('Conclua a evolução da Mestra Iara e abra Menu → Especializações. A primeira escolha concede um bônus. No nível 30 escolha um de dois talentos. No 40, o último bônus entra automaticamente se o ramo estiver definido.')+mnP('A trilha usa o maior nível alcançado e continua após renascer. A troca gratuita substitui os bônus anteriores e não recupera vida nem mana. Os limites de defesa, esquiva, velocidade, recarga, crítico e roubo de vida continuam valendo.');
+
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -8044,7 +8150,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='17cb0b51';
+  var PAGE_VER='43bd4427';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
