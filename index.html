@@ -385,7 +385,70 @@ body{font-weight:700;letter-spacing:.01em;}
 #backup.fromStart{z-index:40;}
 #backup.fromStart #bkOut,#backup.fromStart #bkCopy,#backup.fromStart label[for=bkOut]{display:none;}
 </style>
-</head>
+<style>#hud .panel,#hud .ibtn,.overlay>.card{
+ background:linear-gradient(135deg,#24263a 0%,#14182b 63%,#111529);
+ border:2px solid #cb904f;border-radius:6px;color:#fff3d7;
+ box-shadow:0 0 0 2px #211529,0 4px 0 #120f20a6,inset 0 0 0 2px #382b38,inset 0 3px #80583d;
+}
+#stats .row{color:#ffedc5}
+#stats .bar{border-color:#0c0916;background:#100f20;box-shadow:0 1px #584459}
+#hud:not(.mini) .bar:not(.xp){height:17px}
+#hud:not(.mini) .bar.xp{height:11px}
+#hud:not(.mini) .bar:before{position:absolute;left:4px;top:0;z-index:1;color:white;text-shadow:1px 1px 1px #110e22;font:800 10px/15px Nunito,sans-serif}
+#hud .bar.hp:before{content:"VIDA"}#hud .bar.mp:before{content:"MANA"}
+#hud .bar.hp i{background:linear-gradient(#ff997b 12%,#e4444f 13% 65%,#ac2a47 66%)}
+#hud .bar.mp i{background:linear-gradient(#9be7ff 12%,#2489df 13% 65%,#3057b7 66%)}
+#stats .bar i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 17px,#14132938 17px 18px)}
+#stats .bar span{font-weight:900;text-shadow:0 1px 2px #110619,1px 0 #110619,-1px 0 #110619}
+#hud:not(.mini) .bar:not(.xp) span{justify-content:flex-end;padding-right:5px}
+#actions .round svg,#bag .it svg{shape-rendering:crispEdges;filter:drop-shadow(0 2px 0 #0e0c1a)}
+#actions .round{box-shadow:inset 0 0 0 3px #271d35,inset 0 3px 12px #afcdf03b,0 0 0 2px #140e22,0 4px #151126aa}
+#actions #bAct{background:radial-gradient(ellipse at top,#7c4b37,#351b2c 78%);border-color:#ffce75}
+#menu .card,#bag .card{max-height:100%;min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#aa7944 #17192a}
+#menu,#bag{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
+#menu .card{width:min(100%,462px);display:flex;flex-direction:column;padding:15px;gap:12px;overflow:hidden}
+#menu .page33{display:grid;gap:8px;min-height:0;overflow:auto;padding:3px 5px 6px 3px;scrollbar-width:thin;scrollbar-color:#b68c55 #141427}
+#menu .page33>*,#bag .bagCard>*{min-width:0}
+#menu .card h2,#bag h2{color:#ffe09b;display:flex;align-items:center;gap:10px}
+#menu .card h2:before,#bag h2:before{content:'';width:10px;height:10px;transform:rotate(45deg);background:#fff1b1;border:3px solid #d58039;box-shadow:0 0 0 2px #281728,0 0 10px #ffb95177}
+#menu .page33 .ghost,#menu .page33 .danger{font:800 14px/1.25 Nunito,sans-serif;min-height:42px;padding:9px 6px}
+#menu .page33 .ghost{background:linear-gradient(#2d324b,#202338);border:1px solid #645266;box-shadow:inset 0 2px #424662,0 2px #090b1b;color:#fbefd6}
+#menu .page33 #bAtlas29{color:#ffe6a4;border-color:#cd9050;background:linear-gradient(115deg,#593633,#332438)}
+.tabs33,#tools33{display:flex;gap:6px}
+.tabs33 button,#tools33>* ,#close33{font:800 14px Nunito,sans-serif;color:#f6e8cd;background:#17182b;border:1px solid #726070;border-radius:5px;height:39px;min-width:0;padding:0 6px;flex:1;cursor:pointer}
+#tools33 select{color-scheme:dark}
+.tabs33 [aria-pressed=true],#tools33 [aria-pressed=true]{color:#291b28;background:linear-gradient(#ffe594,#e9a857);border-color:#ffe4a2;box-shadow:inset 0 -3px #ab623f}
+#menu .card #bResume{flex:none}
+#bag .bagCard{padding:0 14px 14px;gap:9px;width:min(100%,505px);grid-template-columns:minmax(0,1fr);scroll-padding:62px 0}
+#bag .bagHead{position:sticky;top:0;z-index:4;background:linear-gradient(100deg,#27263d,#181b2d);padding:9px 12px;margin:0 -14px;border-bottom:1px solid #774d3d;gap:6px}
+#close33{flex:0 0 36px;font-size:22px;height:36px}
+#bag .gems{margin-left:auto;font-size:12px}
+#bag .heroRow{background:#101327;border:1px solid #45384c;padding:9px;border-radius:6px}
+#bagHero{background:radial-gradient(#426467,#181931 72%)}
+#bag .it{background:linear-gradient(140deg,#2b3046,#131528);border:1px solid var(--rc,#69566a);box-shadow:inset 0 -3px #080b19,inset 0 2px #ffffff18;border-radius:4px}
+#bag .it:not(.empty):not(.off):after{content:'';position:absolute;bottom:3px;left:35%;width:30%;height:2px;background:var(--rc)}
+#bag .it.sel{outline:2px solid #ffda76;outline-offset:1px;background:#4d3642}
+#bag .it.empty svg{opacity:.36;filter:none}
+#eqGrid .it svg{margin-top:10px}
+#bag .it .sl{font:800 11px Nunito,sans-serif;left:0;right:0;top:2px;text-align:center;color:#ffefcf}
+#bag .secT{color:#ffce82;font-weight:800}
+#bag #itemInfo{border-color:#674d47;background:#151528;line-height:1.38}
+#bag #itemInfo button,#multiBar button{min-height:36px}
+#bag .bagGrid{max-height:226px;grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+#menu button:focus-visible,#bag button:focus-visible{outline:2px solid #fff0ad;outline-offset:1px}
+@media(max-width:365px){#menu,#bag{padding-inline:8px}#bag .bagCard{padding-inline:10px}#bag .bagHead{margin-inline:-10px}#bag h2{font-size:18px}#bag .gems{font-size:10px}#tools33>*{font-size:12px}#stats .bar:before{display:none}}
+@media(max-height:480px){#menu .card{gap:5px;padding:8px}#menu .card h2{display:none}#menu #bResume{padding:6px}#hud:not(.mini) .bar:not(.xp){height:14px}}
+#bag .it.off:after{left:auto;right:3px;bottom:1px}
+#bag .it.off{opacity:.78}
+#bag .it.empty{opacity:.82}
+#bag .it.empty svg{opacity:.47}
+#bag .it{touch-action:manipulation}
+#bag select{font-size:16px}
+#bag .it .pk{z-index:2}
+#menu .page33 .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bag .heroSide{min-width:0}
+#bag #tools33[hidden]{display:none}
+</style></head>
 <body>
 
 
@@ -607,13 +670,13 @@ body{font-weight:700;letter-spacing:.01em;}
 
   <div id="bag" class="overlay" hidden>
     <div class="card bagCard">
-      <div class="bagHead"><h2>Mochila</h2><span class="gems" title="Joias da Forja"><span class="gemIco"></span><b id="gemCount">0</b>&nbsp;joias<span class="stIco"></span><b id="stoneCount">0</b>&nbsp;pedras</span></div>
+      <div class="bagHead"><h2>Mochila</h2><span class="gems" title="Joias da Forja"><span class="gemIco"></span><b id="gemCount">0</b>&nbsp;joias<span class="stIco"></span><b id="stoneCount">0</b>&nbsp;pedras</span><button id="close33" aria-label="Fechar mochila">×</button></div>
       <div class="heroRow"><canvas id="bagHero" width="26" height="26" aria-label="Seu herói com o equipamento"></canvas><div class="heroSide"><div class="statLine" id="bagStats"></div><span id="heroAura"></span><button class="tgl" id="bShowGear" type="button" aria-pressed="true">Equipamento no herói: aparecendo</button></div></div>
       <div class="secT">Equipado</div>
       <div class="eqGrid" id="eqGrid"></div>
       <div class="itemInfo" id="itemInfo"></div>
       <div class="secT" id="bagCount">Mochila</div>
-      <div class="multiBar" id="multiBar"></div>
+      <div id="tools33"><select aria-label="Filtrar equipamentos" id="filter33"><option value="">Todos os tipos</option></select><button id="power33" aria-pressed="false">▲ Mais poder</button></div><div class="multiBar" id="multiBar"></div>
       <div class="bagGrid" id="bagGrid"></div>
       <div class="secT">Consumíveis</div>
       <div class="consGrid" id="consGrid"></div>
@@ -2245,22 +2308,26 @@ $('shopClose').onclick=()=>closeShop();
 
 /* ---------- mochila ---------- */
 let selKey=null,bagMsg='',sellArm='',multi=false,picks=new Set(),mArm=0;
-function openBag(){if(!P||!$('start').hidden)return;$('bag').hidden=false;P.bagNew=0;selKey=null;bagMsg='';sellArm='';multi=false;picks=new Set();mArm=0;hudCache='';renderBag();}
+function openBag(){if(!P||!$('start').hidden)return;$('bag').hidden=false;$('filter33').value='';$('power33').setAttribute('aria-pressed','false');$('bag').querySelector('.card').scrollTop=0;P.bagNew=0;selKey=null;bagMsg='';sellArm='';multi=false;picks=new Set();mArm=0;hudCache='';renderBag();}
 function closeBag(){$('bag').hidden=true;save();}
 function findSel(){if(!selKey)return null;if(selKey.startsWith('eq:')){const s=selKey.slice(3);return P.eq[s]?{it:P.eq[s],eq:true}:null;}const it=P.bag.find(i=>i.id===selKey);return it?{it,eq:false}:null;}
-function itemBtn(it,key,label){const rr=RAR[it.r];if(multi&&!label)key='m:'+it.id;return`<button class="it${selKey===key||(multi&&!label&&picks.has(it.id))?' sel':''}${it.r>=5?' rx':''}${reqOk(it)?'':' off'}" data-key="${key}" style="--rc:${rr.c}" aria-label="${itemName(it)}, ${rr.n}">${label?`<span class="sl">${label}</span>`:''}<span class="ck" style="background:${CLSC[itemCls(it)]}">${CLS[itemCls(it)].name[0]}</span>${multi&&!label?`<span class="pk">${picks.has(it.id)?'✓':''}</span>`:''}<svg viewBox="0 0 16 16">${slotSvg(it.s,rr.c)}</svg>${it.u?`<span class="up" style="color:${rr.c}">+${it.u}</span>`:''}${powArrow(it,label)}</button>`;}
+function itemBtn(it,key,label){const rr=RAR[it.r];if(multi&&!label)key='m:'+it.id;return`<button class="it${selKey===key||(multi&&!label&&picks.has(it.id))?' sel':''}${it.r>=5?' rx':''}${reqOk(it)?'':' off'}" data-key="${key}" style="--rc:${rr.c}" aria-label="${itemName(it)}, ${rr.n}">${label?`<span class="sl">${label}</span>`:''}<span class="ck" style="background:${CLSC[itemCls(it)]}">${CLS[itemCls(it)].name[0]}</span>${multi&&!label?`<span class="pk">${picks.has(it.id)?'✓':''}</span>`:''}<svg viewBox="0 0 16 16">${item33(it,rr)}</svg>${it.u?`<span class="up" style="color:${rr.c}">+${it.u}</span>`:''}${powArrow(it,label)}</button>`;}
 function renderBag(){if($('bag').hidden)return;const g=gear(),c=C();
   $('bShowGear').textContent='Equipamento no herói: '+(P.showGear===false?'escondido':'aparecendo');$('bShowGear').setAttribute('aria-pressed',P.showGear!==false);
   {const ar=auraR();$('heroAura').textContent=ar>=4?'Brilho '+RAR[ar].n:'';$('heroAura').style.color=ar>=4?RAR[ar].c:'';}
   $('gemCount').textContent=P.gems;$('stoneCount').textContent=P.stones||0;
   const def=Math.round((1-c.armor*(1-g.def/100))*100);
   $('bagStats').innerHTML=`<span>${clsName()} · Nv <b>${P.lvl}</b></span><span style="color:#ffe08a">Poder <b>${fmtN(heroPow())}</b></span><span>Ataque <b>${dmgBase()}</b></span><span>Vida <b>${maxHp()}</b></span><span>Defesa <b>${def}%</b></span><span>Velocidade <b>+${g.spd+(P.buffs.vento>0?25:0)}%</b></span><span>Crítico <b>${critCh()}%</b></span><span>Esquiva <b>${dodgeCh()}%</b></span>${leechP()?`<span>Roubo de vida <b>${leechP()}%</b></span>`:''}${P.amulet?'<span>Amuleto de Ilda</span>':''}${g.sets.length?`<span style="color:#7cf07a">${g.sets.map(s=>s.n+' '+s.c+'/4').join(' · ')}</span>`:''}<button class="tgl" type="button" data-a="attr">Atributos${P.pts>0?' · '+P.pts+' pontos livres':''}</button>`;
-  $('eqGrid').innerHTML=SLOTS.map(s=>P.eq[s]?itemBtn(P.eq[s],'eq:'+s,SLOTN[s]):`<button class="it empty" disabled><span class="sl">${SLOTN[s]}</span></button>`).join('');
+  $('eqGrid').innerHTML=SLOTS.map(s=>P.eq[s]?itemBtn(P.eq[s],'eq:'+s,SLOTN[s]):`<button class="it empty" disabled><span class="sl">${SLOTN[s]}</span><svg aria-hidden="true" viewBox="0 0 16 16">${pixel33(s==='arma'?P.cls:s,'#a09db7')}</svg></button>`).join('');
   $('bagCount').textContent=`Mochila ${P.bag.length}/${bagMax()}`;
   const order=P.bag.slice().sort((a,b)=>b.r-a.r||b.u-a.u||b.l-a.l);
-  powMap=multi?null:powBuild(order);$('bagGrid').innerHTML=order.length?order.map(it=>itemBtn(it,it.id)).join(''):'<div class="bagEmpty">Vazia. Derrote monstros para achar equipamentos.</div>';powMap=null;
+  powMap=multi?null:powBuild(order);const shown=filter33(order);$('bagGrid').innerHTML=shown.length?shown.map(it=>itemBtn(it,it.id)).join(''):order.length?'<div class="bagEmpty">Nenhum item com esses filtros.</div>':'<div class="bagEmpty">Vazia. Derrote monstros para achar equipamentos.</div>';powMap=null;
   {const sel=P.bag.filter(i=>picks.has(i.id)),tot=sel.reduce((a,i)=>a+sellPrice(i),0);
     $('multiBar').innerHTML=multi?`<button data-a="mweak">Marcar os mais fracos</button><button data-a="mlow">Marcar Comuns e Raros</button><button data-a="mall">${picks.size&&picks.size===P.bag.length?'Desmarcar todos':'Marcar todos'}</button><button class="main" data-a="msell"${sel.length?'':' disabled'}>${mArm?'Toque de novo para confirmar':'Vender '+sel.length+(sel.length===1?' item':' itens')+' por '+tot+' ouro'}</button><button data-a="moff">Cancelar</button>`:(P.bag.length?'<button data-a="mbest">Equipar o melhor</button><button data-a="mon">Vender vários de uma vez</button>':'');}
+  if(!multi&&($('filter33').value||$('power33').getAttribute('aria-pressed')==='true')){
+   const best=$('multiBar').querySelector('[data-a="mbest"]');if(best)best.hidden=true;
+   const sell=$('multiBar').querySelector('[data-a="mon"]');if(sell)sell.textContent='Ver todos para vender';
+  }
   const ck=Object.keys(CONS).filter(k=>k!=='potH'&&k!=='potM'&&k!=='bau'&&k!=='baureal'&&k!=='pedra'&&(P.cons[k]||0)>0);
   $('consGrid').innerHTML=ck.length?ck.map(k=>`<button class="cons" data-c="${k}"><span class="shIco">${consSvg(k)}</span><span class="cTx"><b>${CONS[k].n} ×${P.cons[k]}</b><small>${CONS[k].d}</small></span><span class="use">Usar</span></button>`).join(''):'<div class="bagEmpty">Nenhum. A barraca do Zeca vende tônicos, chás, elixires e mais.</div>';
   const sel=multi?null:findSel(),box=$('itemInfo');
@@ -3513,7 +3580,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=32,GAME_VER_TX='Versão 32';
+const GAME_VER=33,GAME_VER_TX='Versão 33';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -8311,7 +8378,8 @@ function action29(k){
 }
 MNF.v31=()=>mnP('As fachadas de Arvoredo')+mnP('Procure a janela verde de Ilda, os estandartes da guarda e os toldos da casa vermelha. Nas Sete Vigílias, os chefes se erguem antes do ataque. Saia dos círculos marcados no chão.');
 MNF.v32=()=>mnP('Das ruínas às ilhas')+mnP('Veja o mosaico do Bosque Antigo, as margens da lagoa de Rosa e as pontes iluminadas a leste da Praia das Conchas. Os gráficos leves mantêm os novos cenários e reduzem o movimento da água e da vegetação.');
-MNT.splice(1,0,['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v33=()=>mnP('Mochila e atalhos')+mnP('Filtre os itens pelo espaço que ocupam e use Mais poder para ver os que aumentam o poder e atendem aos requisitos. A venda múltipla mostra todos os itens. Os controles e gráficos ficam em Opções. O backup fica em Conta.');
+MNT.splice(1,0,['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -8768,6 +8836,91 @@ for(const [sp,h] of [[pillarSp,34],[brokenSp,19]])art25.set(sp,[craft25(20,h,(b,
  for(let k=0;k<7;k++)b(3+k%2,5+k*2,2,3,k%2?'#658638':'#425d38')
 })]);
 
+// Desenhos em grade de 16 px. Mantém os ícones das magias alternativas.
+function pixel33(k,c){
+ const w='#fff4d5',g='#ffbe55',d='#402944',h='#a6f4ff',s='#e65741';
+ let v='';
+ function b(x,y,a,z,col){v+='<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+z+'" fill="'+col+'"/>'}
+ function jewel(x,y,r,col){for(let j=-r;j<=r;j++){let n=r-Math.abs(j);b(x-n,y+j,n*2+1,1,j>0?col:w)}}
+ if(k==='guerreiro'){
+ for(let j=0;j<9;j++){b(5+j,10-j,2,2,c);b(5+j,9-j,1,1,w)}
+ for(let j=0;j<5;j++)b(3+j,8+j,2,2,g);
+ for(let j=0;j<3;j++)b(2+j,13-j,2,2,'#c77d51');b(5,10,2,2,h)
+ }else if(k==='arqueiro'){
+ for(let j=1;j<15;j++){b(10-Math.floor((j-8)**2/7),j,2,1,j%3?g:c);b(4,j,1,1,'#e6d6bd')}
+ b(1,7,13,1,w);b(12,6,2,3,c);b(14,7,1,1,w)
+ }else if(k==='mago'){
+ for(let j=0;j<10;j++)b(2+j,13-j,2,2,g);jewel(11,4,4,c);b(10,3,3,3,c);b(10,3,1,1,w);b(3,3,1,3,h);b(2,4,3,1,h)
+ }else if(k==='cabeca'){
+ b(3,5,10,7,c);b(5,3,6,3,c);b(2,11,12,2,g);b(4,8,8,3,d);b(7,7,2,6,g);b(5,4,4,1,w);b(7,1,2,5,s)
+ }else if(k==='corpo'){
+ b(3,4,10,10,c);b(1,3,4,5,c);b(11,3,4,5,c);b(6,4,4,2,d);b(7,6,2,7,g);b(3,11,10,2,d);b(6,11,4,2,g);b(2,3,3,1,w);b(11,3,3,1,w)
+ }else if(k==='pes'){
+ for(let i of [2,9]){b(i,3,4,9,c);b(i,10,6,3,c);b(i,12,6,2,'#b87845');b(i-1,3,6,2,g);b(i,6,1,3,w)}
+ }else if(k==='escudo'){
+ for(let j=0;j<12;j++){let r=Math.min(6,12-j);b(8-r,2+j,2*r,1,g);if(r>1)b(9-r,3+j,2*r-2,1,c)}jewel(7,7,3,d)
+ }else if(k==='anel'||k==='colar'){
+ for(let j=0;j<32;j++){let x=Math.round(7+Math.cos(j*.19635)*5),y=Math.round(8+Math.sin(j*.19635)*5);if(k==='anel'||y>4)b(x,y,2,2,g)}
+ jewel(7,k==='anel'?4:11,3,c)
+ }else if(k==='luvas'){
+ for(let j=0;j<4;j++)b(3+j*2,j%2?2:3,1,6,c);b(3,7,8,5,c);b(11,6,2,4,c);b(4,12,7,2,g);b(4,8,5,1,w)
+ }else if(k==='giro'){
+ for(let j=0;j<28;j++){const a=j*.19-1.7;b(Math.round(7+6*Math.cos(a)),Math.round(7+6*Math.sin(a)),2,2,j<15?c:w)}b(1,2,5,2,w);b(4,2,2,5,w);jewel(8,8,2,g)
+ }else if(k==='onda'){
+ for(let j=1;j<8;j++){b(8-j,5+j,2,2,c);b(6+j,5+j,2,2,c)}b(7,2,2,11,w);b(4,10,8,2,g);b(2,14,12,1,c)
+ }else if(k==='chuva'){
+ for(let x of [3,8,13]){let y=x===8?4:1;b(x,y,1,8,w);b(x-2,y+7,5,2,c);b(x-1,y+9,3,1,g);b(x,y+10,1,1,g)}
+ }else if(k==='estouro'){
+ b(1,7,11,2,w);b(1,5,3,6,c);jewel(11,8,4,s);jewel(11,8,2,g);b(11,1,1,2,g);b(6,3,2,2,g)
+ }else{
+ for(let j=0;j<7;j++)b(k==='meteoro'?7+j:5+Math.floor(j/3),7-j,3,5,j%2?s:g);
+ jewel(6,9,5,s);jewel(6,10,3,g);b(5,9,3,2,w)
+ }
+ return v
+}
+for(const [cls,sk,ul] of [['guerreiro','giro','onda'],['arqueiro','estouro','chuva'],['mago','fogo','meteoro']]){
+ ACTI[cls]=pixel33(cls,'#7bdffe');SKI[cls]=pixel33(sk,'#66d9ff');SKU[cls]=pixel33(ul,'#ce93ff')
+}
+function item33(it,rr){return pixel33(it.s==='arma'?itemCls(it):it.s,rr.c)}
+function filter33(items){
+ const filter=$('filter33'),power=$('power33');
+ if(multi){filter.value='';power.setAttribute('aria-pressed','false')}
+ $('tools33').hidden=multi||!items.length;
+ const boost=power.getAttribute('aria-pressed')==='true';
+ const list=items.filter(it=>(!filter.value||it.s===filter.value)&&(!boost||reqOk(it)&&powMap.get(it.id)>0));
+ if(boost)list.sort((a,b)=>powMap.get(b.id)-powMap.get(a.id));
+ $('bagCount').textContent='Mochila '+items.length+'/'+bagMax()+(filter.value||boost?' · '+list.length+' na lista':'');
+ return list
+}
+(function init33(){
+ const card=document.querySelector('#menu .card'),nav=document.createElement('div');
+ nav.className='tabs33';nav.setAttribute('role','group');nav.setAttribute('aria-label','Seções da pausa');
+ const pages=['Aventura','Opções','Conta'].map((label,i)=>{
+ const page=document.createElement('div'),btn=document.createElement('button');
+ page.className='page33';btn.textContent=label;btn.type='button';nav.append(btn);
+ btn.onclick=()=>{pages.forEach((p,j)=>{p.hidden=j!==i;nav.children[j].setAttribute('aria-pressed',String(i===j))});page.scrollTop=0};
+ return page
+ });
+ const resume=$('bResume');
+ for(const node of [...card.children]){
+ if(node===resume||node.matches('h2,style'))continue;
+ const i=node.matches('.help,.zoomRow,.optRow,#bMManual,#bMUpd,#bHero')?1:node.matches('p,#bMBackup,#bMCloud,#bMExit,#bReset')?2:0;
+ pages[i].append(node)
+ }
+ pages[2].append(pages[2].querySelector('#bMExit'),pages[2].querySelector('#bReset'));
+ card.append(nav,...pages,resume);nav.firstChild.click();
+ const f=$('filter33'),p=$('power33');
+ for(let s of SLOTS)f.add(new Option(SLOTN[s],s));
+ const refresh=()=>{selKey=null;bagMsg='';sellArm='';renderBag();$('bagGrid').scrollTop=0};
+ f.onchange=refresh;
+ p.onclick=()=>{p.setAttribute('aria-pressed',String(p.getAttribute('aria-pressed')!=='true'));refresh()};
+ $('bag').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-key]');
+ if(btn&&!multi) $('itemInfo').scrollIntoView({block:'nearest'})
+ });
+ $('close33').onclick=()=>closeBag()
+})();
+
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -8779,7 +8932,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='50665805';
+  var PAGE_VER='d9799e05';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
