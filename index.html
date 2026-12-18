@@ -2620,8 +2620,9 @@ function render(){
   camX=Math.round(cx*s)/s;camY=Math.round(cy*s)/s;
   ctx.setTransform(s,0,0,s,-camX*s,-camY*s);
   const world29=here29();if(world29)land29(world29);else ctx.drawImage(G,0,0);if(glades22&&V19.on&&!ui16.low)ctx.drawImage(glades22,0,0,W*T,110*T);if(V19.on&&camX<448&&camY<400)ctx.drawImage(plaza25,0,0);
+  if(!rh&&V19.on)coast32(vw,vh);else posts32.length=0;
   const nearby25=sector25(camX,camY,vw,vh);
-  for(const i of nearby25.water){const [x,y]=waterTiles[i];if(x*T<camX-16||x*T>camX+vw||y*T<camY-16||y*T>camY+vh)continue;if(V19.on&&!ui16.low)stream27(i,x,y);const ph=(time*0.8+i*0.37)%3;if(ph<0.5){ctx.fillStyle='rgba(220,240,255,'+(0.5-ph)+')';ctx.fillRect(x*T+((i*7)%12)+2,y*T+((i*5)%10)+3,3,1);}}
+  if(!V19.on||rh)for(const i of nearby25.water){const [x,y]=waterTiles[i];if(x*T<camX-16||x*T>camX+vw||y*T<camY-16||y*T>camY+vh)continue;if(V19.on&&!ui16.low&&!quiet22.matches)stream27(i,x,y);const ph=(time*0.8+i*0.37)%3;if(ph<0.5){ctx.fillStyle='rgba(220,240,255,'+(0.5-ph)+')';ctx.fillRect(x*T+((i*7)%12)+2,y*T+((i*5)%10)+3,3,1);}}
   const x0=camX-40,x1=camX+vw+40,y0=camY-20,y1=camY+vh+60;
   const list=[];
   for(const o of nearby25.decor)if(o.sy>y0&&o.y<y1&&o.x<x1&&o.x+o.sp.width>x0)list.push(o);
@@ -2673,6 +2674,7 @@ function render(){
   ctx.globalCompositeOperation='lighter';
   const fl=0.85+Math.sin(time*9)*0.06+Math.sin(time*23)*0.04;
   const lamp=(x,y,r,col,a)=>{if(x<camX-r||x>camX+vw+r||y<camY-r||y>camY+vh+r)return;const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gr;ctx.fillRect(x-r,y-r,r*2,r*2);};
+  if(!ui16.low)for(const [x,y] of posts32)lamp(x,y-7,22,"255,162,65",.21+dk*.64);
   shine29(lamp);light25(lamp,dk,vw,vh);
   for(const gl of nearby25.lights)lamp(gl.x,gl.y,gl.r*(gl.k==='lamp'?fl*(P.st>=8?1.35:1):gl.k==='cry'?0.9+Math.sin(time*2+gl.x)*0.1:1),gl.col,(gl.k==='lamp'?(P.st>=8?0.2:0.12):0.05)+dk*0.5);
   for(const m of mushes)if(!m.taken)lamp(m.x,m.y-4,18,'90,240,220',0.16+dk*0.4);
@@ -3511,7 +3513,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=31,GAME_VER_TX='Versão 31';
+const GAME_VER=32,GAME_VER_TX='Versão 32';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -8075,7 +8077,7 @@ const plants27=new Set([treeRound,treePine,treeDark,treePink,bush,reedSp]);
 function bend27(o){
  if(!V19.on||quiet22.matches||ui16.low||!plants27.has(o.sp))return 0;
  const d=o.x+o.sp.width/2-P.x,f=Math.max(0,1-Math.hypot(d,o.sy-P.y)/23);
- return f*(d<0?-1:1)*(2.5+Math.sin(time*9)*.6)
+ const gust=Math.sin(time*1.72+o.x*.027+o.sy*.015)+.46*Math.sin(time*2.94+o.x*.048);return f*(d<0?-1:1)*(2.5+Math.sin(time*9)*.6)+gust*Math.min(1,o.sp.height/36)*(isRain()?1.4:.72)
 }
 const banks27=waterTiles.map(([x,y])=>{
  let top=y;
@@ -8308,7 +8310,8 @@ function action29(k){
  closeR10();travel29(a)
 }
 MNF.v31=()=>mnP('As fachadas de Arvoredo')+mnP('Procure a janela verde de Ilda, os estandartes da guarda e os toldos da casa vermelha. Nas Sete Vigílias, os chefes se erguem antes do ataque. Saia dos círculos marcados no chão.');
-MNT.splice(1,0,['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v32=()=>mnP('Das ruínas às ilhas')+mnP('Veja o mosaico do Bosque Antigo, as margens da lagoa de Rosa e as pontes iluminadas a leste da Praia das Conchas. Os gráficos leves mantêm os novos cenários e reduzem o movimento da água e da vegetação.');
+MNT.splice(1,0,['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -8632,6 +8635,139 @@ function canopy31(o,x,y,s){
  ctx.drawImage(s,0,34,36,10,x,y+34,36,10);return true
 }
 
+// A margem é gerada uma única vez por setor visível. A grade de colisões permanece intacta.
+const tiles32=new Map(),wet32=t=>t===WA||t===OC,wood32=(x,y)=>gt(x,y)===BR;
+function bank32(x,y,g,r){
+ const X=x*T,Y=y*T,t=gt(x,y),sea=t===OC;
+ const b=(u,v,w,h,k)=>{g.fillStyle=k;g.fillRect(u,v,w,h)};
+ const near=[];
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+ const q=gt(x+i,y+j);if(!inB(x+i,y+j)||y+j>=OVER||wet32(q)||q===BR)continue;
+ near.push([i,j,q])
+ }
+ const left=near.some(([i,j])=>i===-1&&!j),right=near.some(([i,j])=>i===1&&!j);
+ const top=near.some(([i,j])=>j===-1&&!i),bottom=near.some(([i,j])=>j===1&&!i);
+ const deep=sea?['#16477c','#1a5087','#1a568e']:['#175677','#206383','#216d8a'];
+ const mix=sea?['#dbf6e1','#6cd9cf','#38b5bf','#258eac','#206c9a']:['#c4edce','#72d7bf','#49b19d','#328e95','#277b91'];
+ for(let v=0;v<16;v++){
+ let from=0,prev;
+ for(let u=0;u<=16;u++){
+ let k=null;
+ if(u<16){
+ const U=X+u,V=Y+v;
+ const wave=Math.sin(U*.073+V*.11)+Math.sin(U*.018-V*.15);
+ k=deep[wave<-.88?0:wave<.9?1:2];
+ let best=22,edge;
+ for(const [i,j,q] of near){
+ const a=i<0?u:i>0?15-u:0,d=j<0?v:j>0?15-v:0;
+ const dist=Math.sqrt(a*a+d*d)+(i&&j?3:0);
+ if(dist<best){best=dist;edge=q}
+ }
+ const dx=left&&u<8?u:right&&u>=8?15-u:8,dy=top&&v<8?v:bottom&&v>=8?15-v:8;
+ if(dx<8&&dy<8)best=8-Math.hypot(8-dx,8-dy);
+ const z=best+wave*.97+.65*Math.sin(U*.52-V*.32);
+ if(z<14)k=z<-.6?(edge===SA?'#eac48d':edge===AS?'#684350':'#817354'):mix[z<1?0:z<3?1:z<6?2:z<10?3:4];
+ }
+ if(k!==prev){if(prev)b(from,v,u-from,1,prev);prev=k;from=u}
+ }}
+ for(let n=0;n<6;n++)b(r()*12|0,r()*16|0,1+(r()*4|0),1,n%2?'#91eadd32':'#1036643c');
+ if(wood32(x,y-1))b(0,0,16,6,'#12153766');
+ if(wood32(x-1,y))b(0,0,4,16,'#12153755');
+ if(!sea&&near.length&&r()<.24){
+ const u=5+(r()*6|0),v=6+(r()*6|0);
+ b(u-4,v,9,3,'#154953');b(u-3,v-2,7,4,'#4d934f');b(u-2,v-2,4,1,'#b8d86e');b(u,v-1,3,1,'#1e7776');
+ if(r()<.6){b(u-2,v-4,5,2,'#e77b9d');b(u-1,v-5,3,2,'#fff1cd');b(u,v-3,1,1,'#ffce55')}
+ }
+}
+function deck32(x,y,g,r,lights){
+ const vertical=y>=35;
+ const side=(u,v)=>vertical?wood32(x+v,y+u):wood32(x+u,y+v);
+ const b=(u,v,w,h,c)=>{g.fillStyle=c;if(vertical)g.fillRect(v,u,h,w);else g.fillRect(u,v,w,h)};
+ b(0,0,16,16,'#432739');
+ for(let u=0;u<16;u+=4){
+ b(u,0,3,16,r()<.5?'#af6040':'#be7549');b(u,0,1,16,'#e69d60');
+ b(u+1,2+(r()*8|0),1,4,'#93503c');b(u+1,1,1,1,'#492832');b(u+1,14,1,1,'#492832')
+ }
+ for(const s of [-1,1])if(!side(0,s)){
+ const v=s<0?0:12;
+ b(0,v,16,4,'#261932');b(0,v+1,16,2,'#814032');b(0,v+1,16,1,'#f4b669');
+ const p=(vertical?y:x)%2*8+2;
+ b(p-1,v,6,4,'#261932');b(p,v+1,4,2,'#b7734a');
+ if((side(-1,0)||side(1,0))&&(!side(-1,0)||!side(1,0)||(vertical?y:x)%4===0)){
+ let u=!side(-1,0)?3:!side(1,0)?12:8;
+ lights.push([x*16+(vertical?v+2:u),y*16+(vertical?u:v+2)])
+ }}
+}
+function field32(x,y,g,r){
+ const t=gt(x,y);
+ if(t!==DI&&t!==SA&&t!==GV)return;
+ for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){
+ const q=gt(x+dx,y+dy);
+ if(![GR,HL,FO,DF,MU].includes(q))continue;
+ const a=q===DF||q===FO?['#254536','#416336','#6b903d']:q===MU?['#4e5836','#70773f','#9d9a58']:['#436a35','#69963c','#a7bd50'];
+ for(let j=0;j<16;j++){
+ const z=2+Math.floor(1.4*Math.sin((x*16+y*16+j)*.41)+r()*2);
+ for(let n=0;n<z;n++){
+ g.fillStyle=a[n===z-1?0:r()<.27?2:1];
+ g.fillRect(dx?dx>0?15-n:n:j,dy?dy>0?15-n:n:j,1,1)}
+ if(r()<.23){g.fillStyle=t===SA?'#ca9d65':'#825b49';g.fillRect(dx?dx>0?10:5:j,dy?dy>0?10:5:j,1,1)}
+ }}
+}
+function block32(cx,cy){
+ const key=cy*100+cx;
+ if(tiles32.has(key))return tiles32.get(key);
+ const map=mk(128,128),g=map.getContext('2d'),lights=[],waves=[];
+ for(let y=cy*8;y<Math.min(OVER,cy*8+8);y++)for(let x=cx*8;x<Math.min(W,cx*8+8);x++){
+ const t=gt(x,y),r=rng(771+id(x,y)*173);
+ g.setTransform(1,0,0,1,x%8*16,y%8*16);
+ if(wet32(t)){bank32(x,y,g,r);if(r()<.56)waves.push([x*16,y*16,r()*6])}
+ else if(t===BR)deck32(x,y,g,r,lights);
+ else field32(x,y,g,r)
+ }
+ const z={map,lights,waves};if(tiles32.size>=48)tiles32.delete(tiles32.keys().next().value);
+ tiles32.set(key,z);return z
+}
+const posts32=[];
+function coast32(vw,vh){
+ posts32.length=0;
+ const still=quiet22.matches||ui16.low;
+ for(let cy=Math.max(0,Math.floor(camY/128));cy*128<Math.min(OVER*T,camY+vh+16);cy++)
+ for(let cx=Math.max(0,Math.floor(camX/128));cx*128<Math.min(W*T,camX+vw+16);cx++){
+ const z=block32(cx,cy);
+ ctx.drawImage(z.map,cx*128,cy*128);posts32.push(...z.lights);
+ if(!still)for(const [x,y,s] of z.waves){
+ const phase=(s+time*.4)%1,u=x+Math.floor(phase*10),v=y+7+Math.round(3*Math.sin(s+time*1.5+x*.04));
+ if(phase<.05||phase>.95)continue;
+ ctx.fillStyle=phase<.2||phase>.8?'#b1fff332':'#b1fff384';ctx.fillRect(u,v,5,1);ctx.fillRect(u+3,v-1,3,1);ctx.fillRect(u+2,v+3,2,1)
+ }}
+ for(const [x,y] of posts32){
+ ctx.fillStyle='#24182d';ctx.fillRect(x-2,y-11,5,13);ctx.fillRect(x-3,y-10,7,6);
+ ctx.fillStyle='#d48246';ctx.fillRect(x-1,y-4,2,5);ctx.fillStyle='#ffb449';ctx.fillRect(x-2,y-9,5,4);ctx.fillStyle='#fff7c2';ctx.fillRect(x-1,y-9,2,3)
+ }
+ if(camX<1090&&camX+vw>910&&camY<186)ctx.drawImage(court32,918,65)
+}
+const court32=craft25(164,94,(b,o,c)=>{
+ const r=rng(1033);
+ for(let j=0;j<12;j++)for(let i=0;i<17;i++){
+ const x=i*10+j%2*5,y=j*8,d=((x-78)/74)**2+((y-43)/42)**2;
+ if(d>.99||r()<d*.25)continue;
+ b(x,y,10,8,'#594b54');b(x,y,9,7,r()<.5?'#847879':'#938579');b(x+1,y,7,1,'#bcaa90');
+ if(r()<.36){b(x+2,y+4,3,1,'#63565b');b(x+4,y+5,1,2,'#63565b')}
+ if(d>.64){b(x,y,4,2,'#5d7339');b(x+1,y,2,1,'#97a851')}
+ }
+ for(let i=0;i<120;i++){const a=i*Math.PI/60;
+ b(82+Math.cos(a)*39,46+Math.sin(a)*23,2,2,'#4d414c');b(82+Math.cos(a)*36,46+Math.sin(a)*21,2,1,'#e6bc71')}
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;emblem30(c,82+Math.round(Math.cos(a)*45),46+Math.round(Math.sin(a)*27),'#8cd2c7')}
+});
+for(const [sp,h] of [[pillarSp,34],[brokenSp,19]])art25.set(sp,[craft25(20,h,(b,o,c)=>{
+ const d='#281f35';b(3,3,14,h-4,d);
+ for(let y=h-10;y>=0;y-=6){b(4,y,12,5,'#706677');b(5,y,8,5,'#9b92a0');b(6,y,2,5,'#c6bba9');b(4,y,12,1,'#d1c5af')}
+ for(const y of [0,h-6]){b(1,y,18,6,d);b(2,y+1,16,3,'#827689');b(3,y+1,13,1,'#e0cba1');b(4,y+4,12,1,'#b47646')}
+ if(h>20)emblem30(c,10,13,'#91f1df');
+ for(let k=0;k<6;k++){o(3+k*2,3+k%3,2,2,'#3e5736');b(2+k*2,2+k%3,2,1,'#9eb752')}
+ for(let k=0;k<7;k++)b(3+k%2,5+k*2,2,3,k%2?'#658638':'#425d38')
+})]);
+
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -8643,7 +8779,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='46ab1869';
+  var PAGE_VER='50665805';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
