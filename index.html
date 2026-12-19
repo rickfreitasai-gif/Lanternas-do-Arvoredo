@@ -1617,6 +1617,7 @@ function slotSvg(s,col){
   return`<path d="M5 2h5v8l4 2v2H4z" fill="${col}"/><rect x="4" y="12" width="10" height="2" fill="#141927" opacity=".4"/>`;}
 // consumíveis da loja
 const CONS={
+  pao:{n:'Pão de Arvoredo',d:'Recupera 25 de vida e 6 de mana.'},
   potH:{n:'Poção de vida',d:'Recupera 55 de vida.',g:15},
   potM:{n:'Poção de mana',d:'Recupera 30 de mana.',g:12},
   forca:{n:'Tônico de força',d:'+30% de dano por 60 segundos.',g:35},
@@ -2283,10 +2284,10 @@ function drawRealmLights(lamp,dk){
 /* ---------- diálogo ---------- */
 const dlg={open:false,queue:[],page:null,shown:0,done:null};
 const pctx=$('portrait').getContext('2d');
-function say(pages,done){dlg.queue=pages.slice();dlg.done=done||null;dlg.open=true;$('dialog').hidden=false;$('actions').style.visibility='hidden';nextPage();}
+function say(pages,done){dlg.queue=pages.slice();dlg.done=done||null;dlg.open=true;$('hint42').style.visibility='hidden';$('dialog').hidden=false;$('actions').style.visibility='hidden';nextPage();}
 function nextPage(){
   const pg=dlg.queue.shift();
-  if(!pg){dlg.open=false;$('dialog').hidden=true;$('actions').style.visibility='';const d=dlg.done;dlg.done=null;if(d)d();return;}
+  if(!pg){dlg.open=false;$('hint42').style.visibility='';$('dialog').hidden=true;$('actions').style.visibility='';const d=dlg.done;dlg.done=null;if(d)d();return;}
   dlg.page=pg;dlg.shown=0;
   const npc=npcs.find(n=>n.k===pg.who);
   $('dlgName').textContent=pg.who==='hero'?P.name:npc?npc.name:'';
@@ -2396,7 +2397,7 @@ function talk(n){
 
 /* ---------- loja do Zeca ---------- */
 const potionSvg=(c,h)=>`<path d="M6 1h4v3l3 3v6l-2 2H5l-2-2V7l3-3z" fill="#1a1f2e"/><path d="M7 2h2v3l3 3v4.5L10.5 14h-5L4 12.5V8l3-3z" fill="${c}"/><rect x="7" y="2" width="2" height="2" fill="#c9b48a"/><rect x="5" y="8" width="2" height="2" fill="${h}"/>`;
-function consSvg(k){const m={potH:potionSvg('#d8483e','#ffb3a8'),potM:potionSvg('#3f8ee0','#a9d4ff'),elixir:potionSvg('#b46ad8','#f0d6ff'),forca:potionSvg('#e07a2a','#ffd0a0'),sabio:potionSvg('#2fb0a0','#c0fff0'),
+function consSvg(k){const m={pao:'<path fill="#311929" d="M1 7h2V5h2V4h7v1h2v2h1v5h-2v1H3v-1H1z"/><path fill="#bb5025" d="M2 8h1V6h2V5h7v1h1v2h1v3h-2v1H4v-1H2z"/><path fill="#f49d39" d="M2 8h2V6h2V5h6v1h1v2h1v2H2z"/><path fill="#ffeb97" d="M4 7h2v2H4zm2-2h2v2H6zm2 2h2v2H8zm2-2h2v2h-2z"/>',potH:potionSvg('#d8483e','#ffb3a8'),potM:potionSvg('#3f8ee0','#a9d4ff'),elixir:potionSvg('#b46ad8','#f0d6ff'),forca:potionSvg('#e07a2a','#ffd0a0'),sabio:potionSvg('#2fb0a0','#c0fff0'),
   vento:'<path d="M3 6h9v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#e8dcc0"/><path d="M12 7h2v3h-2" fill="none" stroke="#e8dcc0" stroke-width="1.5"/><rect x="4" y="7" width="7" height="2" fill="#6ad06a"/><path d="M5 1c1 1 0 2 1 3M8 1c1 1 0 2 1 3" stroke="#bfe6ff" fill="none"/>',
   volta:'<rect x="3" y="3" width="10" height="10" fill="#e8dcc0"/><rect x="2" y="2" width="12" height="2" rx="1" fill="#b89a6a"/><rect x="2" y="12" width="12" height="2" rx="1" fill="#b89a6a"/><path d="M5 6h6M5 8h6M5 10h4" stroke="#8a6a3a"/>',
   sorte:'<circle cx="5.5" cy="6" r="2.6" fill="#4fae4a"/><circle cx="10.5" cy="6" r="2.6" fill="#4fae4a"/><circle cx="5.5" cy="10" r="2.6" fill="#4fae4a"/><circle cx="10.5" cy="10" r="2.6" fill="#4fae4a"/><path d="M8 9l3 6" stroke="#3a7a2a" stroke-width="1.5"/>',
@@ -2482,11 +2483,15 @@ function bagAction(a){const sel=findSel();if(!sel)return;const it=sel.it;
   else if(a==='sell'){if(sellArm!==it.id){sellArm=it.id;renderBag();return;}const v=sellPrice(it);P.gold+=v;P.bag=P.bag.filter(i=>i!==it);selKey=null;bagMsg=`Vendido por ${v} ouro.`;sfx('coin');}
   sellArm='';gearChanged();P.hp=Math.min(P.hp,maxHp());hudCache='';renderBag();save();}
 function useCons(k){if((P.cons[k]||0)<=0)return false;
-  if(k==='elixir'){if(P.hp>=maxHp()&&P.mp>=maxMp()){bagMsg='Vida e mana já estão cheias.';renderBag();return false;}P.hp=maxHp();P.mp=maxMp();float(P.x,P.y-20,'Cheio!','#e0b0ff');}
+  if(k==='pao'){
+    if(dead>0||P.hp<=0)return false;
+    if(P.hp>=maxHp()&&P.mp>=maxMp()){bagMsg='Vida e mana cheias. O pão continua na mochila.';renderBag();return false}
+    P.hp=Math.min(maxHp(),P.hp+25);P.mp=Math.min(maxMp(),P.mp+6);
+  }else if(k==='elixir'){if(P.hp>=maxHp()&&P.mp>=maxMp()){bagMsg='Vida e mana já estão cheias.';renderBag();return false;}P.hp=maxHp();P.mp=maxMp();float(P.x,P.y-20,'Cheio!','#e0b0ff');}
   else if(k==='volta'){if(dead>0)return false;if(here29()){P.track=P.oldTrack29||0;delete P.oldTrack29}P.x=16*T;P.y=13*T;for(let i=0;i<18;i++)parts.push({x:P.x+ri(-8,8),y:P.y-ri(0,18),vx:ri(-20,20),vy:-ri(10,40),life:0.8,col:'#f5e08a'});}
   else{P.buffs[k]=(k==='forca'||k==='vento')?60:120;}
   P.cons[k]--;if(!P.cons[k])delete P.cons[k];sfx('pot');gearChanged();hudCache='';
-  toast(CONS[k].n+(k==='volta'?': de volta à praça!':k==='elixir'?': vida e mana cheias!':': ativo'),false,'#e0b0ff');
+  toast(CONS[k].n+(k==='volta'?': de volta à praça!':k==='pao'?' consumido!':k==='elixir'?': vida e mana cheias!':': ativo'),false,'#e0b0ff');
   if(k==='volta')closeBag();else{bagMsg=CONS[k].n+' usado.';selKey=null;renderBag();}save();return true;}
 $('bag').addEventListener('click',e=>{const t=e.target.closest('[data-key],[data-a],[data-c]');if(!t)return;if(t.dataset.a==='attr'){closeBag();openAttr();return;}
   if(t.dataset.key&&t.dataset.key.startsWith('m:')){const id=t.dataset.key.slice(2);if(picks.has(id))picks.delete(id);else picks.add(id);mArm=0;renderBag();return;}
@@ -3724,7 +3729,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=42,GAME_VER_TX='Versão 42';
+const GAME_VER=43,GAME_VER_TX='Versão 43';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -8682,7 +8687,8 @@ MNF.v39=()=>mnP('Os sete chefes')+mnP('Cada chefe das Vigílias tem uma silhueta
 MNF.v40=()=>mnP('Rostos de Arvoredo')+mnP('Os retratos usam a mesma aparência da vila. O penacho vermelho identifica Bento. Os guardas usam azul. Na criação, escolha Personalizar visual para combinar penteado, roupa e cores.');
 MNF.v41=()=>mnP('Casas e portais')+mnP('Chegue perto da porta para espiar o interior das três casas da vila. Afaste-se para ver o telhado novamente. Na versão 42, toque em Entrar para explorar.')+mnP('O cadeado indica que falta uma missão. As setas âmbar indicam que falta nível ou equipamento. A luz do portal aparece quando a passagem está livre.');
 MNF.v42=()=>mnP('Por dentro de Arvoredo')+mnP('Aproxime-se da porta ou da barraca de Zeca. Toque em Entrar ou pressione V. Na sala, use o direcional e procure os losangos. Interaja com o botão de ação ou Espaço. Saia pela porta inferior, pelo botão Sair ou com Esc.')+mnP('O jogo guarda seu progresso na vila, em frente ao estabelecimento. As compras usam as moedas e os descontos do personagem.');
-MNT.splice(1,0,['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v43=()=>mnP('Pão de Arvoredo')+mnP('Entre na casa do forno, a sudoeste da vila. Acenda o forno à esquerda e interaja de novo para assar. A farinha, a água, o sal e o fermento custam 10 moedas por pão. Consulte o livro à direita para ver a receita.')+mnP('Abra a mochila e toque no pão para recuperar até 25 de vida e 6 de mana. Se as duas barras estiverem cheias, o pão fica guardado.');
+MNT.splice(1,0,['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -10143,7 +10149,7 @@ function spot42(r){
 }
 function hint42(){
  const r=room42,h=r.h,k=spot42(r);
- const a=k==='exit'?['Sair','Voltar à vila']:k==='host'?['Falar',NPC(h.n).name]:k==='work'?[h===halls42[2]&&r.fire?'Apagar':h.verb,h.prop]:k==='shelf'?[h===halls42[3]?'Comprar':'Ver',h.other]:['Olhar','Aproxime-se de um losango ou da porta.'];
+ const a=k==='exit'?['Sair','Voltar à vila']:k==='host'?['Falar',NPC(h.n).name]:k==='work'?[h===halls42[2]&&r.fire?'Assar':h.verb,h===halls42[2]&&r.fire?'Pão · 10 moedas':h.prop]:k==='shelf'?[h===halls42[3]?'Comprar':'Ver',h.other]:['Olhar','Aproxime-se de um losango ou da porta.'];
  if($('hint42').textContent!==a[1])$('hint42').textContent=a[1];
  setAction42(a[0])
 }
@@ -10156,7 +10162,7 @@ function act42(){
  if(!k){note('Os losangos marcam onde posso interagir. A porta de saída fica no centro da parede de baixo.');return}
  if(i===3){shopTab=k==='shelf'?'i':'g';openShop(k==='shelf'?'Equipamentos de Zeca. Escolha uma peça para comprar.':undefined);return}
  if(k==='shelf'){
- note(['Caderno de Ilda. Os cogumelos-lume crescem perto da mata. As pétalas-da-lua ficam no Jardim Encantado.','Arsenal da guarda. Para cruzar um portal, contam a arma, o elmo, a armadura e as botas que você consegue usar.','Receita da vila. Misture farinha, água, sal e fermento. Deixe a massa crescer enquanto o forno de barro aquece.'][i]);return
+ note(['Caderno de Ilda. Os cogumelos-lume crescem perto da mata. As pétalas-da-lua ficam no Jardim Encantado.','Arsenal da guarda. Para cruzar um portal, contam a arma, o elmo, a armadura e as botas que você consegue usar.','Pão de Arvoredo. Misture farinha, água, sal e fermento. Acenda o forno à esquerda e escolha Assar. Uma porção custa 10 moedas e recupera 25 de vida e 6 de mana.'][i]);return
  }
  if(i===0){
  const pr=priceOf('potH');
@@ -10168,7 +10174,15 @@ function act42(){
  const q=questInfo();say([{who:'bento',text:q.title+'. '+(q.lines.find(a=>!a[1])?.[0]||'Consulte suas missões para escolher o próximo destino.'),choices:[
  {label:'Ativar seta guia',fn:()=>{P.guide=true;hudCache='';closeDlg();save();note('A seta vai indicar o caminho quando eu voltar à vila.')}},{label:'Fechar mapa',fn:closeDlg}]}]);return
  }
- r.fire=!r.fire;sfx('coin');hint42()
+ if(!r.fire){r.fire=true;sfx('coin');hint42();return}
+ const extinguish={label:'Apagar o forno',fn:()=>{closeDlg();r.fire=false;hint42()}};
+ const choices=[extinguish,{label:'Voltar',fn:closeDlg}];
+ if(P.gold>=10)choices.unshift({label:'Assar por 10 moedas',fn:()=>{
+   if(!dlg.open||room42!==r||!r.fire||P.gold<10)return;
+   closeDlg();P.gold-=10;P.cons.pao=haveCons('pao')+1;P.bagNew++;r.baked=true;
+   hudCache='';save();sfx('coin');note('Pão quentinho! Guardei na mochila. Tenho '+P.cons.pao+(P.cons.pao===1?' pão.':' pães.')+' Cada um recupera até 25 de vida e 6 de mana.')
+ }});
+ say([{who:'hero',text:P.gold>=10?'Pão de Arvoredo • 25 de vida e 6 de mana. Os ingredientes custam 10 moedas. Tenho '+P.gold+'.':'Preciso de 10 moedas para os ingredientes. Tenho '+P.gold+'.',choices}])
 }
 function walk42(dt){
  const r=room42;
@@ -10181,7 +10195,7 @@ function walk42(dt){
  if(n>.08){
  r.dir=Math.abs(x)>Math.abs(y)?x<0?2:3:y<0?1:0;
  const speed=dt*69/Math.max(1,n),ox=r.x,oy=r.y;
- const free=(a,b)=>a>=17&&a<=207&&b>=57&&b<=154&&!(b>=63&&b<=97&&(Math.abs(a-45)<25||Math.abs(a-179)<25))&&(!r.h.n||Math.hypot(a-112,b-69)>12);
+ const free=(a,b)=>a>=17&&a<=207&&b>=(r.h===halls42[2]?73:57)&&b<=154&&!(b>=63&&b<=97&&(Math.abs(a-45)<25||Math.abs(a-179)<25))&&(!r.h.n||Math.hypot(a-112,b-69)>12);
  if(free(r.x+x*speed,r.y))r.x+=x*speed;
  if(free(r.x,r.y+y*speed))r.y+=y*speed;
  r.walk+=Math.hypot(r.x-ox,r.y-oy)*.14;
@@ -10289,6 +10303,26 @@ function scene42(){
  const n=7+Math.round(3*Math.sin(i*1.8+t*5)+3*Math.cos(i*.25+t*3));
  ctx.fillStyle='#fb5826';ctx.fillRect(45+i,78-n,1,n);ctx.fillStyle='#ffdc60';ctx.fillRect(45+i,78-(n>>1),1,n>>1)
  }
+ if(h===halls42[2]){
+   const box=(x,y,w,d,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,d)};
+   // Tábua com pães, sacos de farinha e espigas junto à janela.
+   for(const x of [77,147]){
+     for(let j=-1;j<=1;j++){
+       box(x+j*4,43+Math.abs(j)*2,1,14,'#b27137');
+       for(let k=0;k<3;k++)box(x+j*4-1,41+k*2+Math.abs(j)*2,3,1,'#ffdc73')
+     }
+     box(x-7,51,15,14,'#382031');box(x-6,52,13,12,'#c48a56');box(x-5,53,9,10,'#f3d699');
+     box(x-6,54,13,2,'#934334');box(x-3,58,5,2,'#b1783f')
+   }
+   box(89,51,46,16,'#36182a');box(90,52,44,11,'#b85a31');box(91,53,42,8,'#e6a654');
+   box(90,63,44,1,'#ffcb74');
+   for(const x of [98,112,126]){
+     box(x-6,54,13,6,'#572637');box(x-4,52,9,9,'#572637');
+     box(x-5,55,11,4,'#c2582b');box(x-4,54,9,4,'#f09636');
+     for(let j=-3;j<4;j+=3){box(x+j,54,2,2,'#ffe693');box(x+j-1,56,2,1,'#ffe693')}
+     if(r.baked)for(let j=0;j<3;j++){let a=(j*4+Math.floor(t*10)+x)%12;box(x+Math.round(Math.sin(a*.6)*2),50-a,2,3,'#ffeac299')}
+   }
+ }
  if(r.y>=86)who();
  if(!ui16.low){
  ctx.save();ctx.globalCompositeOperation='lighter';
@@ -10324,7 +10358,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='5ee403cf';
+  var PAGE_VER='75c8312f';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
