@@ -578,7 +578,93 @@ body{font-weight:700;letter-spacing:.01em;}
 #hud.inside42 #bAct{font-size:14px;background:radial-gradient(ellipse at top,#347467,#203849 80%);border-color:#78ead3}
 @media(min-width:760px){#enter42{bottom:60px}#hud.inside42>#hint42{bottom:64px}}
 @media(orientation:landscape) and (max-height:539px){#enter42{bottom:16px}#hud.inside42>#head42{top:2px;padding:2px 6px;width:300px}#hud.inside42>#hint42{bottom:8px;max-width:30vw;left:4px;transform:none}#hud.inside42 #joy{bottom:76px;left:8px;width:96px;height:96px}#hud.inside42 #hint42{max-width:100px;font-size:11px;padding:2px}}
-</style></head>
+</style><style>
+#hud #stats,#bag .bagCard,#r10.treeOpen61 .mnCard{
+ background:linear-gradient(145deg,#182e35,#141929 38%,#151327 90%);
+ border:2px solid #bc874c;box-shadow:inset 0 0 0 2px #121322,0 0 0 2px #171024,0 6px 16px #09051875
+}
+#hud #stats .row{color:#fff2cc}
+#hud:not(.mini) #stats .bar:not(.xp){height:19px;border:1px solid #0d0b19;box-shadow:0 1px #695163,inset 0 2px #0b0f1e;background:#242339;border-radius:4px}
+#hud:not(.mini) #stats .bar:not(.xp):before{left:21px;line-height:17px;font-size:10px;letter-spacing:.4px;text-shadow:0 1px 2px #130e20,1px 0 #130e20}
+#stats .bar svg{position:absolute;left:3px;top:1px;width:15px;height:15px;z-index:2;shape-rendering:crispEdges}
+#hud.mini #stats .bar svg,#hud.mini #stats .bar:before{display:none}
+#hud #stats .hp i{background:linear-gradient(#ffac83 0 13%,#e34d53 13% 67%,#b22f48 67%)}
+#hud #stats .mp i{background:linear-gradient(#9affed 0 13%,#1b9bbc 13% 67%,#246394 67%)}
+#hud #stats .bar i:after{background:repeating-linear-gradient(90deg,transparent 0 22px,#18132740 22px 23px)}
+#hud:not(.mini) #stats .hp.low61{outline:1px solid #ff7762}
+#hud #stats .hp.low61 span{color:#ffb496}
+#hud #stats .mp.low61 span{color:#86eaff}
+#bag .bagHead{background:linear-gradient(100deg,#224443,#1b2333 85%);border-color:#7b6755}
+#bag .heroRow{background:linear-gradient(110deg,#1b3c3f,#15182c 74%);border:1px solid #406162;gap:10px}
+#bag #bagHero{width:82px;height:90px;object-fit:contain;border:2px solid #bb864f;border-radius:7px;background:radial-gradient(ellipse at 50% 74%,#4b8965 0 9%,#265457 22%,#192337 70%);box-shadow:0 0 0 2px #111222,inset 0 -5px #0d1725}
+#bag #bagStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px;gap:3px 7px;line-height:1.32}
+#bagStats>span{white-space:normal;overflow-wrap:anywhere}
+#bagStats>span:nth-child(n+9){grid-column:1/-1}
+#bag .secT{display:flex;align-items:center;gap:8px;font-size:13px;color:#ffdb94}
+#bag .secT:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#a77a52,transparent)}
+#bag .it{background:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--rc,#81748a) 21%,#17192c),#17192c);border-radius:6px}
+#bag .it.sel{background:#483445;box-shadow:inset 0 0 0 2px #201328}
+#bag .it svg{width:31px;height:31px}
+#bag #eqGrid .it{min-height:61px}
+#bag #eqGrid svg{margin-top:12px}
+#bag .it:not(.empty):not(.off):after{width:46%;left:27%;height:3px;border-radius:2px}
+#bag #tools33{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#bag #tools33>*{min-width:0;width:100%;font-size:14px;height:38px}
+#bag #tools33 select{font-size:16px;background-color:#202639}
+#bag #clear61:disabled{opacity:.55}
+#bag #itemInfo{border:1px solid #406162;background:#101824;scroll-margin-block:5px}
+#bag #itemInfo.active61{border-color:var(--rarity);padding:12px}
+.itemTitle61{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.itemTitle61 svg{width:46px;height:46px;background:#222137;border:1px solid var(--rarity);border-radius:5px;flex:none;padding:4px;shape-rendering:crispEdges}
+#itemInfo .cmp{padding:6px 0;border-top:1px solid #414057}
+#bag #itemInfo .acts button{flex:1 1 auto;min-height:40px}
+#bag #itemInfo .acts [data-a="equip"]{background:#8be1bd;color:#152330}
+#bag #itemInfo .acts [data-a="sell"]{color:#ffb29b;border-color:#975857}
+#bag .bagGrid{padding:4px;grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+#bag .bagEmpty{grid-column:1/-1}
+#r10.treeOpen61 .mnCard{width:min(100%,500px)}
+#r10.treeOpen61 #r10Body{grid-template-columns:minmax(0,1fr)}
+.tree61{display:grid;gap:8px;font-size:14px;line-height:1.27}
+.tree61 button{font:800 14px Nunito,sans-serif;color:#f6ecd8;border:1px solid #554e61;border-radius:6px;background:#242438}
+.points61,.twigs61,.node61,.special61{display:flex;align-items:center;gap:6px}
+.points61{justify-content:space-between;background:#101824;padding:8px 10px;border:1px solid #375254;border-radius:5px}
+.points61 b{color:#93efcf}.points61 span{color:#d2c3ae;font-size:13px}
+.twigs61{align-items:stretch}
+.twigs61 button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.twigs61 button[aria-pressed=true]{border-color:var(--twig);background:#30303f;box-shadow:inset 0 -3px var(--twig)}
+.twigs61 svg{width:25px;height:25px;shape-rendering:crispEdges}
+.twigs61 small{color:var(--twig)}
+.path61{margin-left:8px;padding-left:13px;border-left:2px solid #524052}
+.node61,.special61{background:#161a2d;padding:9px;position:relative;border:1px solid #38374e;border-radius:6px;justify-content:space-between}
+.node61+.node61{margin-top:6px}
+.node61:before{content:"";width:9px;height:9px;background:var(--twig);position:absolute;left:-21px;border:2px solid #151124;transform:rotate(45deg)}
+.node61.locked61:before{background:#605970}
+.node61 strong,.special61 strong{color:#fff2d8}
+.node61 b{color:var(--twig);font-size:12px;white-space:nowrap}
+.node61 small,.special61 small{display:block;font-size:12px;color:#cfd2e1;margin-top:3px}
+.tree61 .reason61{color:#ffc985}
+.node61 button,.special61 button{min-height:40px;min-width:44px;color:#161725;background:var(--twig);border:none;padding:5px 9px;flex:none}
+.tree61 button:disabled{background:#262a3c;color:#9b9cb0}
+.pips61{display:flex;gap:3px;margin:5px 0 4px}
+.pips61 i{height:4px;flex:1;background:#414358;border-radius:1px}
+.pips61 .full61{background:var(--twig)}
+.special61{background:linear-gradient(120deg,#392836,#211c33);border-color:#aa7843}
+.special61 strong,.tree61 summary{color:#ffda8a}
+.tree61 summary{padding:8px 2px;cursor:pointer}
+.tree61 details p{margin:6px 0;color:#dee2ee}
+.tree61 button:focus-visible{outline:2px solid #ffdc89;outline-offset:1px}
+@media(max-height:500px){#hud:not(.mini) #stats .bar:not(.xp){height:15px}#hud:not(.mini) #stats .bar:not(.xp):before{line-height:13px}#stats .bar svg{height:12px;top:0}}
+@media(max-width:370px){#bag #bagHero{width:58px;height:76px}#bag #bagStats{font-size:11px;gap:3px}#bag .heroRow{gap:7px;padding:6px}#bag #tools33 select{font-size:14px}.twigs61 button{font-size:12px}.node61{padding:7px}.node61 button{min-width:38px}}
+#bag .gems{display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:center;min-width:0}
+#bag .gems>span{display:flex;align-items:center;gap:4px;min-width:0}
+#bag .gems b{overflow-wrap:anywhere}
+#bag .gems .gemIco,#bag .gems .stIco{flex-shrink:0}
+#hud:not(.mini) #stats .bar.wide61:before{content:none}
+#hud:not(.mini) #stats .bar.wide61 span{font-size:10px}
+@media(max-width:370px){#bag .gems{grid-template-columns:1fr;font-size:11px}#bag .bagHead{padding:8px 10px}}
+@media(max-width:430px){#bag .gems.long61{grid-template-columns:1fr;font-size:11px}}
+</style>
+</head>
 <body>
 
 
@@ -594,8 +680,8 @@ body{font-weight:700;letter-spacing:.01em;}
 
     <div id="stats" class="panel">
       <div class="row"><span id="pName">Aventureiro</span><span class="lvl"><span id="pCls">Guerreiro</span> Nv <b id="pLvl">1</b></span></div>
-      <div class="bar hp" id="hpBar"><i id="hpFill"></i><span id="hpTxt">80/80</span></div>
-      <div class="bar mp" id="mpBar"><i id="mpFill"></i><span id="mpTxt">30/30</span></div>
+      <div class="bar hp" id="hpBar" role="meter" aria-label="Vida" aria-valuemin="0"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="#37182d" d="M1 3h2V1h4v2h2V1h4v2h2v6h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1z"/><path fill="#ff7770" d="M2 4h2V3h2v1h4V3h2v1h2v4h-2v2h-2v2H6v-2H4V8H2z"/><path fill="#fff1c6" d="M3 5h3v2H3z"/></svg><i id="hpFill"></i><span id="hpTxt">80/80</span></div>
+      <div class="bar mp" id="mpBar" role="meter" aria-label="Mana" aria-valuemin="0"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="#161638" d="M7 0h2v3h2v3h2v2h1v5h-2v2H4v-2H2V8h1V6h2V3h2z"/><path fill="#5bd6fa" d="M7 3h2v3h2v2h1v5H4V8h1V6h2z"/><path fill="#fff" d="M5 8h2v3H5z"/></svg><i id="mpFill"></i><span id="mpTxt">30/30</span></div>
       <div class="bar xp"><i id="xpFill"></i><span id="xpTxt">0%</span></div>
       <div id="buffs"></div>
     </div>
@@ -805,13 +891,13 @@ body{font-weight:700;letter-spacing:.01em;}
 
   <div id="bag" class="overlay" hidden>
     <div class="card bagCard">
-      <div class="bagHead"><h2>Mochila</h2><span class="gems" title="Joias da Forja"><span class="gemIco"></span><b id="gemCount">0</b>&nbsp;joias<span class="stIco"></span><b id="stoneCount">0</b>&nbsp;pedras</span><button id="close33" aria-label="Fechar mochila">×</button></div>
+      <div class="bagHead"><h2>Mochila</h2><span class="gems" title="Joias da Forja"><span><span class="gemIco"></span><b id="gemCount">0</b> joias</span><span><span class="stIco"></span><b id="stoneCount">0</b> pedras</span></span><button id="close33" aria-label="Fechar mochila">×</button></div>
       <div class="heroRow"><canvas id="bagHero" width="26" height="26" aria-label="Seu herói com o equipamento"></canvas><div class="heroSide"><div class="statLine" id="bagStats"></div><span id="heroAura"></span><button class="tgl" id="bShowGear" type="button" aria-pressed="true">Equipamento no herói: aparecendo</button></div></div>
       <div class="secT">Equipado</div>
       <div class="eqGrid" id="eqGrid"></div>
       <div class="itemInfo" id="itemInfo"></div>
       <div class="secT" id="bagCount">Mochila</div>
-      <div id="tools33"><select aria-label="Filtrar equipamentos" id="filter33"><option value="">Todos os tipos</option></select><button id="power33" aria-pressed="false">▲ Mais poder</button></div><div class="multiBar" id="multiBar"></div>
+      <div id="tools33"><select aria-label="Filtrar equipamentos" id="filter33"><option value="">Todos os tipos</option></select><select id="rarity61" aria-label="Filtrar por raridade"><option value="">Raridade</option></select><button id="clear61" type="button">Limpar filtros</button><button id="power33" aria-pressed="false">▲ Mais poder</button></div><div class="multiBar" id="multiBar"></div>
       <div class="bagGrid" id="bagGrid"></div>
       <div class="secT">Consumíveis</div>
       <div class="consGrid" id="consGrid"></div>
@@ -1893,6 +1979,7 @@ function hud(){panel54();outside42();focus41();
   const bs=Object.entries(P.buffs).map(([k,v])=>k+Math.ceil(v)).join('|');if(bs!==buffSig){buffSig=bs;$('buffs').innerHTML=Object.entries(P.buffs).map(([k,v])=>`<span>${BUFFN[k]} ${Math.ceil(v)}s</span>`).join('');}
   if(sig===hudCache)return;hudCache=sig;
   $('pName').textContent=P.name;$('pLvl').textContent=P.lvl;$('pCls').textContent=clsName();
+  meter61('hp',Math.ceil(P.hp),mh);meter61('mp',Math.floor(P.mp),mm);
   $('hpFill').style.width=(100*P.hp/mh)+'%';$('hpTxt').textContent=Math.ceil(P.hp)+'/'+mh;
   $('mpFill').style.width=(100*P.mp/mm)+'%';$('mpTxt').textContent=Math.floor(P.mp)+'/'+mm;
   $('hpBar').classList.toggle('regen',/[Hh]/.test(regenFlag));$('hpBar').classList.toggle('fast',regenFlag.includes('H'));
@@ -2476,14 +2563,14 @@ $('shopClose').onclick=()=>closeShop();
 
 /* ---------- mochila ---------- */
 let selKey=null,bagMsg='',sellArm='',multi=false,picks=new Set(),mArm=0;
-function openBag(){if(!P||!$('start').hidden)return;$('bag').hidden=false;$('filter33').value='';$('power33').setAttribute('aria-pressed','false');$('bag').querySelector('.card').scrollTop=0;P.bagNew=0;selKey=null;bagMsg='';sellArm='';multi=false;picks=new Set();mArm=0;hudCache='';renderBag();}
+function openBag(){if(!P||!$('start').hidden)return;$('bag').hidden=false;$('rarity61').value='';$('filter33').value='';$('power33').setAttribute('aria-pressed','false');$('bag').querySelector('.card').scrollTop=0;P.bagNew=0;selKey=null;bagMsg='';sellArm='';multi=false;picks=new Set();mArm=0;hudCache='';renderBag();}
 function closeBag(){$('bag').hidden=true;save();}
 function findSel(){if(!selKey)return null;if(selKey.startsWith('eq:')){const s=selKey.slice(3);return P.eq[s]?{it:P.eq[s],eq:true}:null;}const it=P.bag.find(i=>i.id===selKey);return it?{it,eq:false}:null;}
 function itemBtn(it,key,label){const rr=RAR[it.r];if(multi&&!label)key='m:'+it.id;return`<button class="it${selKey===key||(multi&&!label&&picks.has(it.id))?' sel':''}${it.r>=5?' rx':''}${reqOk(it)?'':' off'}" data-key="${key}" style="--rc:${rr.c}" aria-label="${itemName(it)}, ${rr.n}">${label?`<span class="sl">${label}</span>`:''}<span class="ck" style="background:${CLSC[itemCls(it)]}">${CLS[itemCls(it)].name[0]}</span>${multi&&!label?`<span class="pk">${picks.has(it.id)?'✓':''}</span>`:''}<svg viewBox="0 0 16 16">${item33(it,rr)}</svg>${it.u?`<span class="up" style="color:${rr.c}">+${it.u}</span>`:''}${powArrow(it,label)}</button>`;}
 function renderBag(){if($('bag').hidden)return;const g=gear(),c=C();
-  $('bShowGear').textContent='Equipamento no herói: '+(P.showGear===false?'escondido':'aparecendo');$('bShowGear').setAttribute('aria-pressed',P.showGear!==false);
+  $('bShowGear').textContent=(P.showGear===false?'Mostrar equipamento':'Ocultar equipamento');$('bShowGear').setAttribute('aria-pressed',P.showGear!==false);
   {const ar=auraR();$('heroAura').textContent=ar>=4?'Brilho '+RAR[ar].n:'';$('heroAura').style.color=ar>=4?RAR[ar].c:'';}
-  $('gemCount').textContent=P.gems;$('stoneCount').textContent=P.stones||0;
+  $('gemCount').closest('.gems').classList.toggle('long61',P.gems>=100||P.stones>=100);$('gemCount').textContent=P.gems;$('stoneCount').textContent=P.stones||0;
   const def=Math.round((1-c.armor*(1-g.def/100))*100);
   $('bagStats').innerHTML=`<span>${clsName()} · Nv <b>${P.lvl}</b></span><span style="color:#ffe08a">Poder <b>${fmtN(heroPow())}</b></span><span>Ataque <b>${dmgBase()}</b></span><span>Vida <b>${maxHp()}</b></span><span>Defesa <b>${def}%</b></span><span>Velocidade <b>+${g.spd+(P.buffs.vento>0?25:0)}%</b></span><span>Crítico <b>${critCh()}%</b></span><span>Esquiva <b>${dodgeCh()}%</b></span>${leechP()?`<span>Roubo de vida <b>${leechP()}%</b></span>`:''}${P.amulet?'<span>Amuleto de Ilda</span>':''}${g.sets.length?`<span style="color:#7cf07a">${g.sets.map(s=>s.n+' '+s.c+'/4').join(' · ')}</span>`:''}<button class="tgl" type="button" data-a="attr">Atributos${P.pts>0?' · '+P.pts+' pontos livres':''}</button>`;
   $('eqGrid').innerHTML=SLOTS.map(s=>P.eq[s]?itemBtn(P.eq[s],'eq:'+s,SLOTN[s]):`<button class="it empty" disabled><span class="sl">${SLOTN[s]}</span><svg aria-hidden="true" viewBox="0 0 16 16">${pixel33(s==='arma'?P.cls:s,'#a09db7')}</svg></button>`).join('');
@@ -2492,13 +2579,13 @@ function renderBag(){if($('bag').hidden)return;const g=gear(),c=C();
   powMap=multi?null:powBuild(order);const shown=filter33(order);$('bagGrid').innerHTML=shown.length?shown.map(it=>itemBtn(it,it.id)).join(''):order.length?'<div class="bagEmpty">Nenhum item com esses filtros.</div>':'<div class="bagEmpty">Vazia. Derrote monstros para achar equipamentos.</div>';powMap=null;
   {const sel=P.bag.filter(i=>picks.has(i.id)),tot=sel.reduce((a,i)=>a+sellPrice(i),0);
     $('multiBar').innerHTML=multi?`<button data-a="mweak">Marcar os mais fracos</button><button data-a="mlow">Marcar Comuns e Raros</button><button data-a="mall">${picks.size&&picks.size===P.bag.length?'Desmarcar todos':'Marcar todos'}</button><button class="main" data-a="msell"${sel.length?'':' disabled'}>${mArm?'Toque de novo para confirmar':'Vender '+sel.length+(sel.length===1?' item':' itens')+' por '+tot+' ouro'}</button><button data-a="moff">Cancelar</button>`:(P.bag.length?'<button data-a="mbest">Equipar o melhor</button><button data-a="mon">Vender vários de uma vez</button>':'');}
-  if(!multi&&($('filter33').value||$('power33').getAttribute('aria-pressed')==='true')){
+  if(!multi&&($('rarity61').value||$('filter33').value||$('power33').getAttribute('aria-pressed')==='true')){
    const best=$('multiBar').querySelector('[data-a="mbest"]');if(best)best.hidden=true;
    const sell=$('multiBar').querySelector('[data-a="mon"]');if(sell)sell.textContent='Ver todos para vender';
   }
   const ck=Object.keys(CONS).filter(k=>k!=='potH'&&k!=='potM'&&k!=='bau'&&k!=='baureal'&&k!=='pedra'&&(P.cons[k]||0)>0);
   $('consGrid').innerHTML=ck.length?ck.map(k=>`<button class="cons" data-c="${k}"><span class="shIco">${consSvg(k)}</span><span class="cTx"><b>${CONS[k].n} ×${P.cons[k]}</b><small>${CONS[k].d}</small></span><span class="use">Usar</span></button>`).join(''):'<div class="bagEmpty">Nenhum. A barraca do Zeca vende tônicos, chás, elixires e mais.</div>';
-  const sel=multi?null:findSel(),box=$('itemInfo');
+  const sel=multi?null:findSel(),box=$('itemInfo');box.classList.toggle('active61',!!sel);
   if(!sel){box.innerHTML=`<div class="rr">${bagMsg||'Toque em um item para ver os detalhes, equipar ou melhorar com joias.'}</div>`;return;}
   const it=sel.it,rr=RAR[it.r],st=itemStats(it);let cmp='';
   if(!sel.eq){const cur=P.eq[it.s];if(cur){const a=itemStats(cur);const ks=[...new Set([...Object.keys(st),...Object.keys(a)])];
@@ -2510,7 +2597,8 @@ function renderBag(){if($('bag').hidden)return;const g=gear(),c=C();
   const setTx=si?`<div class="rr" style="color:#9fd8ff">${si}</div>`:'';
   const upTx=it.u>=UPMAX?'Já está no máximo, +'+UPMAX:`Melhorar para +${it.u+1} · ${stoneUp?'1 pedra estelar':'1 joia'} · ${ch}% de chance`;
   const upOff=it.u>=UPMAX||(stoneUp?(P.stones||0)<1:P.gems<1);
-  box.innerHTML=`<div class="nm" style="color:${rr.c}">${itemName(it)}</div><div class="rr">${rr.n} · ${SLOTN[it.s]} · nível ${it.l}${sel.eq?' · equipado':''}</div>${RFLAV[it.r]?`<div class="rr" style="color:${rr.c}">${RFLAV[it.r]}</div>`:''}${powLine(it,sel.eq)}<div>${statText(st)}</div>${r10ItemTx(it)}${elItemTx(it)}${r11ItemTx(it)}${clsTx}${reqTx}${setTx}${cmp?`<div class="cmp">${cmp}</div>`:''}${bagMsg?`<div class="cmp">${bagMsg}</div>`:''}
+  box.style.setProperty('--rarity',rr.c);
+  box.innerHTML=`<div class="itemTitle61"><svg aria-hidden="true" viewBox="0 0 16 16">${item33(it,rr)}</svg><div><div class="nm" style="color:${rr.c}">${itemName(it)}</div><div class="rr">${rr.n} · ${SLOTN[it.s]} · nível ${it.l}${sel.eq?' · equipado':''}</div></div></div>${RFLAV[it.r]?`<div class="rr" style="color:${rr.c}">${RFLAV[it.r]}</div>`:''}${powLine(it,sel.eq)}<div>${statText(st)}</div>${r10ItemTx(it)}${elItemTx(it)}${r11ItemTx(it)}${clsTx}${reqTx}${setTx}${cmp?`<div class="cmp">${cmp}</div>`:''}${bagMsg?`<div class="cmp">${bagMsg}</div>`:''}
     <div class="acts">${sel.eq?'<button data-a="off">Tirar</button>':ok?'<button class="main" data-a="equip">Equipar</button>':`<button data-a="attr">Faltam ${rq.v-attrV(rq.k)} de ${ATN[rq.k]}: abrir atributos</button>`}<button data-a="up"${upOff?' disabled':''}>${upTx}</button>${it.s==='arma'?`<button data-a="ench">${it.el?'Trocar encanto':'Encantar'}</button>`:''}${sel.eq?'':(()=>{const fv=fragVal(it);return fv.g+fv.s>0?`<button data-a="frag">${sellArm==='f'+it.id?'Toque de novo para desfragmentar':'Desfragmentar: devolve '+fragTx(fv)}</button>`:'';})()}${sel.eq?'':`<button data-a="sell">${sellArm===it.id?'Toque de novo para vender':'Vender por '+sellPrice(it)+' ouro'}</button>`}</div>`;
 }
 function bagAction(a){const sel=findSel();if(!sel)return;const it=sel.it;
@@ -4198,6 +4286,42 @@ function plateS(t,X,Y,col){ctx.font='600 11px "Nunito",sans-serif';const w=ctx.m
 /* ================= painel ================= */
 const R10T=[['atlas','Vigílias'],['trail','Especializações'],['lenda','Lenda'],['tree','Árvore'],['pets','Mascotes'],['ride','Asas e montarias'],['ach','Conquistas'],['rb','Renascer'],['mp','Jogar junto']];
 let r10Tab='tree',r10Msg='',r10Arm='';
+let branch61='a',help61=false;
+function tree61(){
+ const br=TBR.find(b=>b.k===branch61)||TBR[0],sp=tSpentB(br.k),left=tFree(),max=tMax(),c=TCAP[P.cls][br.k],ck=br.k+'c',has=tRank(ck);
+ const colors={a:'#ffa873',b:'#76daca',c:'#c6a5ff'};
+ const tabs=TBR.map(b=>{
+  const points=tSpentB(b.k)+tRank(b.k+'c');
+  return `<button type="button" data-branch61="${b.k}" style="--twig:${colors[b.k]}" aria-pressed="${br===b}"><svg viewBox="0 0 16 16" aria-hidden="true">${pixel33(({a:P.cls,b:'escudo',c:'anel'})[b.k],colors[b.k])}</svg><strong>${b.n[P.cls]}</strong><small>${points} ${points===1?'pt':'pts'}</small></button>`
+ }).join('');
+ const rows=br.nodes.map((nd,i)=>{
+  const k=tKey(br.k,i),r=tRank(k),level=tLvLock(nd,r),missing=tReq(i)-sp;
+  const lock=level||missing>0&&!r,disabled=lock||r>=max||!left;
+  const reason=level?'Libera no nível '+nd.lv:missing>0&&!r?'Requer '+tReq(i)+' pts neste ramo':'';
+  const bonus=r?'Atual '+nd.d.replace(/\d+/g,m=>String(+m*r)):nd.d+' por ponto';
+  return `<div class="node61${lock?' locked61':''}"><div><strong>${nd.n}</strong> <b>${r}/${max}</b><div class="pips61" aria-hidden="true">${Array.from({length:max},(_,j)=>'<i class="'+(j<r?'full61':'')+'"></i>').join('')}</div><small>${bonus}${r&&r<max?' · '+nd.d+' por ponto':''}</small>${reason?'<small class="reason61">'+reason+'</small>':''}</div><button aria-label="Adicionar ponto em ${nd.n}" data-r="tp" data-k="${k}"${disabled?' disabled':''}>${r>=max?'Máx.':'+1'}</button></div>`
+ }).join('');
+ const needed=TCAPN-sp;
+ const note=has?'Liberada':needed>0?(needed===1?'Falta 1 ponto':'Faltam '+needed+' pontos')+' no ramo. Custo de liberação de 1 ponto.':left?'Disponível por 1 ponto':'Precisa de 1 ponto livre';
+ return `<div class="tree61" style="--twig:${colors[br.k]}">
+ <div class="points61" aria-live="polite"><b>${left} ${left===1?'ponto livre':'pontos livres'}</b><span>${tSpent()} ${tSpent()===1?'investido':'investidos'}</span></div>
+ <div class="twigs61" role="group" aria-label="Ramos de habilidades">${tabs}</div>
+ <div class="path61">${rows}</div>
+ <div class="special61"><div><strong>${c.n}</strong><small>${c.d}</small><small class="reason61">${note}</small></div><button data-r="tp" data-k="${ck}"${has||needed>0||!left?' disabled':''}>${has?'Ativa':'Liberar'}</button></div>
+ <details id="help61"${help61?' open':''}><summary>Como ganhar e distribuir pontos</summary><p>Você ganha 1 ponto a cada 2 níveis, pontos extras ao renascer e 3 por prova de lenda. Invista ${TCAPN} pontos no mesmo ramo e use mais 1 para liberar sua habilidade especial.</p><p>Limite por habilidade de ${max} pontos. ${tNext()?'O próximo aumento ocorre no nível '+tNext()+'. As faixas lendárias são 100, 125, 150, 175, 200, 250, 300, 400 e 500.':'Você atingiu o limite máximo.'}</p></details></div>`
+}
+$('r10Body').addEventListener('click',event=>{
+ const b=event.target.closest('[data-branch61]');if(!b||r10Tab!=='tree')return;
+ branch61=b.dataset.branch61;r10Msg='';r10Arm='';$('r10Body').scrollTop=0;renderR10();
+ $('r10Body').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})
+});
+$('r10Body').addEventListener('toggle',e=>{if(e.target.id==='help61')help61=e.target.open},true);
+function meter61(key,v,total){
+ const bar=$(key+'Bar'),amount=clamp(v,0,total);
+ bar.setAttribute('aria-valuemax',total);bar.setAttribute('aria-valuenow',amount);
+ bar.classList.toggle('wide61',total>=10000);bar.classList.toggle('low61',amount<=total*.25)
+}
+
 function openR10(tab){if(!P)return;$('menu').hidden=true;$('attr').hidden=true;r10Tab=tab||r10Tab;init28();$('r10Body').scrollTop=0;r10Msg='';r10Arm='';$('r10').hidden=false;renderR10();}
 function closeR10(){$('r10').hidden=true;hudCache='';save();}
 const own=(k,list)=>(P[list]||[]).includes(k);
@@ -4209,14 +4333,9 @@ function colRow(kind,k,d,list,cur){const has=own(k,list),on=cur===k,ach=d.ach&&A
   const btn=has?`<button data-r="use" data-k="${kind}:${k}">${on?'Guardar':'Usar'}</button>`:ach?'':`<button data-r="buy" data-k="${kind}:${k}"${canBuy(d)?'':' disabled'}>Comprar</button>`;
   return`<div class="bsRow r10Row">${'<canvas aria-hidden="true" width="68" height="46" style="width:52px;flex:none;image-rendering:pixelated" data-art54="'+kind+':'+k+'"></canvas>'}<div><b>${d.n}</b><small>${d.d}</small><small>${how}</small></div>${btn}</div>`;}
 function renderR10(){if($('r10').hidden)return;const T={atlas:'Sete Vigílias',trail:'Trilhas da Mestra',tree:'Árvore de habilidades',pets:'Mascotes',ride:'Asas e montarias',ach:'Conquistas e títulos',rb:'Renascimento',mp:'Jogar junto',lenda:'Provas de lenda'};
-  $('r10T').textContent=T[r10Tab];$('r10Tabs').innerHTML=R10T.map(([k,n])=>`<button class="chip${k===r10Tab?' on':''}" data-rt="${k}">${n}</button>`).join('');
+  $('r10').classList.toggle('treeOpen61',r10Tab==='tree');$('r10T').textContent=T[r10Tab];$('r10Tabs').innerHTML=R10T.map(([k,n])=>`<button class="chip${k===r10Tab?' on':''}" data-rt="${k}">${n}</button>`).join('');
   let h='';
-  if(r10Tab==='atlas')h=panel29();else if(r10Tab==='trail')h=panel28();else if(r10Tab==='tree'){h=`<p class="mnP">Pontos livres: <b style="color:#ffe08a">${tFree()}</b>. Você ganha 1 ponto a cada 2 níveis, mais a cada renascimento e 3 a cada prova de lenda. Cada ramo libera uma habilidade especial com ${TCAPN} pontos gastos nele.</p><p class="mnP">Limite por habilidade: <b style="color:#ffe08a">${tMax()}</b>. ${tNext()?'Sobe +1 no nível '+tNext()+' e em cada faixa lendária (100, 125, 150, 175, 200, 250, 300, 400 e 500).':'Você chegou ao limite máximo.'}</p>`;
-    for(const br of TBR){const sp=tSpentB(br.k);h+=`<div class="secT">${br.n[P.cls]} · ${sp} pontos</div>`;
-      br.nodes.forEach((nd,i)=>{const k=tKey(br.k,i),r=tRank(k),lvl=tLvLock(nd,r),lock=(sp<tReq(i)&&!r)||lvl;
-        h+=`<div class="bsRow r10Row"><i style="background:${lock?'#2a3048':'#5aa8ff'}"></i><div><b>${nd.n} ${r}/${tMax()}</b><small>${nd.d} por ponto${r?' · agora '+nd.d.replace(/\d+/g,m=>String(+m*r)):''}</small>${lvl?`<small>Libera no nível ${nd.lv}</small>`:lock?`<small>Precisa de ${tReq(i)} pontos neste ramo</small>`:''}</div><button data-r="tp" data-k="${k}"${lock||r>=tMax()||!tFree()?' disabled':''}>+1</button></div>`;});
-      const c=TCAP[P.cls][br.k],ck=br.k+'c',has=tRank(ck);
-      h+=`<div class="bsRow r10Row"><i style="background:${has?'#f5c542':'#2a3048'}"></i><div><b>${c.n}${has?' · liberada':''}</b><small>${c.d}</small>${has?'':`<small>Precisa de ${TCAPN} pontos neste ramo e 1 ponto livre</small>`}</div><button data-r="tp" data-k="${ck}"${has||sp<TCAPN||!tFree()?' disabled':''}>Liberar</button></div>`;}
+  if(r10Tab==='atlas')h=panel29();else if(r10Tab==='trail')h=panel28();else if(r10Tab==='tree'){h=tree61();
     const rc=P.lvl<=20&&!P.rb?0:P.lvl*30;h+=`<button class="btn ghost" data-r="treset"${tSpent()?'':' disabled'}>${r10Arm==='tree'?'Toque de novo para confirmar':'Refazer a árvore · '+(rc?fmtN(rc)+' ouro':'grátis')}</button>`;
     h+=`<div class="secT">Tipos de arma</div><p class="mnP">Armas novas aparecem a partir do nível ${WK_LVL[1]} e ${WK_LVL[2]} (ou depois de renascer). Sua classe tem:</p>`+WK[P.cls].map((w,i)=>`<div class="bsRow r10Row"><i style="background:${i===wkOf(P.eq.arma)?'#f5c542':'#55607a'}"></i><div><b>${w.n}${i===wkOf(P.eq.arma)?' · em uso':''}</b><small>${w.d}${i===3?' · cai dos chefes das masmorras temáticas, do andar 15 em diante':WK_LVL[i]?' · a partir do nível '+WK_LVL[i]:''}</small></div><span></span></div>`).join('');}
   else if(r10Tab==='pets'){h=`<p class="mnP">O mascote segue você e dá um bônus. Só um fica com você por vez. Joias: <b>${P.gems}</b>.</p>`+Object.entries(PETS).map(([k,d])=>colRow('pet',k,d,'pets',P.pet)).join('');}
@@ -4350,7 +4469,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=60,GAME_VER_TX='Versão 60';
+const GAME_VER=61,GAME_VER_TX='Versão 61';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -9979,7 +10098,8 @@ MNF.v57=()=>mnP('O centro da flecha, do orbe e da chama acompanha o disparo. Esp
 MNF.v58=()=>mnP('O herói se inclina ao atacar. Os traços azuis indicam esquiva e o escudo dourado indica bloqueio. Se a vida acabar, estrelas aparecem até o retorno à vila.')+mnP('Observe os monstros. Alguns se encolhem para defender, outros inclinam o corpo ao desviar. Os voadores descem antes de se desfazer.');
 MNF.v59=()=>mnP('Observe a água junto ao cais ao amanhecer e ao entardecer. As nuvens suavizam a luz e a chuva forma ondas na superfície.')+mnP('Na qualidade alta, as sombras do herói, da montaria e dos moradores acompanham o sol. A chuva reduz o contraste das sombras.');
 MNF.v60=()=>mnP('As três fachadas da vila ganharam portas duplas mais altas. As entradas e os pontos de interação continuam no mesmo lugar.')+mnP('As barras de vida acompanham a altura das criaturas. Em telas pequenas de alta densidade, o jogo desenha menos pixels para reduzir o trabalho a cada quadro. O zoom continua ajustável.');
-MNT.splice(1,0,['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v61=()=>mnP('Na mochila, combine tipo, raridade e ganho de poder. Limpar filtros restaura a lista completa. Selecione uma peça para comparar os atributos e conferir os requisitos.')+mnP('Na Árvore de habilidades, toque no ramo para ver o progresso, as condições e a habilidade especial. A borda vermelha da barra de vida indica 25% ou menos.');
+MNT.splice(1,0,['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -10543,12 +10663,13 @@ for(const [cls,sk,ul] of [['guerreiro','giro','onda'],['arqueiro','estouro','chu
 function item33(it,rr){return pixel33(it.s==='arma'?itemCls(it):it.s,rr.c)}
 function filter33(items){
  const filter=$('filter33'),power=$('power33');
- if(multi){filter.value='';power.setAttribute('aria-pressed','false')}
+ const rarity=$('rarity61');if(multi){rarity.value='';filter.value='';power.setAttribute('aria-pressed','false')}
  $('tools33').hidden=multi||!items.length;
  const boost=power.getAttribute('aria-pressed')==='true';
- const list=items.filter(it=>(!filter.value||it.s===filter.value)&&(!boost||reqOk(it)&&powMap.get(it.id)>0));
+ $('clear61').disabled=!(rarity.value||filter.value||boost);
+ const list=items.filter(it=>(!rarity.value||it.r===Number(rarity.value))&&(!filter.value||it.s===filter.value)&&(!boost||reqOk(it)&&powMap.get(it.id)>0));
  if(boost)list.sort((a,b)=>powMap.get(b.id)-powMap.get(a.id));
- $('bagCount').textContent='Mochila '+items.length+'/'+bagMax()+(filter.value||boost?' · '+list.length+' na lista':'');
+ $('bagCount').textContent='Mochila '+items.length+'/'+bagMax()+(rarity.value||filter.value||boost?' · '+list.length+' na lista':'');
  return list
 }
 (function init33(){
@@ -10571,6 +10692,10 @@ function filter33(items){
  const f=$('filter33'),p=$('power33');
  for(let s of SLOTS)f.add(new Option(SLOTN[s],s));
  const refresh=()=>{selKey=null;bagMsg='';sellArm='';renderBag();$('bagGrid').scrollTop=0};
+ const rarity=$('rarity61');
+ RAR.forEach((r,i)=>rarity.add(new Option(r.n,String(i))));
+ rarity.onchange=refresh;
+ $('clear61').onclick=()=>{rarity.value='';f.value='';p.setAttribute('aria-pressed','false');refresh()};
  f.onchange=refresh;
  p.onclick=()=>{p.setAttribute('aria-pressed',String(p.getAttribute('aria-pressed')!=='true'));refresh()};
  $('bag').addEventListener('click',e=>{
@@ -12084,7 +12209,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='21c0bac6';
+  var PAGE_VER='3ca40bc4';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
