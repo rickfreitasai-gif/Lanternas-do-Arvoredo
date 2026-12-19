@@ -622,7 +622,7 @@ body{font-weight:700;letter-spacing:.01em;}
 
   <div id="dialog" hidden>
     <div class="dlgBox" id="dlgBox">
-      <canvas id="portrait" width="18" height="22"></canvas>
+      <canvas id="portrait" width="36" height="44"></canvas>
       <div class="dlgMain">
         <div id="dlgName"></div>
         <div id="dlgText"></div>
@@ -2273,7 +2273,7 @@ function nextPage(){
   dlg.page=pg;dlg.shown=0;
   const npc=npcs.find(n=>n.k===pg.who);
   $('dlgName').textContent=pg.who==='hero'?P.name:npc?npc.name:'';
-  pctx.clearRect(0,0,18,22);pctx.drawImage(charSprite(pg.who||'hero',0,0),0,0);
+  portrait40(pg.who||'hero');
   $('dlgText').textContent='';$('dlgChoices').innerHTML='';$('dlgNext').hidden=true;
 }
 function finishTyping(){dlg.shown=dlg.page.text.length;$('dlgText').textContent=dlg.page.text;showChoices();}
@@ -2827,7 +2827,7 @@ function render(){
   list.sort((a,b)=>a.sy-b.sy);for(const o of list)if(o.en&&o.en.wind>0)warning22(o.en);
   for(const o of list){
     if(o.sp){const dx=bend27(o);if(dx){ctx.save();ctx.translate(0,o.sy);ctx.transform(1,0,-dx/o.sp.height,1,0,0);ctx.translate(0,-o.sy);draw25(o);ctx.restore()}else draw25(o);continue;}
-    if(o.npc){const n=o.npc;const idle=!routes37.get(n)?.walk&&Math.floor(time*1.5+n.x)%8===0;shadow(n.x,n.y,5);drawCS(ctx,charSprite(n.k,n.dir,idle?1:frame37(n)),Math.round(n.x),Math.round(n.y)-(idle&&!quiet22.matches&&!ui16.low?1:0));lantern37(n);continue;}
+    if(o.npc){const n=o.npc;const idle=!routes37.get(n)?.walk&&Math.floor(time*1.5+n.x)%8===0;shadow(n.x,n.y,7);drawCS(ctx,charSprite(n.k,n.dir,idle?1:frame37(n)),Math.round(n.x),Math.round(n.y)-(idle&&!quiet22.matches&&!ui16.low?1:0));lantern37(n);continue;}
     if(o.en){dodgeArt36(o.en);enemy35(o.en);continue;}
     if(o.pl)drawPlayer();else if(o.r10)o.r10();
   }
@@ -2877,9 +2877,9 @@ function render(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   const sx=wx=>(wx-camX)*scale,sy=wy=>(wy-camY)*scale;
   ctx.textAlign='center';ctx.textBaseline='bottom';
-  for(const n of npcs){const X=sx(n.x),Y=sy(n.y-hh21(n.k));if(X<-80||X>VW+80||Y<-40||Y>VH+40)continue;plate(n.name.split(',')[0],X,Y,'#f1e8d4');
+  for(const n of npcs){const X=sx(n.x),Y=sy(n.y-hh21(n.k));if(X<-80||X>VW+80||Y<-40||Y>VH+40)continue;if(Math.abs(n.x-P.x)<26&&n.y>P.y&&n.y-P.y<46)continue;plate(n.name.split(',')[0],X,Y,'#f1e8d4');
     const mk=npcMarker(n);if(mk){const by=Y-24-Math.abs(Math.sin(time*4))*5;ctx.font='900 20px "Nunito",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1424';ctx.strokeText(mk,X,by);ctx.fillStyle=mk==='?'?'#7cf07a':'#f5c542';ctx.fillText(mk,X,by);}}
-  {const hy=P.y-hh21('hero')-heroOff;plate((isGM?'[GM] ':'')+(myTag()?'['+myTag()+'] ':'')+P.name,sx(P.x),sy(hy),myNameCol());r10Plates(sx,sy,hy);}
+  if(!dlg.open&&!npcs.some(n=>Math.abs(n.x-P.x)<25&&P.y>=n.y&&P.y-n.y<49)){const hy=P.y-hh21('hero')-heroOff;plate((isGM?'[GM] ':'')+(myTag()?'['+myTag()+'] ':'')+P.name,sx(P.x),sy(hy),myNameCol());r10Plates(sx,sy,hy);}
   for(const e of enemies){if(e===focus35||e.dead||e.hp>=e.max)continue;const X=sx(e.x),Y=sy(e.y-(e.chief29?58:e.v29!==undefined?30:EH[e.type]));if(X<-60||X>VW+60)continue;const w=e.chief29||e.type==='b'||e.sb?70:e.elite?50:30;ctx.fillStyle='#0b0d14';ctx.fillRect(X-w/2-1,Y-6,w+2,6);ctx.fillStyle='#d8483e';ctx.fillRect(X-w/2,Y-5,w*e.hp/e.max,4);}
   if(world29)for(const e of enemies)if(e!==focus35&&e.chief29&&!e.dead&&Math.abs(e.x-P.x)<230)plate(e.ename,sx(e.x),sy(e.y-61),world29.c);
   for(const e of enemies)if(e!==focus35&&!e.dead&&(e.type==='b'||e.elite||e.sb||e.wb||e.dgb||e.trait))plate(e.ename||'Gosmão',sx(e.x),sy(e.y-(e.type==='b'||e.type==='n'||e.type==='v'?(e.wind>0?36:32):EH[e.type]*(e.sc||1)+6)),e.sb?(e.echo?'#c8b8ff':'#ff9a7a'):e.wb||e.dgb?'#ff7a5a':e.trait?'#e0a0ff':e.elite?'#ffcf5a':'#ffb070');
@@ -2900,7 +2900,7 @@ function npcMarker0(n){
 function shadow(x,y,r){if(V19.on)return groundShadow30(x,y,r);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(x-r),Math.round(y-1),r*2,2);ctx.fillRect(Math.round(x-r+1),Math.round(y),r*2-2,1);}
 const wCol=()=>P.eq.arma?RAR[P.eq.arma.r].c:'#e8eef8';
 let heroDirty=true;
-function refreshHero(){LOOKS.hero=gearLook(buildLook(P.look),P.showGear===false?null:P.eq,P.cls);if(P.look?.custom34)delete LOOKS.hero._c19;for(const k of [...charCache.keys()])if(k.startsWith('hero'))charCache.delete(k);heroDirty=false;}
+function refreshHero(){LOOKS.hero=gearLook(buildLook(P.look),P.showGear===false?null:P.eq,P.cls);LOOKS.hero._style40=outfit40(P.cls,P.showGear===false?null:P.eq,P.look?.custom34?buildLook(P.look):null);if(P.look?.custom34)delete LOOKS.hero._c19;for(const k of [...charCache.keys()])if(k.startsWith('hero'))charCache.delete(k);heroDirty=false;}
 function drawPlayer(){
   if(heroDirty)refreshHero();
   if(dead>0&&Math.floor(time*8)%2)return;
@@ -2913,8 +2913,8 @@ function drawPlayer(){
  if(gearOn&&behind)gear26();
   if(atkT>0&&behind&&war)drawSwing();
   if(!gearOn&&behind&&P.cls!=='arqueiro')drawWeapon(ctx,Math.round(P.x)-9+9,Math.round(P.y),P.dir,P.cls,atkT>0,wCol());
-  const hero27=charSprite('hero',P.dir,fr);shadow(P.x,P.y,5);
- drawCS(ctx,hero27,Math.round(P.x),Math.round(P.y));armor27(fr);
+  const hero27=charSprite('hero',P.dir,fr);shadow(P.x,P.y,7);
+ drawCS(ctx,hero27,Math.round(P.x),Math.round(P.y));if(!style40("hero"))armor27(fr);
   if(gearOn&&!behind)gear26();if(!gearOn&&(!behind||P.cls==='arqueiro'))drawWeapon(ctx,Math.round(P.x),Math.round(P.y),P.dir,P.cls,atkT>0,wCol());
   if(auraR()>=6){const hy=P.y-hh21('hero');ctx.globalAlpha=0.7+Math.sin(time*4)*0.25;ctx.strokeStyle='#fff2a8';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(P.x,hy,5,1.5,0,0,7);ctx.stroke();ctx.globalAlpha=1;}
   if(atkT>0&&!behind&&war)drawSwing();
@@ -3029,6 +3029,18 @@ const pvc=$('cPrev').getContext('2d');
 function drawPreview(){if(!$('start').hidden||!$('create').hidden)intro34()}
 const bhc=$('bagHero').getContext('2d');
 function drawBagHero(){if($('bag').hidden||!P)return;if(heroDirty)refreshHero();const dirs=[0,3,1,2];const dir=dirs[Math.floor(time/1.6)%4];const fr=Math.floor(time*5)%4;
+  const modern=!!style40('hero'),size=modern?54:26;
+  if(bhc.canvas.width!==size){bhc.canvas.width=size;bhc.canvas.height=size}
+  if(modern){
+    bhc.imageSmoothingEnabled=false;bhc.clearRect(0,0,size,size);
+    const actor={x:27,y:46,cls:P.cls,eq:P.eq,dir};
+    bhc.fillStyle='#10132288';bhc.fillRect(18,45,19,3);
+    if(dir===1)weapon35(bhc,actor,0);
+    drawCS(bhc,charSprite('hero',dir,fr),27,46);
+    if(dir!==1)weapon35(bhc,actor,0);
+    const r=auraR();if(r>=4){bhc.fillStyle=RAR[r].c;for(let i=0;i<5;i++){const t=(i*.21+(quiet22.matches?0:time*.65))%1;bhc.fillRect(8+(i*17%38),Math.round(43-t*35),2,2)}}
+    return
+  }
   bhc.imageSmoothingEnabled=false;bhc.clearRect(0,0,26,26);bhc.fillStyle='rgba(0,0,0,.3)';bhc.fillRect(8,23,10,2);
   const col=wCol();if(dir===1&&P.cls!=='arqueiro')drawWeapon(bhc,13,24,dir,P.cls,false,col);
   drawCS(bhc,charSprite('hero',dir,fr),13,24,0.44);
@@ -3637,7 +3649,7 @@ function mpUpdate(dt){if(!mpIn())return;mp.sendT-=dt;const m=mp.mate;if(m){m.age
   if(!dg.on){const L=[];for(const e of enemies){if(!e.sid)continue;if(Math.hypot(e.x-P.x,e.y-P.y)>170)continue;L.push([e.sid,Math.round(e.x),Math.round(e.y),Math.max(0,Math.round(e.hp)),e.max,e.dead?1:0]);}me.en=L;}
   mpSend(me);}
 function mpRecv(m){if(m.t==='p'){let a=mp.mate;if(!a)a=mp.mate={x:m.x,y:m.y,age:0};Object.assign(a,{tx:m.x,ty:m.y,dir:m.dir,mv:m.mv,at:m.at,name:m.name,title:m.title,cls:CLS[m.cls]?m.cls:'guerreiro',lvl:m.lvl,hp:m.hp,mh:m.mh,dg:m.dg,mount:MOUNTS[m.mount]?m.mount:'',wing:WINGS[m.wing]?m.wing:'',wr:RAR[m.wr]?m.wr:0,age:0});
-    const sig=JSON.stringify([m.look,m.eq,a.cls]);if(sig!==a.sig){a.sig=sig;try{LOOKS.mate=gearLook(buildLook(m.look||{}),m.eq||null,a.cls);for(const k of [...charCache.keys()])if(k.startsWith('mate'))charCache.delete(k);a.lookOk=1;}catch(e){a.lookOk=0;}}
+    const sig=JSON.stringify([m.look,m.eq,a.cls]);if(sig!==a.sig){a.sig=sig;try{LOOKS.mate=gearLook(buildLook(m.look||{}),m.eq||null,a.cls);if(m.look?.custom34)LOOKS.mate._style40=outfit40(a.cls,m.eq,buildLook(m.look));for(const k of [...charCache.keys()])if(k.startsWith('mate'))charCache.delete(k);a.lookOk=1;}catch(e){a.lookOk=0;}}
     if(m.en&&!dg.on)for(const[sid,x,y,hp,mx,dd]of m.en){const e=enemies.find(o=>o.sid===sid);if(!e)continue;
       if(mp.host&&Math.hypot(e.x-P.x,e.y-P.y)<170)continue;
       if(dd){if(!e.dead){e.dead=true;e.resp=18+R()*8;if(e._mh&&time-e._mh<6){const xp=Math.round(e.xp*0.6);addXp(xp);float(e.x,e.y-24,'+'+xp+' XP','#e3c14a');}}continue;}
@@ -3687,7 +3699,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=39,GAME_VER_TX='Versão 39';
+const GAME_VER=40,GAME_VER_TX='Versão 40';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -4145,7 +4157,7 @@ function enterZone(z){if(!rt||!clUser)return;const me=clUser.uid;rtZone=z;rtSent
   const up=(snap,isNew)=>{const id=snap.key;if(id===me)return;const v=snap.val();if(!v||typeof v.x!=='number')return;let o=others[id];
     if(!o){o=others[id]={uid:id,x:v.x,y:v.y,age:0};if(isNew&&v.n&&$('start').hidden)toast(v.n+' está por perto.',false,'#9fe0ff');}
     Object.assign(o,{tx:v.x,ty:v.y,d:v.d|0,m:v.m|0,a:v.a|0,n:String(v.n||'Aventureiro').slice(0,20),c:CLS[v.c]?v.c:'guerreiro',l:v.l|0,hp:+v.hp||0,mh:+v.mh||1,pv:v.pv|0,pk:v.pk|0,gm:v.gm===true&&gmSet[id]===true,w:WINGS[v.w]?v.w:'',mo:MOUNTS[v.mo]?v.mo:'',wr:RAR[v.wr]?v.wr:0,dh:Math.max(0,Math.min(1e9,+v.dh||0)),g:typeof v.g==='string'?v.g.replace(/[^A-Z0-9]/g,'').slice(0,4):'',age:0});
-    if(typeof v.k==='string'&&v.k!==o.k){o.k=v.k;try{const q=JSON.parse(v.k);LOOKS['op'+id]=gearLook(buildLook(q.lk||{}),q.eq||null,o.c);for(const k of [...charCache.keys()])if(k.startsWith('op'+id))charCache.delete(k);o.ok=1;}catch(e){o.ok=0;}}};
+    if(typeof v.k==='string'&&v.k!==o.k){o.k=v.k;try{const q=JSON.parse(v.k);LOOKS['op'+id]=gearLook(buildLook(q.lk||{}),q.eq||null,o.c);if(q.lk?.custom34)LOOKS['op'+id]._style40=outfit40(o.c,q.eq,buildLook(q.lk));for(const k of [...charCache.keys()])if(k.startsWith('op'+id))charCache.delete(k);o.ok=1;}catch(e){o.ok=0;}}};
   rtZRef.on('child_added',s=>up(s,true),rtDenied);rtZRef.on('child_changed',s=>up(s,false));rtZRef.on('child_removed',s=>{delete others[s.key];});}
 function rtSend(dt){rtSendT-=dt;rtBeat-=dt;if(!rtRef)return;const s=myState(),d={};let n=0;
   if(rtSendT<=0){for(const k in s)if(s[k]!==rtSent[k]){d[k]=s[k];n++;}
@@ -5014,66 +5026,9 @@ function mnInicio(){
   +mnTable(['Nome','O que quer dizer'],[['Azul claro','outro jogador (o seu nome fica amarelo)'],['Laranja','PvP ligado'],['Vermelho, com "Assassino"','derrotou alguém que não tinha atacado primeiro'],['Dourado, com [GM]','mestre do jogo']])
   +mnP('Quem derrota um jogador que não começou a briga vira assassino por 10 minutos de jogo (somam até 60). Os guardas da vila saem atrás de assassinos no mundo aberto e batem forte. Derrotar um assassino não dá pena e ainda paga ouro. Se você revidou, não conta como assassinato.')
   +mnP('Para limpar o nome: espere o tempo passar jogando, ou toque nas espadas (ou fale com o Capitão Bento) e pague em ouro ou em joias. Ser derrotado pelos guardas corta o tempo pela metade.')
-  +mnH('Tela mais limpa')+mnP('Toque no quadro do herói, lá em cima, para encolher o painel: ficam só o nome, o nível e as barras finas. Toque de novo para ver tudo. No Menu, embaixo da Câmera, também dá para ligar o painel encolhido e os Gráficos leves, que deixam o jogo mais leve em celular simples ou que esquenta. Os avisos aparecem pequenos, embaixo do herói, e os repetidos se juntam num só com um contador.')
-  +mnH('Chat na tela')+mnP('O botão do balão abre o chat por cima do jogo, sem pausar (tecla T). Um pontinho verde avisa mensagem nova, e a fala aparece num balão em cima de quem está perto. Até 140 letras, uma mensagem a cada 5 segundos.')
-  +mnH('Arena')+mnP('No Menu fica também a Arena. Na arena você desafia o herói salvo de outro jogador, do jeito que ele está equipado, e a luta acontece sozinha. São 10 lutas por dia. Vitória dá ouro e pontos de arena, e a cada 3 vitórias vem uma joia; derrota tira pontos. Cada jogador tem o seu próprio jogo salvo, missões e placar: uma luta só muda o seu placar, nunca o do adversário.')
-  +mnP('No menu você também encontra o Bestiário (os monstros que você já enfrentou) e o Backup do personagem (um código para guardar seu progresso).');}
-function mnClasses(){
-  let h=mnP('Escolha a classe ao criar o herói. Dá para trocar depois em Menu, Mudar herói, sem perder o nível.');
-  for(const k of CLK){const c=CLS[k];
-    h+=mnH(c.name)+mnP(c.desc)+mnTable(['',''],[
-      ['Ataque normal',c.atkName],['Habilidade',`${c.skill} (${c.cost} de mana)`],['Segundo especial',`${c.ult} (${c.ucost} de mana): ${c.udesc}`],
-      ['Vida no nível 1',c.hp[0]+', mais '+c.hp[1]+' a cada nível'],['Mana no nível 1',c.mp[0]+', mais '+c.mp[1]+' a cada nível'],
-      ['Atributo principal',ATN[MAINAT[k]]],['Evolução no nível '+EVO_LVL,`${EVO[k]}: ${EVOD[k]}`]]);}
-  h+=mnH('Evolução de classe')+mnP(`A partir do nível ${EVO_LVL}, fale com Mestra Iara. Ela pede que você vença o guardião do andar 5 da masmorra. Depois disso sua classe evolui e ganha os bônus acima.`);
-  return h;}
-function mnNiveis(){
-  const L=[1,2,5,10,15,20,25,30,40,50,60,80,100];
-  let h=mnP('Derrotar monstros e cumprir missões dá experiência (XP). Ao encher a barra, você sobe de nível, recupera toda a vida e a mana e ganha 5 pontos de atributo (7 depois da evolução de classe).')
-  +mnH('Experiência para subir')+mnTable(['Nível','XP para o próximo'],L.map(l=>[l,fmt(40+(l-1)*30)]));
-  h+=mnH('Atributos')+mnTable(['Atributo','O que faz'],ATK.map(k=>[ATN[k],ATD[k]]));
-  h+=mnTable(['Detalhe','Como funciona'],[
-    ['Crítico','começa em 5%, +1% a cada 5 de Agilidade, máximo 50%'],['Dano do crítico','1,6 vezes, sobe com Força, máximo 2,6 vezes'],
-    ['Esquiva','+1% a cada 7 de Agilidade, máximo 35%'],['Roubo de vida','vem da Força e de itens, máximo 15%'],
-    ['Ataque mais rápido','vem da Agilidade, até 35% mais rápido'],['Especiais mais fortes','vem da Energia, até 2,2 vezes mais fortes'],
-    ['Vida extra','cada ponto de Vida dá 4 de vida no Guerreiro e 3 nas outras classes'],['Mana extra','cada ponto de Energia dá 2 de mana no Mago e 1,5 nas outras']]);
-  h+=mnP('O botão Distribuir sozinho coloca os pontos do jeito sugerido para sua classe. Refazer os pontos é grátis até o nível 10. Depois custa 20 de ouro por nível.');
-  return h;}
-function mnItens(){
-  let h=mnP('O herói usa oito equipamentos: arma, cabeça, corpo, pés, luvas, escudo, anel e colar. Eles caem dos monstros, vêm de missões e são vendidos pelo Zeca.')
-  +mnTable(['Parte','O que dá'],[['Arma','ataque'],['Cabeça','vida'],['Corpo','vida e defesa'],['Pés','velocidade e defesa'],['Luvas','ataque'],['Escudo','vida e defesa'],['Anel','ataque e um pouco de vida'],['Colar','vida']]);
-  h+=mnH('Tipos de arma')+mnP(`Cada classe tem quatro tipos de arma. O segundo e o terceiro começam a cair a partir do nível ${WK_LVL[1]} e ${WK_LVL[2]}, ou em qualquer nível depois de renascer. O quarto só cai dos chefes das masmorras temáticas.`)+mnTable(['Classe','Tipo','Como é'],CLK.flatMap(c=>WK[c].map((w,i)=>[i?'':CLS[c].name,w.n,w.d])));
-  h+=mnH('Encantos')+mnP('Na mochila, escolha uma arma e toque em Encantar. A Iara coloca um elemento nela, pagando joias e ouro. Trocar de elemento custa o mesmo.')+mnTable(['Elemento','Efeito'],Object.values(ELEM).map(e=>[`<b style="color:${e.c}">${e.n}</b>`,e.d]));
-  h+=mnH('Terceiro especial')+mnP(`A arma encantada libera um terceiro especial, no botão que fica acima do botão de habilidade (tecla O no computador). Ele muda conforme o elemento da arma, volta em ${EL_CD} segundos e gasta um pouco mais de mana que o segundo especial. Sem encanto, o botão fica cinza.`)+mnTable(['Elemento','Especial'],Object.entries(ELS).map(([k,v])=>[`<b style="color:${ELEM[k].c}">${ELEM[k].n}</b>`,`<b>${v.n}</b>: ${v.d}`]));
-  h+=mnH('Letras G, A e M')+mnP('A letrinha colorida no canto de cada item diz para qual classe ele foi feito: <b style="color:'+CLSC.guerreiro+'">G</b> é Guerreiro, <b style="color:'+CLSC.arqueiro+'">A</b> é Arqueiro e <b style="color:'+CLSC.mago+'">M</b> é Mago. Se a letra for da sua classe, o item dá 15% a mais em tudo. Itens de outra classe também servem, só não ganham esse bônus.');
-  h+=mnH('Raridades')+mnTable(['Raridade','Força','Extras'],RAR.map((r,i)=>[`<b style="color:${r.c}">${r.n}</b>`,'x'+String(r.m).replace('.',','),
-    i>=5?'dois extras e nome especial':i>=3?'um extra: crítico, esquiva ou roubo de vida':i>=2?'faz parte de um conjunto':'']));
-  h+=mnP('A força multiplica tudo o que o item dá. Itens de nível mais alto também dão mais. Ao ver um item na mochila, o jogo mostra a comparação com o que você está usando.');
-  h+=mnH('Exigências')+mnP('Itens Excelente ou melhores pedem atributos para funcionar: a arma pede o atributo principal da classe, luvas e anel também; cabeça, corpo, escudo e colar pedem Vida; e os pés pedem Agilidade. Se faltar ponto, o item fica apagado e sem efeito até você chegar lá.');
-  h+=mnH('Conjuntos')+mnP(`Peças Excelente ou melhores de arma, cabeça, corpo e pés que têm o mesmo nome no fim (${SET4.join(', ')}) formam um conjunto. Luvas, escudo, anel e colar não contam para conjunto. Com 2 peças: ${SETB[2].t}. Com 3: mais ${SETB[3].t}. Com 4: mais ${SETB[4].t}.`);
-  h+=mnH('Forja')+mnP('Na mochila, escolha um item e toque em Forjar. Cada nível de forja deixa o item 12% mais forte. Se der errado, você só perde a joia ou a pedra. O item nunca se perde e nunca volta de nível.')
-  +mnH('Desfragmentar')+mnP('Não quer mais um item forjado ou encantado? Na mochila, escolha o item e toque em Desfragmentar. Ele some e devolve todas as joias e pedras estelares colocadas nele, contando também as tentativas que deram errado e o encanto da arma. O ouro do encanto não volta. Itens equipados precisam ser tirados antes.')
-  +mnTable(['De','Para','Chance','Gasta'],UPC.map((c,i)=>['+'+i,'+'+(i+1),c+'%',i>=9?'pedra estelar':'joia']));
-  h+=mnH('Joias e pedras estelares')+mnP('Joias caem dos monstros e vêm de missões. Servem para a forja até +9 e para comprar coisas especiais na loja. Pedras estelares caem de chefes, elites e guardiões da masmorra, e o Zeca vende por joias. Servem para a forja de +9 até +15. Todo item no +15 ganha um bônus extra (veja a aba Nível alto e lenda).');
-  h+=mnH('Mochila, venda e banco')+mnP(`A mochila começa com ${BAGMAX} espaços e ganha 1 a cada nível. Itens podem ser vendidos um por um ou vários de uma vez. Dona Cida, a banqueira, guarda até ${BANKMAX} itens, além de ouro, joias e pedras, para você não perder nada.`);
-  return h;}
-function mnLoja(){
-  let h=mnP('O Zeca vende poções e outras coisas. Algumas custam ouro e outras custam joias. Na aba Itens ele tem equipamentos acima do seu nível, que mudam a cada nível.');
-  h+=mnH('Vitrine rara')+mnP('No alto da aba Itens fica a vitrine rara: quatro peças Épicas ou Míticas, e às vezes uma Divina, sempre de 5 a 10 níveis acima do seu. Custam ouro e joias juntos. Armas Míticas da vitrine já vêm encantadas. A vitrine troca sozinha a cada 30 minutos, pelo relógio, e mostra quanto falta para a próxima troca.');
-  h+=mnTable(['Item','O que faz','Preço'],Object.values(CONS).map(c=>[c.n,c.d,c.g?c.g+' ouro':c.j+(c.j>1?' joias':' joia')]));
-  return h;}
-function mnMonstros(){
-  let h=mnP('A força de cada monstro depende da região onde ele está. Os números abaixo são os de base, no começo do jogo. Veja a aba Regiões para saber até onde cada lugar fica forte.');
-  h+=BEST.map(([t,n])=>{const st=ET[t],dr=DROP[t]||[0,0];
-    return mnRow(ECOL[t][2],n,[`Onde: ${bestWhere(t)||'masmorra'}`,`Vida ${st.max} · dano ${st.dmg} · ${st.xp} XP · ${st.spd?'anda':'fica parado e atira'}`,`Deixa cair: item ${pct(dr[0])} · joia ${pct(dr[1])}`]);}).join('');
-  h+=mnH('Chefes da história')+Object.keys(SB).map(k=>mnRow('#f5c542',SB[k].name,[znm(SBZ[k]),SB[k].echo?'Depois de vencido, volta como '+SB[k].echo+', mais forte e com itens raros':'']));
-  h+=mnH('Chefes mundiais')+mnP(`A partir do nível 8, de tempos em tempos um chefe enorme aparece no mapa aberto e some em 5 minutos. Ele fica mais forte junto com você e deixa cair 3 pedras estelares, joias e dois itens raros ou melhores.`)
-  +WBL.map(w=>mnRow('#ff7a5a',w.n,[znm(zoneOf(w.at[0],w.at[1]))])).join('');
-  h+=mnH('Elites')+mnP('Monstros de elite aparecem nos contratos da Guarda. São maiores, têm muito mais vida e podem deixar cair pedras estelares.');
-  return h;}
-function mnRegioes(){
-  let h=mnP('Cada região tem uma faixa de nível. Os monstros acompanham o seu nível até o teto da região. Se você estiver mais de 5 níveis acima do teto, eles dão metade da experiência, então vale a pena ir para lugares mais fortes.');
-  const R=[['campo','Milharal e vila'],['brejo','Brejo das Rãs'],['bosque','Bosque Antigo'],['colinas',ZNM.colinas],['praia',ZNM.praia],['sombria',ZNM.sombria],['ilhas',ZNM.ilhas],['grutas',REALMS.grutas.n],['vulcao',ZNM.vulcao],['abismo',REALMS.abismo.n],['caverna',REALMS.caverna.n],['jardim',REALMS.jardim.n],['torre',REALMS.torre.n],['santuario',REALMS.santuario.n]].filter(([k])=>RLV[k]);
+  +mnH('Tela mais limpa')+mnP('Toque no quadro do herói, lá em cima, para encolher o painel: ficam só o nome, o nível e as barras finas. Toque de novo para ver tudo. No Menu, embaixo da Câmera, também dá para ligar o p
+... 9689 bytes omitted ...
+],['sombria',ZNM.sombria],['ilhas',ZNM.ilhas],['grutas',REALMS.grutas.n],['vulcao',ZNM.vulcao],['abismo',REALMS.abismo.n],['caverna',REALMS.caverna.n],['jardim',REALMS.jardim.n],['torre',REALMS.torre.n],['santuario',REALMS.santuario.n]].filter(([k])=>RLV[k]);
   h+=mnTable(['Região','Monstros'],R.map(([k,n])=>[n,rlTxt(RLV[k])]));
   h+=mnH('Terras do leste')+mnP('Depois do Bosque Antigo o mundo continua: Colinas do Vento, Floresta Sombria ao norte, Praia das Conchas e o mar. Pontes de madeira levam às Ilhas do Mar, com um farol, e à Ilha Vulcânica. Na encosta das colinas fica a entrada das Grutas do Eco; lá no fundo, o Abismo das Grutas é o lugar mais perigoso fora dos portais.');
   h+=mnH('Portais')+mnP('As quatro regiões mágicas ficam atrás de portais. Cada portal abre por uma missão da história e pede um nível mínimo e equipamentos de uma raridade, todos funcionando.')
@@ -5525,7 +5480,7 @@ function sp19(n,dir,fr,flip,white){const a=ATM19[n];if(!atl19Ok||!a)return null;
   c._b=b;c._t=t;spr19.set(k,c);return c;}
 /* personagens: herói, outros jogadores, moradores (andam nas 4 direções) */
 const NPC19={ilda:1,bento:1,zeca:1,rosa:1,astra:1,tobias:1,iara:1,cida:1,doran:1};
-{const _gl=gearLook;gearLook=function(L,eq,cls){const o=_gl(L,eq,cls);if(o){o._c19=CLS[cls]?cls:'guerreiro';let r=-1;if(eq){if(eq.cabeca)r=Math.max(r,eq.cabeca.r|0);if(eq.corpo)r=Math.max(r,eq.corpo.r|0);}o._r19=Math.min(r,8);}return o;};}
+{const _gl=gearLook;gearLook=function(L,eq,cls){const o=_gl(L,eq,cls);if(o){o._c19=CLS[cls]?cls:'guerreiro';let r=-1;if(eq){if(eq.cabeca)r=Math.max(r,eq.cabeca.r|0);if(eq.corpo)r=Math.max(r,eq.corpo.r|0);}o._r19=Math.min(r,8);o._style40=outfit40(o._c19,eq);}return o;};}
 function heroName19(L){let n='h_'+L._c19;if(L._r19>=1&&ATM19[n+'_'+L._r19])n+='_'+L._r19;return n;}
 {const _cs=charSprite;charSprite=function(lk,dir,frame){
   if(v19On()){const L=LOOKS[lk];let n=null;
@@ -8473,7 +8428,8 @@ MNF.v36=()=>mnP('Patrulhas e esquivas')+mnP('Gosmas e javalis patrulham e podem 
 MNF.v37=()=>mnP('Luzes de Arvoredo')+mnP('Os moradores passeiam perto de casa e param quando você chega. A seta de missão acompanha cada um. À noite, procure as luzes junto às pontes e na vila.')+mnP('Em qualidade alta, veja os reflexos perto da água, as gotas de chuva e o vento nas flores.');
 MNF.v38=()=>mnP('Criaturas de Arvoredo')+mnP('Reconheça as elites pela coroa. Cada Vigília tem uma criatura própria, diferente do chefe. O lobo de geada, a arraia de vidro e a serpe de brasa agora têm silhuetas distintas.');
 MNF.v39=()=>mnP('Os sete chefes')+mnP('Cada chefe das Vigílias tem uma silhueta própria. Observe os movimentos e a mudança de cor durante a preparação do ataque. Com a guia ligada, siga a marca verde para sair dos círculos.');
-MNT.splice(1,0,['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v40=()=>mnP('Rostos de Arvoredo')+mnP('Os retratos usam a mesma aparência da vila. O penacho vermelho identifica Bento. Os guardas usam azul. Na criação, escolha Personalizar visual para combinar penteado, roupa e cores.');
+MNT.splice(1,0,['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -9126,12 +9082,12 @@ function fire34(g,x,y,r,alpha){
 }
 function model34(g,cls,x,y,dir,eq,t,custom){
  const fr=quiet22.matches?0:1+Math.floor(t*8)%8;
- const sp=!custom&&big21On()&&V19.hero?frame21('h_'+cls,Math.max(0,eq.cabeca?.r||0,eq.corpo?.r||0),dir,fr):charSprite(custom?'prev':'intro'+cls,dir,fr%4);
+ const sp=V19.on&&V19.hero?citizen40(outfit40(cls,eq,custom?buildLook(cr.look):null),dir,fr%4):charSprite(custom?'prev':'intro'+cls,dir,fr%4);
  const actor={cls,x,y,dir,eq};
  g.fillStyle='#100e2080';g.fillRect(x-8,y-1,17,3);
  if(dir===1)weapon35(g,actor,0);
  drawCS(g,sp,x,y);
- if(!custom)armor34(fr%4,g,actor);
+
  if(dir!==1)weapon35(g,actor,0)
 }
 for(const k of troupe34)setLook('intro'+k,{...defLook(),hat:CLS[k].hat});
@@ -9165,7 +9121,7 @@ function update34(){
  $('picks').hidden=$('cRandom').hidden=!custom;
  $('try34').setAttribute('aria-pressed',String(demoOn34));
  $('try34').textContent=demoOn34?'Encerrar prévia':'Provar lendário';
- $('note34').textContent=demoOn34?'Simulação de traje lendário. Os itens não vão para a mochila.':custom?'Visual personalizado · estilo clássico':cr.mode==='edit'?'Visual atual da classe':'Traje inicial da classe';
+ $('note34').textContent=demoOn34?'Simulação de traje lendário. Os itens não vão para a mochila.':custom?'Visual personalizado':cr.mode==='edit'?'Visual atual da classe':'Traje inicial da classe';
  const c=CLS[cr.cls];
  $('class34').textContent=c.name;
  $('numbers34').textContent=c.hp[0]+' de vida  ·  '+c.mp[0]+' de mana base';
@@ -9210,7 +9166,9 @@ function weapon35(g,p,remaining){
  gem(0,-12,2,gold)
  }
  }else if(k==='arqueiro'){
- const L=[9,7,13,10][n];g.rotate(facing);g.translate(8-Math.round(a*(n===1?4:2)),0);
+ const L=[9,7,13,10][n];
+ if(p.dir===0&&remaining<=0){g.translate(8,-2);g.rotate(.12)}
+ else{g.rotate(facing);g.translate(8-Math.round(a*(n===1?4:2)),0)}
  const pull=Math.round(a*(n===1?2:6));
  for(let j=-L;j<=L;j++){
  const x=Math.round((n===1?3:5)*(1-j*j/(L*L)));
@@ -9699,6 +9657,193 @@ function book38(){
  }
 }
 
+// Um modelo para a vila, a criação, os reflexos e os retratos.
+// Pele, cabelo, roupa, detalhe, cobertura, penteado, acessório.
+const cast40={
+ guerreiro:['#edb286','#523040','#547caa','#db4340','band',0,'metal'],
+ arqueiro:['#d69969','#7b3d25','#398566','#99bf53','hood',2,'arco'],
+ mago:['#f4c39a','#403052','#5f50a0','#53cbd1','wizard',0,'runa'],
+ ilda:['#edb488','#e2d8c1','#49815a','#a4d45c',null,1,'erva'],
+ bento:['#bd7a56','#42283a','#486aa1','#de4340','helmet',0,'capitao'],
+ zeca:['#b7724f','#342436','#bb4c36','#ffb640','cap',0,'avental'],
+ rosa:['#efb68d','#a53f2e','#39849d','#ffba4d','palha',1,'peixe'],
+ astra:['#d69475','#cbb8f6','#60439b','#ecae51','wizard',1,'estrela'],
+ tobias:['#d89761','#ad8a68','#98633b','#eea831','lamp',0,'mina'],
+ iara:['#9f5e44','#32253b','#2d7874','#ef9851',null,2,'arco'],
+ cida:['#e2a179','#e0d9cf','#454a8a','#e7976c',null,2,'chave'],
+ doran:['#bc7759','#382838','#554467','#a44653',null,0,'barba'],
+ guarda:['#d28d65','#322435','#47638e','#65b6ce','helmet',0,'soldado']
+};
+const cache40=new Map(),keys40=new WeakMap();
+function outfit40(k,eq,custom){
+ const [skin,hair,shirt,accent,hat,hs,role]=cast40[k]||cast40.guerreiro,l=custom||{};
+ const helm=eq?.cabeca,top=eq?.corpo,feet=eq?.pes;
+ const mat=item=>RMAT[item.r]||RAR[item.r]?.c||RMAT[0];
+ return {k,role,skin:l.skin||skin,hair:l.hair||hair,hs:l.hs??hs,
+ shirt:top?mat(top):l.shirt||shirt,accent:helm?mat(helm):l.hatC||accent,
+ hat:helm?(k==='mago'?'wizard':k==='arqueiro'?'hood':'helmet'):custom?l.hat:hat,
+ pants:l.pants||'#413550',boots:feet?mat(feet):'#754136',
+ trim:top?RAR[top.r]?.c:'#f3b558',metal:helm?mat(helm):'#8293b1',custom:!!custom}
+}
+function citizen40(L,dir,f){
+ if(!keys40.has(L))keys40.set(L,JSON.stringify(L));
+ const id=keys40.get(L)+dir+f;if(cache40.has(id))return cache40.get(id);
+ const {k,role,skin,hair,shirt,accent,hat,hs,pants,boots,trim,metal,custom}=L;
+ const d='#20182f',w='#fff2c6',g='#faba4c',side=dir>1,back=dir===1,front=!dir;
+ const rich=role==='capitao'||role==='soldado'||role==='metal'||role==='barba';
+ const robe=['runa','estrela','erva','chave'].includes(role)&&!custom;
+ const step=[0,1,0,-1][f&3],swing=side?step*3:0,bob=step?1:0;
+ const sprite=craft25(36,44,(b,o,c)=>{
+ c.translate(18,42);if(dir===3)c.scale(-1,1);
+ const dark=h=>shade(h,.63),lit=h=>shade(h,1.29);
+ function box(x,y,a,h,col){b(x,y,a,h,d);b(x+1,y+1,a-2,h-2,dark(col));b(x+1,y+1,a-3,h-3,col);if(a>4)b(x+1,y+1,a-3,1,lit(col))}
+ function orb(x,y,a,h,col){o(x,y,a,h,d);o(x,y,a-1,h-1,dark(col));o(x-1,y-1,a-2,h-2,col);if(a>3)b(x-a+2,y-h+2,a-2,1,lit(col))}
+ function gem(x,y,col){b(x-2,y-1,5,3,d);b(x-1,y-2,3,5,d);b(x-1,y-1,3,3,col);b(x-1,y-1,1,1,w)}
+ function stroke(x,y,X,Y,col,r=0){const n=Math.max(1,Math.abs(X-x),Math.abs(Y-y));for(let j=0;j<=n;j++)b(x+(X-x)*j/n-r,y+(Y-y)*j/n-r,1+r*2,1+r*2,col)}
+ function duo(cb){for(const s of [-1,1])cb(s)}
+ // Botas e pernas alternam sem mover a origem da colisão.
+ duo(s=>{
+ const lift=step===s?1:0,x=side?s*swing:s*3;
+ box(x-2,-9-lift,5,8,pants);box(x-(side?4:3),-5-lift,7,6,boots);
+ b(x-2,-4-lift,4,1,lit(boots))
+ });
+ c.translate(0,-bob);
+ if(!custom&&['metal','capitao','runa','soldado','barba','arco'].includes(role)){
+ for(let j=0;j<13;j++){const r=5+(j>>2),x=side?5:0;
+ b(x-r,-17+j,2*r+1,1,d);b(x-r+1,-17+j,2*r-1,1,j===11?trim:dark(accent))}
+ }
+ if(role==='arco'&&!custom){
+ const x=side?7:5;for(let j=0;j<3;j++){const a=x+j*2;stroke(x,-12,a,-24-j%2*2,d,1);stroke(x,-12,a,-24-j%2*2,g);b(a-1,-25-j%2*2,2,3,'#ef9951')}
+ box(x-2,-20,6,13,'#834238')
+ }
+ if(robe||role==='avental'||role==='peixe'){
+ for(let j=0;j<9;j++){const r=(side?4:5)+(j>>2);b(-r,-12+j,2*r+1,1,d);b(1-r,-12+j,2*r-1,1,j===7?trim:dark(shirt))}
+ }
+ const hand=s=>{
+ const x=side?-2-swing:s*7,y=side?-11:step*s-11;
+ box(x-2,y-3,5,7,skin);box(x-2,y-3,5,4,rich?metal:'#a8633d');
+ orb(x,-15,3,4,rich?metal:shirt);b(x-2,-14,5,1,rich?trim:lit(shirt))
+ };
+ if(!side)duo(hand);
+ if(front&&k==='rosa'){stroke(9,-9,13,-29,d,1);stroke(9,-9,13,-29,g);stroke(13,-29,15,-27,w);b(15,-27,1,12,w);b(14,-16,3,3,'#fd694a')}
+ if(front&&k==='tobias'){stroke(8,-7,12,-24,d,1);stroke(8,-7,12,-24,'#bd764a');stroke(8,-24,14,-22,d,2);stroke(8,-24,14,-22,'#bcd9f1',1);b(15,-21,1,3,w)}
+ if(front&&k==='ilda'){orb(-10,-10,4,4,'#bd7649');for(let j=0;j<3;j++)orb(-13+j*3,-14-j%2,2,2,j===1?'#de6780':'#73c359');b(-13,-11,7,1,g)}
+ if(front&&k==='zeca'){box(-12,-15,6,8,'#38756a');b(-11,-16,4,2,g);b(-10,-13,1,3,w)}
+ if(front&&k==='astra'){stroke(-10,-5,-10,-21,d,1);stroke(-10,-5,-10,-21,g);orb(-10,-23,4,4,'#ad73ed');gem(-10,-23,'#8ff9ff')}
+ if(front&&['doran','bento','guarda'].includes(k)){
+ const x=-9;box(x-5,-17,11,11,metal);orb(x,-9,5,5,metal);b(x-3,-15,7,7,shirt);gem(x,-11,accent);b(x,-9,1,3,trim)
+ }
+ 
+ box(side?-5:-6,-18,side?10:13,12,shirt);
+ if(!back){
+ if(!custom&&['avental','mina','erva','peixe'].includes(role)){
+ const cloth=role==='mina'?'#78402e':'#ebc891';
+ box(side?-5:-4,-15,side?6:9,10,cloth);b(side?-4:-3,-10,side?3:6,2,dark(cloth))
+ }else{
+ duo(s=>stroke(0,-10,s*4,-14,lit(shirt)));
+ if(rich)duo(s=>stroke(0,-13,s*4,-16,trim))
+ }
+ if(!custom&&['arco','peixe','mina'].includes(role))stroke(-4,-16,4,-9,'#8e492e',1);
+ b(-5,-10,side?9:11,2,'#512d32');b(side?-4:-1,-10,3,2,trim);
+ if(!custom&&role==='runa'){b(-1,-14,2,10,accent);duo(s=>b(s*4,-7,1,2,g))}
+ if(!custom&&role==='estrela'){b(-1,-8,3,1,w);b(0,-9,1,3,w)}
+ if(role==='chave'){b(3,-11,1,5,g);b(3,-8,2,1,w)}
+ }else{
+ b(-5,-10,10,2,'#663e32');
+ if(!custom){box(-5,-18,11,12,rich?accent:shirt);gem(0,-12,trim)}
+ }
+ if(side)hand(1);
+ b(-5,-18,11,3,custom?shirt:accent);
+ if(!back)gem(side?-5:0,-16,trim);
+ // Cabelo, perfil, expressões.
+ if(hs===1)duo(s=>{orb(s*6,-21,3,7,hair);b(s*6,-18,2,3,dark(hair))});
+ if(hs===2){const x=side?8:back?0:6;orb(x,-29,4,5,hair);if(k!=='cida'){orb(x+step,-23,3,6,hair);b(x-2,-28,5,2,accent)}}
+ orb(0,-25,8,8,back&&hs!==3?hair:skin);
+ if(!back){
+ b(-5,-26,10,6,skin);b(-4,-20,8,1,shade(skin,.83));
+ const eye=x=>{b(x-1,-25,3,4,d);b(x,-24,1,2,rich?'#824739':'#49647d');b(x-1,-25,1,1,w);b(x-1,-21,3,1,shade(skin,.86))};
+ if(side){eye(-5);b(-8,-23,2,2,skin);orb(4,-23,2,3,skin);b(4,-21,1,2,g)}
+ else{eye(-3);eye(3)}
+ if(role==='capitao'||role==='barba'||role==='mina'){
+ for(let j=0;j<5;j++){const r=6-j;b(-r,-21+j,r*2,1,d);b(-r+1,-21+j,r*2-2,1,hair)}
+ b(side?-5:-2,-21,4,1,shade(skin,.85))
+ }else b(side?-6:-1,-20,2,1,dark(skin));
+ if(k==='cida'){duo(s=>{if(!side||s<0){b(s*3-2,-26,5,1,g);b(s*3-2,-22,5,1,g);b(s*3-2,-25,1,3,g);b(s*3+2,-25,1,3,g)}});b(-1,-25,3,1,g)}
+ }
+ if(hs!==3){
+ for(let j=0;j<8;j++){
+ const r=[3,5,6,7,8,8,8,8][j];b(-r,-34+j,r*2+1,1,d);
+ if(j)b(1-r,-34+j,r*2-1,1,j===2?lit(hair):j>5?dark(hair):hair)
+ }
+ if(back){for(let x=-6;x<=6;x+=3)b(x,-28,2,4+Math.abs(x)%4,dark(hair))}
+ else{
+ for(let x of [-6,-2,2,6]){const h=x===2?3:2;b(x-1,-28,3,h,dark(hair));b(x-1,-29,2,h,hair)}
+ b(5,-28,3,5,dark(hair));b(5,-29,2,5,hair);if(!side)b(-7,-28,2,5,hair);
+ if(side){b(2,-28,6,4,hair);b(6,-26,2,7,dark(hair))}
+ }}
+ if(hs===3&&!back){b(-4,-27,3,1,d);if(!side)b(2,-27,3,1,d)}
+ if(hat==='band'){box(-8,-31,17,4,accent);b(6,-28,3,5,accent);b(8,-25,2,4,dark(accent));if(!back)gem(side?-5:0,-29,trim);if(!custom){b(-5,-32,4,1,'#aa6a56');b(1,-34,3,2,d);b(2,-35,2,2,hair);b(3,-36,1,1,d)}}
+ if(!back&&(k==='ilda'||k==='rosa'||k==='iara')){
+ const x=side?4:-7;
+ for(let j=0;j<4;j++)orb(x+j%2,-20+j*2,2,2,hair);b(x,-13,3,2,accent)
+ }
+ if(hat==='hood'){
+ for(let j=0;j<11;j++){const r=Math.min(9,2+j);b(-r,-37+j,2*r+1,1,d);if(j)b(1-r,-37+j,2*r-1,1,j===9?trim:j<4?lit(accent):accent)}
+ duo(s=>{if(!side||s>0)box(s*7-2,-28,5,10,accent)});
+ if(back)orb(0,-25,8,8,accent);
+ else{stroke(-7,-28,-2,-32,dark(accent));stroke(-2,-32,7,-29,dark(accent))}
+ if(!custom){stroke(6,-30,11,-36,d,1);stroke(6,-30,11,-36,g);b(9,-36,2,4,'#ffbc78')}
+ }
+ if(hat==='helmet'||hat==='lamp'){
+ const h=hat==='lamp'?accent:metal;
+ orb(0,-32,9,5,h);box(-10,-30,21,4,h);
+ if(back)b(-7,-27,15,6,dark(h));else{b(5,-27,4,6,dark(h));if(!side)b(-8,-27,4,6,dark(h))}
+ const x=side?-6:0;b(x-1,-35,3,7,trim);b(x,-35,1,6,w);
+ if(!back)gem(x,-28,hat==='lamp'?w:accent);if(!back&&role==='soldado')b(-4,-21,9,2,dark(metal));
+ if(role==='capitao'){orb(3,-36,5,3,accent);b(6,-36,4,5,accent)}
+ }
+ if(hat==='wizard'){
+ const col=custom?accent:shirt;
+ for(let j=0;j<12;j++){
+ const r=1+Math.floor(j*.65),x=Math.floor((11-j)*.54);
+ b(x-r,-40+j,2*r+1,1,d);if(j)b(x-r+1,-40+j,2*r-1,1,j>=9?trim:col);
+ if(j===5||j===7)b(x-r+2,-40+j,2,1,w)}
+ box(-12,-30,25,4,col);gem(side?-5:0,-29,k==='astra'?g:'#7afaff')
+ }
+ if(hat==='cap'||hat==='palha'){
+ orb(0,-31,8,5,accent);b(-8,-31,17,2,dark(shirt));const r=hat==='palha'?12:9;box(-r,-30,2*r+1,4,accent)
+ }
+ if(front&&k==='iara'){b(6,-28,2,6,g);b(5,-22,2,2,w)}
+ if(k==='ilda'){for(let j=0;j<3;j++)orb(6+j,-30+j*2,2,2,accent);gem(6,-28,'#f68775')}
+ if(k==='rosa'||k==='astra')b(6,-22,1,3,g)
+ });
+ sprite._fy=42;sprite._s21=1;
+ if(cache40.size>=360)cache40.delete(cache40.keys().next().value);
+ cache40.set(id,sprite);return sprite
+}
+const residents40=Object.fromEntries(Object.keys(cast40).map(k=>[k,outfit40(k)]));
+function style40(k){
+ if(!V19.on)return null;
+ if(NPC19[k]||k==='guarda')return residents40[k];
+ if(!V19.hero)return null;
+ if(k==='hero'&&heroDirty&&P)refreshHero();
+ return LOOKS[k]?._style40
+}
+const legacySprite40=charSprite,legacyHeight40=hh21;
+charSprite=function(k,dir,f){
+ const L=style40(k);if(!L)return legacySprite40(k,dir,f);
+ return citizen40(L,dir,quiet22.matches?0:f&3)
+};
+hh21=function(k){
+ const L=style40(k);return L?({wizard:44,helmet:42,lamp:39,hood:40,cap:39,palha:39}[L.hat]||38):legacyHeight40(k)
+};
+function portrait40(k){
+ const pic=ink30(charSprite(k,0,0));
+ pctx.clearRect(0,0,36,44);pctx.imageSmoothingEnabled=false;
+ if(style40(k))pctx.drawImage(pic,5,1,26,32,0,0,36,44);
+ else pctx.drawImage(pic,0,0,36,44)
+}
+
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -9710,7 +9855,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='d5e55a42';
+  var PAGE_VER='5c71edd5';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
