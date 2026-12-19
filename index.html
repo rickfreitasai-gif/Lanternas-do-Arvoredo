@@ -2304,9 +2304,9 @@ function drawRealmGround(vw,vh){
     if(!open){ctx.fillStyle='rgba(60,62,80,.85)';ctx.beginPath();ctx.ellipse(X,Y,6,9,0,0,7);ctx.fill();ctx.fillStyle='#8a8796';ctx.fillRect(X-1,Y-3,2,6);continue;}
     const g=ctx.createRadialGradient(X,Y,1,X,Y,10);g.addColorStop(0,'#ffffff');g.addColorStop(0.35,pt.hue);g.addColorStop(1,'rgba('+pt.col+',0.15)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(X,Y,7,10,0,0,7);ctx.fill();
     for(let i=0;i<6;i++){const a=time*2.4+i*1.047;ctx.fillStyle=i%2?'#ffffff':pt.hue;ctx.fillRect(Math.round(X+Math.cos(a)*5),Math.round(Y+Math.sin(a)*8),1,1);}}
-  if(P.st===1)FRAG.forEach((s,i)=>{if(fragTaken(i))return;const o=spotXY(s);ctx.drawImage(shardSp,o.x-4,Math.round(o.y-10+Math.sin(time*3+i)*1));});
-  if(P.gq===1)PETAL.forEach((s,i)=>{if(petTaken(i))return;const o=spotXY(s);ctx.drawImage(petalSp,o.x-4,Math.round(o.y-9+Math.sin(time*2+i)*1));});
-  if(P.rq===1)PEARL.forEach((s,i)=>{if(pearlTaken(i))return;const o=spotXY(s);ctx.drawImage(pearlSp,o.x-3,o.y-6);});
+  if(P.st===1)FRAG.forEach((s,i)=>{if(fragTaken(i))return;const o=spotXY(s);place55(shardSp,o.x,o.y,Math.sin(time*3+i));});
+  if(P.gq===1)PETAL.forEach((s,i)=>{if(petTaken(i))return;const o=spotXY(s);place55(petalSp,o.x,o.y,Math.sin(time*2+i));});
+  if(P.rq===1)PEARL.forEach((s,i)=>{if(pearlTaken(i))return;const o=spotXY(s);place55(pearlSp,o.x,o.y+1);});
   BRAZ.forEach((s,i)=>{const o=spotXY(s);ctx.drawImage(brazOff,o.x-7,o.y-16);if(brazLit(i)){const f=Math.floor(time*10+i)%3;ctx.fillStyle='#d8483e';ctx.fillRect(o.x-4,o.y-16-f,8,4+f);ctx.fillStyle='#f08a3a';ctx.fillRect(o.x-3,o.y-17-f,6,4);ctx.fillStyle='#ffe08a';ctx.fillRect(o.x-1,o.y-17-f,2,3);}});
   r7Ground(vw,vh);drawUlt();}
 function drawUlt(){for(const u of ultQ){
@@ -3134,14 +3134,14 @@ function render(){
   }
   meadow52(vw,vh,rh);beacon52(list,rh);
   const rain=isRain();
-  for(const m of mushes)if(!m.taken)ctx.drawImage(mushSp,Math.round(m.x-4),Math.round(m.y-8+Math.sin(time*3+m.i)*0.6));
-  for(const f of flowers)if(!f.taken){const sp=rain?flowerSp:budSp;ctx.drawImage(sp,Math.round(f.x-(sp.width>>1)),Math.round(f.y-sp.height+1));}
-  if(P.q3===1&&!P.net)ctx.drawImage(netSp,netSpot[0]*T+1,netSpot[1]*T+4);
+  for(const m of mushes)if(!m.taken)place55(mushSp,m.x,m.y+1,Math.sin(time*3+m.i)*.6);
+  for(const f of flowers)if(!f.taken){const sp=rain?flowerSp:budSp;place55(sp,f.x,f.y+1);}
+  if(P.q3===1&&!P.net)place55(netSp,netSpot[0]*T+8,netSpot[1]*T+13);
   floor25();
   drawRealmGround(vw,vh);
-  for(const c of pickups){const bob=Math.abs(Math.sin(c.t*(c.k==='coin'?6:3)))*2;ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(c.x-3),Math.round(c.y+2),6,1);
-    const sp=c.k==='coin'?coinSp:c.k==='gem'?gemSp:c.k==='stone'?starSp:lootSp;ctx.drawImage(sp,Math.round(c.x-(sp.width>>1)),Math.round(c.y-sp.height+2-bob));
-    if(c.k==='item'){ctx.fillStyle=RAR[c.it.r].c;ctx.fillRect(Math.round(c.x-1),Math.round(c.y-sp.height-1-bob),2,2);}}
+  for(const c of pickups){const bob=quiet22.matches||ui16.low?0:Math.abs(Math.sin(c.t*(c.k==='coin'?6:3)))*2;ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(c.x-3),Math.round(c.y+2),6,1);
+    const sp=icon55(c.k==='coin'?coinSp:c.k==='gem'?gemSp:c.k==='stone'?starSp:lootSp);ctx.drawImage(sp,Math.round(c.x-(sp.width>>1)),Math.round(c.y-sp.height+2-bob));
+    if(c.k==='item'){ctx.fillStyle=RAR[c.it.r].c;if(V19.on)ctx.fillRect(Math.round(c.x-4),Math.round(c.y-11-bob),9,2);ctx.fillRect(Math.round(c.x-1),Math.round(c.y-sp.height-1-bob),2,2);}}
   for(const n of npcs)list.push({sy:n.y,npc:n});
   for(const e of enemies)if(!e.dead)list.push({sy:e.y,en:e});
   if(current54()?.k===0&&!rh)list.push({sy:cart54.y,r10:drawCart54});
@@ -3186,7 +3186,7 @@ function render(){
   for(const gl of nearby25.lights)lamp(gl.x,gl.y,gl.r*(gl.k==='lamp'?fl*(P.st>=8?1.35:1):gl.k==='cry'?0.9+Math.sin(time*2+gl.x)*0.1:1),gl.col,(gl.k==='lamp'?(P.st>=8?0.2:0.12):0.05)+dk*0.5);
   for(const m of mushes)if(!m.taken)lamp(m.x,m.y-4,18,'90,240,220',0.16+dk*0.4);
   if(rain)for(const f of flowers)if(!f.taken)lamp(f.x,f.y-6,16,'120,160,255',0.25+dk*0.3);
-  for(const c of pickups){if(c.k==='gem')lamp(c.x,c.y-3,12,'80,210,235',0.35);else if(c.k==='stone')lamp(c.x,c.y-3,14,'255,225,130',0.45);else if(c.k==='item'&&c.it.r>0)lamp(c.x,c.y-4,14+c.it.r*2,hex2rgb(RAR[c.it.r].c),0.3+c.it.r*0.06);}
+  for(const c of pickups){if(c.k==='gem')lamp(c.x,c.y-3,12,'80,210,235',0.35);else if(c.k==='stone')lamp(c.x,c.y-3,14,'255,225,130',0.45);else if(c.k==='item'&&c.it.r>0)lamp(c.x,c.y-4,14+c.it.r*2,hex2rgb(RAR[c.it.r].c),V19.on?.11+c.it.r*.018:.3+c.it.r*.06);}
   for(const sh of shots)if(sh.k!=='arrow')lamp(sh.x,sh.y,sh.k==='fire'?26:18,sh.k==='fire'?'255,150,60':'190,130,255',0.45);
   for(const e of enemies)if(e.elite&&!e.dead)lamp(e.x,e.y-8,e.type==='b'?40:26,'255,200,90',0.4);
   for(const b of booms)lamp(b.x,b.y,44,b.fx49==='root'?'100,235,118':b.fx49==='guard'?'255,171,59':b.fx49==='pulse'?'83,247,246':b.k==='arrow'||b.k==='spin'?'170,220,255':'255,160,70',(b.k==='spin'?0.35:0.6)*(1-b.t/0.35));
@@ -4193,7 +4193,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=54,GAME_VER_TX='Versão 54';
+const GAME_VER=55,GAME_VER_TX='Versão 55';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -6159,12 +6159,12 @@ function fx19(dt){const low=!!(typeof ui16==='object'&&ui16&&ui16.low);const s=s
   ctx.globalCompositeOperation='lighter';
   // feixe de luz nos itens Lendário ou melhores, brilho nos Raros e Excelentes
   for(const c of pickups){if(c.k!=='item'||!c.it)continue;const r=c.it.r|0;if(r<1)continue;if(c.x<camX-30||c.x>camX+vw+30||c.y<camY-10||c.y>camY+vh+120)continue;
-    const rgb=hex2rgb(RAR[r]?RAR[r].c:'#ffffff'),pu=0.75+Math.sin(time*3+c.x)*0.25;
-    v19Lamp(c.x,c.y-2,8+r*1.5,rgb,0.22*pu);
+    const rgb=hex2rgb(RAR[r]?RAR[r].c:'#ffffff'),pu=quiet22.matches?.8:0.75+Math.sin(time*3+c.x)*0.25;
+    v19Lamp(c.x,c.y-1,8+r*1.5,rgb,.105*pu);
     if(r>=3&&!low){const Hh=40+r*8,w=3+Math.min(r,8)*0.6;const g=ctx.createLinearGradient(0,c.y,0,c.y-Hh);g.addColorStop(0,`rgba(${rgb},${0.3*pu})`);g.addColorStop(0.5,`rgba(${rgb},${0.1*pu})`);g.addColorStop(1,`rgba(${rgb},0)`);
-      ctx.fillStyle=g;ctx.fillRect(c.x-w,c.y-Hh,w*2,Hh);ctx.fillRect(c.x-w*0.3,c.y-Hh*1.15,w*0.6,Hh*1.15);
-      ctx.strokeStyle=`rgba(${rgb},${0.5*pu})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(c.x,c.y+1,6+Math.sin(time*4)*1.5,2.4,0,0,7);ctx.stroke();
-      if(R()<0.12+r*0.02)p19.push({x:c.x+(R()-0.5)*w*2,y:c.y-R()*6,vx:(R()-0.5)*4,vy:-14-R()*18,g:-4,life:1.1,ml:1.1,col:RAR[r].c,s:1});}}
+      ctx.fillStyle=g;ctx.fillRect(c.x-w,c.y-Hh,w*2,Hh-17);ctx.fillRect(c.x-w*0.3,c.y-Hh*1.15,w*0.6,Hh*1.15-17);
+      ctx.strokeStyle=`rgba(${rgb},${0.5*pu})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(c.x,c.y+1,8+(quiet22.matches?0:Math.sin(time*4)*1.5),2.4,0,0,7);ctx.stroke();
+      if(!quiet22.matches&&R()<0.12+r*0.02)p19.push({x:c.x+(R()-0.5)*w*2,y:c.y-R()*6,vx:(R()-0.5)*4,vy:-14-R()*18,g:-4,life:1.1,ml:1.1,col:RAR[r].c,s:1});}}
   for(const q of ring19){q.t+=dt;const k=q.t/0.22;if(k>=1)continue;ctx.strokeStyle=`rgba(${q.col},${0.7*(1-k)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,2+k*q.r,0,7);ctx.stroke();}
   ring19=ring19.filter(q=>q.t<0.22);
   for(const q of p19){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.g*dt;q.vx*=1-2*dt;q.life-=dt;const a=clamp(q.life/q.ml*1.6,0,1);ctx.globalAlpha=a;ctx.fillStyle=q.col;ctx.fillRect(Math.round(q.x),Math.round(q.y),q.s,q.s);}
@@ -8812,7 +8812,7 @@ function draw25(o){
  if(V19.on&&o.gate41){showArch41(o);return}
  const variants=V19.on&&art25.get(o.sp);
  if(!variants){ctx.drawImage(ink30(o.sp),o.x,o.y);return}
- const s=variants[Math.abs(o.sp===palmSp?(o.x>>4)+(o.y>>4):o.x+o.y)%variants.length],x=o.x+((o.sp.width-s.width)>>1),y=o.y+o.sp.height-s.height;
+ const s=variants[Math.abs(o.sp===palmSp||o.sp===rock?(o.x>>4)+(o.y>>4):o.x+o.y)%variants.length],x=o.x+((o.sp.width-s.width)>>1),y=o.y+o.sp.height-s.height;
  if(s.room41){
  const dx=Math.abs(P.x-x-s.width*.5),dy=P.y-y-s.height;
  if(inside41(s,x,y)){ctx.drawImage(ink30(s.room41),x,y);return}
@@ -8876,6 +8876,115 @@ function light25(lamp,dk,vw,vh){
 MNT.splice(1,0,['v25','Novidades 25']);
 MNF.v25=()=>mnP('Luz de Âmbar • Versão 25')+mnTable(['Visual','Detalhes'],[['Vila','Casas com vitrais, telhas e floreiras. A praça ganhou calçamento e um poço iluminado.'],['Bosques','Copas em camadas, pinheiros e cerejeiras.'],['Luz','Feixes de sol, vaga-lumes e brilho de magias. Gráficos leves desativa a iluminação extra.'],['Menu','Desligue Visual novo para voltar aos desenhos clássicos.']]);
 art25.set(stallSp,[stall41()]);
+// Arte ancorada no ponto de coleta. A aparência não define a área de interação.
+const objects55=new Map();
+function item55(old,W,H,draw){
+ const sp=craft25(W,H,(b,o,c)=>draw(b,o,atelier41(b,o),c));
+ objects55.set(old,sp);return sp
+}
+item55(coinSp,11,12,(b,o,{d,g,w})=>{
+ o(5,6,5,5,d);o(5,6,4,4,'#af5326');o(5,5,4,4,g);o(5,5,3,3,'#ffe075');o(5,5,2,2,'#cf7327');
+ b(5,3,1,5,w);b(2,2,3,1,w);b(2,3,1,2,w)
+});
+function facet55(b,x,y,r,h,p){
+ const [a,l,m,s]=p;
+ for(let j=0;j<h;j++){
+ const f=j/h,u=Math.max(0,Math.round(r*(f<.35?f/.35:(1-f)/.65)));
+ b(x-u,y+j,2*u+1,1,'#221831');
+ if(u){b(x-u+1,y+j,2*u-1,1,a);b(x-u+1,y+j,u,1,l);b(x,y+j,Math.ceil(u*.6),1,m);
+ if(f<.38)b(x-u+1,y+j,u,1,s)}
+ }
+ b(x-1,y+Math.floor(.35*h),2,2,s)
+}
+item55(gemSp,15,15,b=>facet55(b,7,0,7,15,['#2061a7','#32c9ef','#77ebff','#f5ffff']));
+item55(shardSp,13,17,b=>facet55(b,6,0,5,17,['#6943ab','#a164dc','#ebaaff','#fff4ff']));
+item55(starSp,17,17,(b,o,{d,g,w})=>{
+ for(let j=-8;j<=8;j++){
+ const l=Math.abs(j),r=l===0?8:l===1?6:l<4?4:l<7?1:0;
+ b(8-r,8+j,2*r+1,1,d);if(r)b(9-r,8+j,2*r-1,1,g)
+ }
+ o(8,8,3,3,'#df762e');b(7,5,3,7,w);b(5,7,7,3,w);b(8,8,1,1,g)
+});
+item55(lootSp,17,17,(b,o,{d,g,w,gem})=>{
+ o(8,10,8,6,d);o(8,10,7,5,'#743340');o(7,9,6,4,'#b35e36');b(3,8,2,4,'#ed9f54');
+ b(3,0,11,4,d);b(4,1,9,2,'#cd854d');b(5,2,7,3,d);b(4,4,9,2,g);gem(9,10,4,'#39ba98');b(6,1,2,1,w)
+});
+item55(mushSp,17,17,(b,o,{d,w})=>{
+ o(8,12,4,4,d);o(8,12,3,3,'#dc9782');b(7,11,2,4,w);
+ o(8,7,8,5,d);o(8,7,7,4,'#115769');o(8,6,7,4,'#15949a');o(7,5,5,3,'#4fdcbe');
+ b(3,5,3,2,'#deffdf');b(9,3,2,2,'#ebfff3');b(12,6,2,2,'#adfff1');b(3,9,11,1,'#72ffe2')
+});
+for(const sp of [flowerSp,budSp,petalSp])item55(sp,17,19,(b,o,{d,leaf,w})=>{
+ if(sp!==petalSp){b(7,7,3,12,d);b(8,8,1,10,'#86db71');leaf(8,16,-1);leaf(8,15,1)}
+ if(sp===budSp){o(8,9,4,5,d);o(8,9,3,4,'#288269');b(7,5,3,5,'#7380e0');b(7,5,1,3,w);return}
+ const y=sp===petalSp?9:7;
+ for(const [x,h] of [[8,-4],[4,-1],[12,-1],[5,3],[11,3]]){
+ o(x,y+h,3,3,d);o(x,y+h,2,2,sp===petalSp?'#d6aaff':'#5295ff');b(x-1,y+h-1,2,2,sp===petalSp?'#fff4ff':'#a3edff')}
+ o(8,y,3,3,d);o(8,y,2,2,'#ffc947');b(7,y-1,2,1,w)
+});
+item55(pearlSp,13,13,(b,o,{d,w})=>{
+ o(6,6,6,6,d);o(6,6,5,5,'#76619e');o(6,5,5,4,'#c5ccff');o(5,5,3,3,'#ffeafa');b(3,3,3,2,'white');b(8,8,2,1,w)
+});
+item55(netSp,21,15,(b,o,{d,g,w})=>{
+ o(10,8,10,6,d);o(10,8,9,5,'#4d4951');
+ for(let x=3;x<=17;x++)for(let y=5;y<=11;y++)if(!((x+y)%5)||!((x-y)%5))b(x,y,1,1,'#f4c98e');
+ b(2,2,17,2,g);for(let x=3;x<=17;x+=7){o(x,3,3,3,d);o(x,3,2,2,'#df5246');b(x-1,2,2,1,w)}
+});
+function icon55(sp){return V19.on&&objects55.get(sp)||sp}
+function place55(sp,x,y,bob=0){
+ const a=icon55(sp),u=Math.round(x),v=Math.round(y);
+ if(V19.on){ctx.save();ctx.fillStyle='rgba(29,18,46,.35)';ctx.fillRect(u-5,v-1,11,2);ctx.restore()}
+ ctx.drawImage(a,u-(a.width>>1),Math.round(v-a.height+(quiet22.matches||ui16.low?0:bob)))
+}
+function ore55(p,spire=false){
+ return craft25(22,25,(b,o,{d})=>{
+ o(10,21,10,3,d);o(10,20,9,3,p[0]);o(9,20,7,2,p[1]);
+ for(const [x,y,r,slant] of [[5,9,3,-2],[16,7,3,3],[10,1,4,0]]){
+ for(let j=0;j<21-y;j++){
+ const u=x+Math.round(slant*(1-j/(21-y))),l=spire?Math.floor(j*r/(21-y)):Math.min(r,j);
+ b(u-l,y+j,l*2+1,1,d);
+ if(l){b(u-l+1,y+j,2*l-1,1,p[0]);b(u-l+1,y+j,l,1,p[1]);b(u-l+1,y+j,1,1,p[2]);if(j<=r+1)b(u-l+1,y+j,l,1,p[3])}
+ }
+ }
+ b(9,6,2,6,p[2]);b(9,6,1,3,p[3]);b(16,21,3,1,p[2])
+ })
+}
+art25.set(crystalSp,[ore55(['#284690','#398ada','#76e8ff','#f3ffff'])]);
+art25.set(crystalFire,[ore55(['#972c27','#ff6924','#ffb630','#fff4ad'])]);
+art25.set(crystalGold,[ore55(['#9b5a26','#ed9a27','#ffdf69','#fff9ce'])]);
+art25.set(stalagSp,[ore55(['#453248','#755766','#ac8978','#f0b992'],true)]);
+art25.set(rock,[0,1,2].map(i=>craft25(20,16,(b,o,{d})=>{
+ for(const [x,y,r] of [[8+i,9,7],[14-i,11,5],[4,12,3]]){
+ o(x,y,r,r-1,d);o(x,y-1,r-1,r-2,'#574860');o(x-1,y-2,r-2,r-3,'#897b94');b(x-2,y-r+2,3,1,'#d4bda5')}
+ b(3,12,6,2,'#38624b');b(4,11,3,1,'#a8cf5c');b(12,13,3,1,'#352b47')
+})));
+art25.set(shellSp,[craft25(13,10,(b,o,{d,w})=>{
+ o(6,4,6,4,d);o(6,4,5,3,'#ed8c67');for(let i=-2;i<=2;i++)for(let j=0;j<5;j++)b(6+Math.round(i*(1-j*.15)*2),2+j,1,1,w);
+ b(3,7,7,3,d);b(4,7,5,2,'#ffa480')
+})]);
+art25.set(ventSp,[craft25(18,13,(b,o,{d,w})=>{
+ o(8,8,8,4,d);o(8,7,7,3,'#645063');o(8,6,5,3,d);o(8,6,4,2,'#f44020');b(5,5,5,2,'#ffb122');b(7,5,2,1,w);b(10,1,1,2,'#ff7631')
+})]);
+function windows55(){
+ if(!V19.on)return;
+ const dk=darkness(),rain=sky.rain,t=quiet22.matches||ui16.low?0:time;
+ ctx.save();
+ for(const X of [75,149]){
+ ctx.save();ctx.beginPath();ctx.rect(X-5,12,4,23);ctx.rect(X+1,12,4,23);ctx.clip();
+ ctx.fillStyle=dk>.22?'#343862':rain>.5?'#6786a1':'#8bdbea';ctx.fillRect(X-6,11,12,25);
+ if(dk>.22){ctx.fillStyle='#ffe69b';ctx.fillRect(X-4,14,2,2);ctx.fillRect(X+2,20,1,1)}
+ ctx.fillStyle=dk>.22?'#183e45':'#4d9862';ctx.fillRect(X-5,24,10,12);ctx.fillRect(X+2,21,3,7);
+ if(rain>.2){ctx.fillStyle='#c3e9ff';for(let j=0;j<6;j++)ctx.fillRect(X-4+(j*7)%9,12+Math.floor(md(t*31+j*9,22)),1,3)}
+ ctx.fillStyle='#231931';for(let y of [17,27])ctx.fillRect(X-6,y,12,2);
+ ctx.restore();
+ if(!ui16.low){
+ ctx.fillStyle=dk>.22?'#a99bfa14':rain>.5?'#abc6ff13':'#ffe39425';
+ ctx.beginPath();ctx.moveTo(X-7,42);ctx.lineTo(X+7,42);ctx.lineTo(X+25,109);ctx.lineTo(X-10,109);ctx.fill()
+ }
+ }
+ ctx.restore()
+}
+
 function trail25(q){
  if(!V19.on||ui16.low||quiet22.matches)return;
  const arrow=q.k==='arrow',flame=q.k==='fire';
@@ -9415,7 +9524,8 @@ MNF.v51=()=>mnP('Observe a postura dos monstros. Os javalis abaixam a cabeça an
 MNF.v52=()=>mnP('Nas Colinas, repare nas espigas ao vento. À noite ou sob chuva, o farol ilumina a ilha. O Jardim ganha flores e pétalas ao vento, enquanto as grutas refletem a luz dos cristais.')+mnP('O modo leve desativa os novos efeitos de ambiente.');
 MNF.v53=()=>mnP('Os nove moradores têm rotinas diurnas e noturnas. Na chuva, quem está ao ar livre volta ao posto e abre o guarda-chuva. Tobias continua na caverna.')+mnP('Aproxime-se para conversar. Os moradores param e olham para você. Algumas falas mudam conforme as missões concluídas.');
 MNF.v54=()=>mnP('As quatro montarias e os quatro pares de asas ganharam desenhos e animações próprios. Veja as miniaturas em Asas e montarias. Os cinco mascotes também ganharam novos desenhos.')+mnP('Depois de entregar os cogumelos a Ilda, abra Missão e toque no evento. Cada dia do jogo dura cinco minutos, com três períodos de 100 segundos. Participar é opcional. O relógio continua durante conversas.')+mnP('Caravana de Zeca → Caçada ao luar → Cerco ao portão. Aproxime-se da carroça e abra Caravana para comprar poções uma vez por visita. A caçada alterna entre dois chefes a cada noite.')+mnP('Cada vitória rende ouro e joias. A primeira de cada tipo libera um título em Conquistas. Quando o prazo termina, o evento sai do mapa e sua missão anterior volta.');
-MNT.splice(1,0,['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v55=()=>mnP('Procure o brilho turquesa do cogumelo-lume e as pétalas azuis das flores da chuva. As bolsas de saque têm um detalhe na cor da raridade.')+mnP('Os cristais azuis, dourados e de fogo têm facetas novas. Nas casas, as janelas acompanham a chuva e a noite. Você entra a pé com as asas equipadas.');
+MNT.splice(1,0,['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -11436,16 +11546,24 @@ function scene42(){
  }
  ctx.translate(Math.round(x),Math.round(y));ctx.scale(z,z);
  if(!h.art)h.art=[floor42(h),desk42(h,false),desk42(h,true)].map(ink30);
- ctx.drawImage(h.art[0],0,0);
+ ctx.drawImage(h.art[0],0,0);windows55();
  const t=ui16.low||quiet22.matches?0:time;
  function actor(key,X,Y,dir,f){
- groundShadow30(X,Y,7);drawCS(ctx,charSprite(key,dir,f),Math.round(X),Math.round(Y))
+ const wings=key==='hero'&&P.wing;
+ groundShadow30(X,Y,7);if(wings&&dir!==1)feathers54(wings,Math.round(X),Math.round(Y),dir,!!r.walk);
+ drawCS(ctx,charSprite(key,dir,f),Math.round(X),Math.round(Y));
+ if(wings&&dir===1)feathers54(wings,Math.round(X),Math.round(Y),dir,!!r.walk)
  }
  const who=()=>actor('hero',r.x,r.y,r.dir,Math.floor(r.walk)%4);
  if(r.y<69)who();
  if(h.n)actor(h.n,112,69,Math.abs(r.x-112)>29?r.x>112?3:2:0,0);
  if(r.y>=69&&r.y<86)who();
  ctx.drawImage(h.art[1],21,46);ctx.drawImage(h.art[2],155,46);
+ if(V19.on){
+ if(h.n==='ilda')place55(mushSp,34,76);
+ if(h.n==='zeca'){place55(coinSp,33,77);place55(gemSp,54,76)}
+ if(h.n==='bento')place55(starSp,191,78)
+ }
  if(r.fire)for(let i=-9;i<10;i++){
  const n=7+Math.round(3*Math.sin(i*1.8+t*5)+3*Math.cos(i*.25+t*3));
  ctx.fillStyle='#fb5826';ctx.fillRect(45+i,78-n,1,n);ctx.fillStyle='#ffdc60';ctx.fillRect(45+i,78-(n>>1),1,n>>1)
@@ -11505,7 +11623,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='0f589c63';
+  var PAGE_VER='b8cff66a';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
