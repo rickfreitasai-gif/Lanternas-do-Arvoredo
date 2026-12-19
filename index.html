@@ -5026,9 +5026,66 @@ function mnInicio(){
   +mnTable(['Nome','O que quer dizer'],[['Azul claro','outro jogador (o seu nome fica amarelo)'],['Laranja','PvP ligado'],['Vermelho, com "Assassino"','derrotou alguém que não tinha atacado primeiro'],['Dourado, com [GM]','mestre do jogo']])
   +mnP('Quem derrota um jogador que não começou a briga vira assassino por 10 minutos de jogo (somam até 60). Os guardas da vila saem atrás de assassinos no mundo aberto e batem forte. Derrotar um assassino não dá pena e ainda paga ouro. Se você revidou, não conta como assassinato.')
   +mnP('Para limpar o nome: espere o tempo passar jogando, ou toque nas espadas (ou fale com o Capitão Bento) e pague em ouro ou em joias. Ser derrotado pelos guardas corta o tempo pela metade.')
-  +mnH('Tela mais limpa')+mnP('Toque no quadro do herói, lá em cima, para encolher o painel: ficam só o nome, o nível e as barras finas. Toque de novo para ver tudo. No Menu, embaixo da Câmera, também dá para ligar o p
-... 9689 bytes omitted ...
-],['sombria',ZNM.sombria],['ilhas',ZNM.ilhas],['grutas',REALMS.grutas.n],['vulcao',ZNM.vulcao],['abismo',REALMS.abismo.n],['caverna',REALMS.caverna.n],['jardim',REALMS.jardim.n],['torre',REALMS.torre.n],['santuario',REALMS.santuario.n]].filter(([k])=>RLV[k]);
+  +mnH('Tela mais limpa')+mnP('Toque no quadro do herói, lá em cima, para encolher o painel: ficam só o nome, o nível e as barras finas. Toque de novo para ver tudo. No Menu, embaixo da Câmera, também dá para ligar o painel encolhido e os Gráficos leves, que deixam o jogo mais leve em celular simples ou que esquenta. Os avisos aparecem pequenos, embaixo do herói, e os repetidos se juntam num só com um contador.')
+  +mnH('Chat na tela')+mnP('O botão do balão abre o chat por cima do jogo, sem pausar (tecla T). Um pontinho verde avisa mensagem nova, e a fala aparece num balão em cima de quem está perto. Até 140 letras, uma mensagem a cada 5 segundos.')
+  +mnH('Arena')+mnP('No Menu fica também a Arena. Na arena você desafia o herói salvo de outro jogador, do jeito que ele está equipado, e a luta acontece sozinha. São 10 lutas por dia. Vitória dá ouro e pontos de arena, e a cada 3 vitórias vem uma joia; derrota tira pontos. Cada jogador tem o seu próprio jogo salvo, missões e placar: uma luta só muda o seu placar, nunca o do adversário.')
+  +mnP('No menu você também encontra o Bestiário (os monstros que você já enfrentou) e o Backup do personagem (um código para guardar seu progresso).');}
+function mnClasses(){
+  let h=mnP('Escolha a classe ao criar o herói. Dá para trocar depois em Menu, Mudar herói, sem perder o nível.');
+  for(const k of CLK){const c=CLS[k];
+    h+=mnH(c.name)+mnP(c.desc)+mnTable(['',''],[
+      ['Ataque normal',c.atkName],['Habilidade',`${c.skill} (${c.cost} de mana)`],['Segundo especial',`${c.ult} (${c.ucost} de mana): ${c.udesc}`],
+      ['Vida no nível 1',c.hp[0]+', mais '+c.hp[1]+' a cada nível'],['Mana no nível 1',c.mp[0]+', mais '+c.mp[1]+' a cada nível'],
+      ['Atributo principal',ATN[MAINAT[k]]],['Evolução no nível '+EVO_LVL,`${EVO[k]}: ${EVOD[k]}`]]);}
+  h+=mnH('Evolução de classe')+mnP(`A partir do nível ${EVO_LVL}, fale com Mestra Iara. Ela pede que você vença o guardião do andar 5 da masmorra. Depois disso sua classe evolui e ganha os bônus acima.`);
+  return h;}
+function mnNiveis(){
+  const L=[1,2,5,10,15,20,25,30,40,50,60,80,100];
+  let h=mnP('Derrotar monstros e cumprir missões dá experiência (XP). Ao encher a barra, você sobe de nível, recupera toda a vida e a mana e ganha 5 pontos de atributo (7 depois da evolução de classe).')
+  +mnH('Experiência para subir')+mnTable(['Nível','XP para o próximo'],L.map(l=>[l,fmt(40+(l-1)*30)]));
+  h+=mnH('Atributos')+mnTable(['Atributo','O que faz'],ATK.map(k=>[ATN[k],ATD[k]]));
+  h+=mnTable(['Detalhe','Como funciona'],[
+    ['Crítico','começa em 5%, +1% a cada 5 de Agilidade, máximo 50%'],['Dano do crítico','1,6 vezes, sobe com Força, máximo 2,6 vezes'],
+    ['Esquiva','+1% a cada 7 de Agilidade, máximo 35%'],['Roubo de vida','vem da Força e de itens, máximo 15%'],
+    ['Ataque mais rápido','vem da Agilidade, até 35% mais rápido'],['Especiais mais fortes','vem da Energia, até 2,2 vezes mais fortes'],
+    ['Vida extra','cada ponto de Vida dá 4 de vida no Guerreiro e 3 nas outras classes'],['Mana extra','cada ponto de Energia dá 2 de mana no Mago e 1,5 nas outras']]);
+  h+=mnP('O botão Distribuir sozinho coloca os pontos do jeito sugerido para sua classe. Refazer os pontos é grátis até o nível 10. Depois custa 20 de ouro por nível.');
+  return h;}
+function mnItens(){
+  let h=mnP('O herói usa oito equipamentos: arma, cabeça, corpo, pés, luvas, escudo, anel e colar. Eles caem dos monstros, vêm de missões e são vendidos pelo Zeca.')
+  +mnTable(['Parte','O que dá'],[['Arma','ataque'],['Cabeça','vida'],['Corpo','vida e defesa'],['Pés','velocidade e defesa'],['Luvas','ataque'],['Escudo','vida e defesa'],['Anel','ataque e um pouco de vida'],['Colar','vida']]);
+  h+=mnH('Tipos de arma')+mnP(`Cada classe tem quatro tipos de arma. O segundo e o terceiro começam a cair a partir do nível ${WK_LVL[1]} e ${WK_LVL[2]}, ou em qualquer nível depois de renascer. O quarto só cai dos chefes das masmorras temáticas.`)+mnTable(['Classe','Tipo','Como é'],CLK.flatMap(c=>WK[c].map((w,i)=>[i?'':CLS[c].name,w.n,w.d])));
+  h+=mnH('Encantos')+mnP('Na mochila, escolha uma arma e toque em Encantar. A Iara coloca um elemento nela, pagando joias e ouro. Trocar de elemento custa o mesmo.')+mnTable(['Elemento','Efeito'],Object.values(ELEM).map(e=>[`<b style="color:${e.c}">${e.n}</b>`,e.d]));
+  h+=mnH('Terceiro especial')+mnP(`A arma encantada libera um terceiro especial, no botão que fica acima do botão de habilidade (tecla O no computador). Ele muda conforme o elemento da arma, volta em ${EL_CD} segundos e gasta um pouco mais de mana que o segundo especial. Sem encanto, o botão fica cinza.`)+mnTable(['Elemento','Especial'],Object.entries(ELS).map(([k,v])=>[`<b style="color:${ELEM[k].c}">${ELEM[k].n}</b>`,`<b>${v.n}</b>: ${v.d}`]));
+  h+=mnH('Letras G, A e M')+mnP('A letrinha colorida no canto de cada item diz para qual classe ele foi feito: <b style="color:'+CLSC.guerreiro+'">G</b> é Guerreiro, <b style="color:'+CLSC.arqueiro+'">A</b> é Arqueiro e <b style="color:'+CLSC.mago+'">M</b> é Mago. Se a letra for da sua classe, o item dá 15% a mais em tudo. Itens de outra classe também servem, só não ganham esse bônus.');
+  h+=mnH('Raridades')+mnTable(['Raridade','Força','Extras'],RAR.map((r,i)=>[`<b style="color:${r.c}">${r.n}</b>`,'x'+String(r.m).replace('.',','),
+    i>=5?'dois extras e nome especial':i>=3?'um extra: crítico, esquiva ou roubo de vida':i>=2?'faz parte de um conjunto':'']));
+  h+=mnP('A força multiplica tudo o que o item dá. Itens de nível mais alto também dão mais. Ao ver um item na mochila, o jogo mostra a comparação com o que você está usando.');
+  h+=mnH('Exigências')+mnP('Itens Excelente ou melhores pedem atributos para funcionar: a arma pede o atributo principal da classe, luvas e anel também; cabeça, corpo, escudo e colar pedem Vida; e os pés pedem Agilidade. Se faltar ponto, o item fica apagado e sem efeito até você chegar lá.');
+  h+=mnH('Conjuntos')+mnP(`Peças Excelente ou melhores de arma, cabeça, corpo e pés que têm o mesmo nome no fim (${SET4.join(', ')}) formam um conjunto. Luvas, escudo, anel e colar não contam para conjunto. Com 2 peças: ${SETB[2].t}. Com 3: mais ${SETB[3].t}. Com 4: mais ${SETB[4].t}.`);
+  h+=mnH('Forja')+mnP('Na mochila, escolha um item e toque em Forjar. Cada nível de forja deixa o item 12% mais forte. Se der errado, você só perde a joia ou a pedra. O item nunca se perde e nunca volta de nível.')
+  +mnH('Desfragmentar')+mnP('Não quer mais um item forjado ou encantado? Na mochila, escolha o item e toque em Desfragmentar. Ele some e devolve todas as joias e pedras estelares colocadas nele, contando também as tentativas que deram errado e o encanto da arma. O ouro do encanto não volta. Itens equipados precisam ser tirados antes.')
+  +mnTable(['De','Para','Chance','Gasta'],UPC.map((c,i)=>['+'+i,'+'+(i+1),c+'%',i>=9?'pedra estelar':'joia']));
+  h+=mnH('Joias e pedras estelares')+mnP('Joias caem dos monstros e vêm de missões. Servem para a forja até +9 e para comprar coisas especiais na loja. Pedras estelares caem de chefes, elites e guardiões da masmorra, e o Zeca vende por joias. Servem para a forja de +9 até +15. Todo item no +15 ganha um bônus extra (veja a aba Nível alto e lenda).');
+  h+=mnH('Mochila, venda e banco')+mnP(`A mochila começa com ${BAGMAX} espaços e ganha 1 a cada nível. Itens podem ser vendidos um por um ou vários de uma vez. Dona Cida, a banqueira, guarda até ${BANKMAX} itens, além de ouro, joias e pedras, para você não perder nada.`);
+  return h;}
+function mnLoja(){
+  let h=mnP('O Zeca vende poções e outras coisas. Algumas custam ouro e outras custam joias. Na aba Itens ele tem equipamentos acima do seu nível, que mudam a cada nível.');
+  h+=mnH('Vitrine rara')+mnP('No alto da aba Itens fica a vitrine rara: quatro peças Épicas ou Míticas, e às vezes uma Divina, sempre de 5 a 10 níveis acima do seu. Custam ouro e joias juntos. Armas Míticas da vitrine já vêm encantadas. A vitrine troca sozinha a cada 30 minutos, pelo relógio, e mostra quanto falta para a próxima troca.');
+  h+=mnTable(['Item','O que faz','Preço'],Object.values(CONS).map(c=>[c.n,c.d,c.g?c.g+' ouro':c.j+(c.j>1?' joias':' joia')]));
+  return h;}
+function mnMonstros(){
+  let h=mnP('A força de cada monstro depende da região onde ele está. Os números abaixo são os de base, no começo do jogo. Veja a aba Regiões para saber até onde cada lugar fica forte.');
+  h+=BEST.map(([t,n])=>{const st=ET[t],dr=DROP[t]||[0,0];
+    return mnRow(ECOL[t][2],n,[`Onde: ${bestWhere(t)||'masmorra'}`,`Vida ${st.max} · dano ${st.dmg} · ${st.xp} XP · ${st.spd?'anda':'fica parado e atira'}`,`Deixa cair: item ${pct(dr[0])} · joia ${pct(dr[1])}`]);}).join('');
+  h+=mnH('Chefes da história')+Object.keys(SB).map(k=>mnRow('#f5c542',SB[k].name,[znm(SBZ[k]),SB[k].echo?'Depois de vencido, volta como '+SB[k].echo+', mais forte e com itens raros':'']));
+  h+=mnH('Chefes mundiais')+mnP(`A partir do nível 8, de tempos em tempos um chefe enorme aparece no mapa aberto e some em 5 minutos. Ele fica mais forte junto com você e deixa cair 3 pedras estelares, joias e dois itens raros ou melhores.`)
+  +WBL.map(w=>mnRow('#ff7a5a',w.n,[znm(zoneOf(w.at[0],w.at[1]))])).join('');
+  h+=mnH('Elites')+mnP('Monstros de elite aparecem nos contratos da Guarda. São maiores, têm muito mais vida e podem deixar cair pedras estelares.');
+  return h;}
+function mnRegioes(){
+  let h=mnP('Cada região tem uma faixa de nível. Os monstros acompanham o seu nível até o teto da região. Se você estiver mais de 5 níveis acima do teto, eles dão metade da experiência, então vale a pena ir para lugares mais fortes.');
+  const R=[['campo','Milharal e vila'],['brejo','Brejo das Rãs'],['bosque','Bosque Antigo'],['colinas',ZNM.colinas],['praia',ZNM.praia],['sombria',ZNM.sombria],['ilhas',ZNM.ilhas],['grutas',REALMS.grutas.n],['vulcao',ZNM.vulcao],['abismo',REALMS.abismo.n],['caverna',REALMS.caverna.n],['jardim',REALMS.jardim.n],['torre',REALMS.torre.n],['santuario',REALMS.santuario.n]].filter(([k])=>RLV[k]);
   h+=mnTable(['Região','Monstros'],R.map(([k,n])=>[n,rlTxt(RLV[k])]));
   h+=mnH('Terras do leste')+mnP('Depois do Bosque Antigo o mundo continua: Colinas do Vento, Floresta Sombria ao norte, Praia das Conchas e o mar. Pontes de madeira levam às Ilhas do Mar, com um farol, e à Ilha Vulcânica. Na encosta das colinas fica a entrada das Grutas do Eco; lá no fundo, o Abismo das Grutas é o lugar mais perigoso fora dos portais.');
   h+=mnH('Portais')+mnP('As quatro regiões mágicas ficam atrás de portais. Cada portal abre por uma missão da história e pede um nível mínimo e equipamentos de uma raridade, todos funcionando.')
