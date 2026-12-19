@@ -1673,7 +1673,7 @@ function makeEnemies(){enemies=[];
 const RLV={campo:[1,8],brejo:[4,12],bosque:[8,16],caverna:[12,22],jardim:[18,28],torre:[24,36],santuario:[32,999],colinas:[10,20,1],praia:[14,24,1],sombria:[18,30,1],ilhas:[24,36,1],grutas:[28,40,1],vulcao:[34,48,1],abismo:[42,60,1]};
 function rlRange(e){if(e.sb||e.wb||e.dg||e.tmp||e.type==='b'||e.type==='n'||e.type==='v')return null;const z=zoneOf(Math.floor(e.sx/T),Math.floor(e.sy/T));return RLV[z==='vila'?'campo':z]||null;}
 const rlTxt=r=>r[1]>=999?'nível '+r[0]+' ou mais':'nível '+r[0]+' a '+r[1];
-function setupEnemy(e){const st=ET[e.type],z=e.z||1;e.max=Math.round(st.max*z);e.dmg=Math.round(st.dmg*(1+(z-1)*0.6));e.xp=Math.round(st.xp*z);e.spd=st.spd;
+function setupEnemy(e){plans36.delete(e);const st=ET[e.type],z=e.z||1;e.max=Math.round(st.max*z);e.dmg=Math.round(st.dmg*(1+(z-1)*0.6));e.xp=Math.round(st.xp*z);e.spd=st.spd;
   const tr=P?Math.min(P.cn||0,90):0;e.max=Math.round(e.max*(1+0.07*tr));e.dmg=Math.round(e.dmg*(1+0.045*tr));e.xp=Math.round(e.xp*(1+0.05*tr));
   {const rr=P?rlRange(e):null;e.rl=0;if(rr){const L=Math.max(rr[2]?rr[0]:0,Math.min(P.lvl,rr[1]));e.rl=L;e.max=Math.max(e.max,Math.round(Math.sqrt(st.max/34)*7.2*L*2.2));e.dmg=Math.max(e.dmg,Math.round(Math.sqrt(st.dmg/8)*(4+3*L)));e.xp=Math.max(e.xp,Math.round(st.xp*(1+0.08*L)));if(P.lvl>rr[1]+5)e.xp=Math.ceil(e.xp/2);}r11Adj(e,rr);}
   if(e.elite){const b=e.type==='b';e.max=Math.round(e.max*(b?1+0.25*e.rank:4+e.rank));e.dmg=Math.round(e.dmg*(b?1:1.5));e.xp=Math.round(e.xp*(b?2:5));if(!b)e.sc=1.5;}
@@ -2672,6 +2672,7 @@ function wander(e,dt,hw,sp){e.wt-=dt;if(e.wt<=0){e.wt=1.5+R()*2;const a=R()*6.28
   moveEnt(e,e.wx*sp*dt,e.wy*sp*dt,hw);if(Math.abs(e.wx)>0.1)e.face=Math.sign(e.wx);}
 function poof(e){for(let i=0;i<10;i++)parts.push({x:e.x,y:e.y-EYCe(e),vx:ri(-30,30),vy:ri(-40,0),life:0.5,col:ECOL[e.type][2]});}
 function updateEnemies(dt){
+  pack36();
   for(const e of enemies){
     e.t+=dt;e.hit-=dt;e.cd-=dt;if(e.v29!==undefined){move29(e,dt);continue}
     if(e.cond&&!condOk(e.cond)){if(!e.dead){e.dead=true;e.resp=1+R()*4;poof(e);}continue;}
@@ -2712,13 +2713,13 @@ function updateEnemies(dt){
       if(e.wind>0){e.wind-=dt;if(e.wind<=0){e.dash=0.55;e.dvx=dx/d*150;e.dvy=dy/d*150;e.face=Math.sign(dx)||e.face;}}
       else if(e.dash>0){e.dash-=dt;const ox=e.x,oy=e.y;moveEnt(e,e.dvx*dt,e.dvy*dt,hw);if(Math.abs(e.x-ox)+Math.abs(e.y-oy)<0.3)e.dash=0;if(R()<0.5)parts.push({x:e.x,y:e.y,vx:ri(-20,20),vy:ri(-20,-5),life:0.35,col:'#9a8a6a'});}
       else{const aggro=d<96&&Math.hypot(P.x-e.sx,P.y-e.sy)<190;
-        if(aggro){if(e.cd<=0&&d<90&&d>18&&sight22(e,P.x,P.y,hw)){e.wind=0.6;e.cd=2.6+R();sfx('charge');}else chase22(e,dt,hw);e.face=Math.sign(dx)||e.face;}
-        else wander(e,dt,hw,14);}
+        if(aggro){if(e.cd<=0&&d<90&&!(plans36.get(e)?.evade>0)&&d>18&&sight22(e,P.x,P.y,hw)){e.wind=0.6;e.cd=2.6+R();sfx('charge');}else hunt36(e,dt,hw);e.face=Math.sign(dx)||e.face;}
+        else patrol36(e,dt,hw);}
       if(d<(e.dash>0?14:11)*(e.sc||1))hurtPlayer(e.dash>0?e.dmg+4:e.dmg,dx,dy);continue;
     }
     // gosmas (verde, roxa, da chuva)
     const aggro=d<84&&Math.hypot(P.x-e.sx,P.y-e.sy)<170;
-    if(aggro)chase22(e,dt,hw);else wander(e,dt,hw,14);
+    if(aggro)hunt36(e,dt,hw);else patrol36(e,dt,hw);
     if(d<11*(e.sc||1))hurtPlayer(e.dmg,dx,dy);
   }
 }
@@ -2819,7 +2820,7 @@ function render(){
   for(const o of list){
     if(o.sp){const dx=bend27(o);if(dx){ctx.save();ctx.translate(0,o.sy);ctx.transform(1,0,-dx/o.sp.height,1,0,0);ctx.translate(0,-o.sy);draw25(o);ctx.restore()}else draw25(o);continue;}
     if(o.npc){const n=o.npc;const idle=Math.floor(time*1.5+n.x)%8===0;shadow(n.x,n.y,5);drawCS(ctx,charSprite(n.k,n.dir,idle?1:0),Math.round(n.x),Math.round(n.y)-(idle&&!quiet22.matches&&!ui16.low?1:0));continue;}
-    if(o.en){enemy35(o.en);continue;}
+    if(o.en){dodgeArt36(o.en);enemy35(o.en);continue;}
     if(o.pl)drawPlayer();else if(o.r10)o.r10();
   }
   r10Fx();elFx();glow28();
@@ -3677,7 +3678,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=35,GAME_VER_TX='Versão 35';
+const GAME_VER=36,GAME_VER_TX='Versão 36';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -8418,7 +8419,7 @@ function step29(){
  if(near(exit29(a))){travel29(null);return}
  a.marks.forEach(([x,y],i)=>{if(!(s.lit&(1<<i))&&near(point29(a,x,y))){s.lit|=1<<i;sfx('pick');toast('Lanterna '+count29(s.lit)+' de 3',false,a.c);seal29(a)}})
 }
-function move29(e,dt){
+function move29(e,dt){if(e.kt>0)e.kt-=dt;
  if(e.dead)return;
  const i=e.v29,b=e.chief29,dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;
  if(e.cast29){
@@ -8426,16 +8427,18 @@ function move29(e,dt){
  for(const [x,y] of z.hits)if(Math.hypot(P.x-x,P.y-y)<z.r){hurtPlayer(e.dmg,dx,dy);break}
  e.cast29=null;e.cd=e.hp<e.max/2?1.15:1.85;return
  }
- if(d>(b?185:112))return;
- if(e.cd<=0&&(b||i%2&&d<82)){
- if(b){
- const hits=[[P.x,P.y]],r=[23,19,21,19,25,21,24][i],n=[0,2,2,3,4,5,6][i];
- for(let k=0;k<n;k++){const ang=6.283*k/n+(i===2?Math.PI/2:i===3?e.t:0);hits.push([P.x+Math.cos(ang)*r*2.35,P.y+Math.sin(ang)*r*2.35])}
- e.cast29={hits,r,life:1.05};return
+ if(d>(b?185:112)){if(!b)patrol36(e,dt,5);return}
+ if(!b){
+ const p=plan36(e);p.goal=null;p.wait=0;remember36(e,p,5);
+ if(dodge36(e,p,5,dt))return
  }
+ if(e.cd<=0&&(b||i%2&&d<82&&sight22(e,P.x,P.y,3))){
+ if(b){spell36(e);return}
  eshots.push({x:e.x,y:e.y-8,vx:dx/d*69,vy:dy/d*69,life:1.55,dmg:e.dmg});e.cd=2.4
  }
- if(d>(b?29:i%2?48:10))chase22(e,dt,5);
+ if(b){if(d>29)chase22(e,dt,5)}
+ else if(i%2&&d<33&&d>12&&sight22(e,e.x-dx/d*7,e.y-dy/d*7,5))moveEnt(e,-dx/d*dt*16,-dy/d*dt*16,5);
+ else if(d>(i%2?48:10)||!sight22(e,P.x,P.y,5))hunt36(e,dt,5,true);
  if(d<(b?18:11))hurtPlayer(e.dmg,dx,dy)
 }
 function panel29(){
@@ -8457,7 +8460,8 @@ MNF.v32=()=>mnP('Das ruínas às ilhas')+mnP('Veja o mosaico do Bosque Antigo, a
 MNF.v33=()=>mnP('Mochila e atalhos')+mnP('Filtre os itens pelo espaço que ocupam e use Mais poder para ver os que aumentam o poder e atendem aos requisitos. A venda múltipla mostra todos os itens. Os controles e gráficos ficam em Opções. O backup fica em Conta.');
 MNF.v34=()=>mnP('Abertura e criação de herói')+mnP('Escolha a classe, gire o personagem e experimente o traje lendário. A prévia não concede itens. Personalizar visual usa o desenho clássico. Em Opções, use Mudar herói para editar o personagem.');
 MNF.v35=()=>mnP('Armas e combate')+mnP('Cada classe tem quatro armas com movimentos próprios. Os efeitos de impacto usam o elemento da arma equipada. A barra do chefe mostra a vida restante e avisa quando sair dos círculos das Sete Vigílias.');
-MNT.splice(1,0,['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v36=()=>mnP('Patrulhas e esquivas')+mnP('Gosmas e javalis patrulham e podem se aproximar pelos lados. Guardiões e alguns inimigos fortes desviam de tiros isolados. Espere o passo lateral antes de atirar de novo.')+mnP('Nas Sete Vigílias, acompanhe o aviso do chefe. Com a seta guia ligada, a marca verde indica um ponto fora dos círculos. A indicação vale para o ataque atual.');
+MNT.splice(1,0,['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -8506,7 +8510,7 @@ function land29(a){
  ctx.restore()
  }
  for(const e of enemies)if(e.v29===a.i&&!e.dead&&e.cast29){
- const z=e.cast29;for(const [x,y] of z.hits){ctx.fillStyle='#f52b5055';ctx.strokeStyle='#ffcc91';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,z.r,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#fff1d6';ctx.beginPath();ctx.arc(x,y,z.r*clamp(z.life/1.05,0,1),0,7);ctx.stroke()}
+ const z=e.cast29;for(const [x,y] of z.hits){ctx.fillStyle='#f52b5055';ctx.strokeStyle='#ffcc91';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,z.r,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#fff1d6';ctx.beginPath();ctx.arc(x,y,z.r*clamp(z.life/1.05,0,1),0,7);ctx.stroke()}exit36(z)
  }
  ctx.restore()
 }
@@ -9203,7 +9207,7 @@ function boss35(vw,vh){
  if(focus35!==best){$("hud").classList.toggle("duel35",!!best);$("quest").classList.remove("expanded35");$("button35").textContent="Missão";$("button35").setAttribute("aria-expanded","false")} focus35=best;
  if(!best){if(!bar35.hidden)bar35.hidden=true;stamp35='';return}
  const f=bossFrac(best);if(!Number.isFinite(f)){bar35.hidden=true;focus35=null;stamp35='';return}
- const pct=Math.ceil(f*100),warn=best.cast29?'Saia dos círculos':best.wind>0?'Preparando ataque':best.ai18?.enr?'Furioso':'';
+ const pct=Math.ceil(f*100),warn=best.cast29?(best.cast29.name+' · Saia dos círculos'):best.wind>0?'Preparando ataque':best.ai18?.enr?'Furioso':'';
  const name=best.ename||'Gosmão',sig=[name,pct,warn,Math.round(f*1000)].join('|');
  if(stamp35===sig)return;
  stamp35=sig;bar35.hidden=false;
@@ -9216,6 +9220,151 @@ $('button35').onclick=()=>{
  $('button35').textContent=on?'Fechar':'Missão';$('button35').setAttribute('aria-expanded',String(on))
 };
 
+// A memória de cada criatura dura até o próximo renascimento.
+const plans36=new WeakMap(),seenShots36=new WeakSet();
+const dirs36=[[1,0],[0,1],[-1,0],[0,-1],[.7071,.7071],[-.7071,.7071],[-.7071,-.7071],[.7071,-.7071]];
+function plan36(e){
+ let p=plans36.get(e);
+ if(!p){p={leg:((e.sx+e.sy*3)>>4)&3,wait:0,side:0,until:0,evade:0,lock:0,crumbs:[]};plans36.set(e,p)}
+ return p
+}
+function go36(e,x,y,step,hw){
+ const dx=x-e.x,dy=y-e.y,k=Math.min(1,step/(Math.hypot(dx,dy)||1));
+ moveEnt(e,dx*k,dy*k,hw);
+ if(Math.abs(dx)>1)e.face=Math.sign(dx)
+}
+function remember36(e,p,hw){
+ const q=p.crumbs,last=q[q.length-1]||{x:e.sx,y:e.sy};
+ if(Math.hypot(e.x-last.x,e.y-last.y)<9)return;
+ if(sight22(e,e.sx,e.sy,hw))q.length=0;
+ else if(q.length<36)q.push({x:e.x,y:e.y});
+}
+function patrol36(e,dt,hw){
+ if(Math.abs(P.x-e.x)>330||Math.abs(P.y-e.y)>330)return;
+ const p=plan36(e);
+ if(p.wait>0){p.wait-=dt;return}
+ const q=p.crumbs;
+ if(q.length||Math.hypot(e.x-e.sx,e.y-e.sy)>34){
+ const v=q[q.length-1]||{x:e.sx,y:e.sy};
+ if(Math.hypot(e.x-v.x,e.y-v.y)<2){q.pop();return}
+ go36(e,v.x,v.y,dt*22,hw);p.goal=null;return
+ }
+ if(!p.goal){
+ for(let n=0;n<4;n++){
+ const [dx,dy]=dirs36[p.leg++%4],len=e.v29!==undefined?19:26;
+ const x=e.sx+dx*len,y=e.sy+dy*len;
+ if(sight22(e,x,y,hw)&&sight22({x:e.sx,y:e.sy},x,y,hw)){p.goal={x,y};break}
+ }
+ if(!p.goal){p.goal={x:e.sx,y:e.sy};p.wait=.6}
+ }
+ const g=p.goal;
+ if(Math.hypot(e.x-g.x,e.y-g.y)<1){p.wait=.75;p.goal=null;return}
+ go36(e,g.x,g.y,dt*14,hw)
+}
+// Um líder persegue diretamente. Até dois aliados próximos buscam os lados.
+let packAt36=-1,packHero36=null;
+function pack36(){
+ if(P===packHero36&&time<packAt36)return;
+ packHero36=P;packAt36=time+.32;
+ const near=[];
+ for(const e of enemies){
+ if(e.dead||e.pv||e.chief29||e.wb||e.sb||e.lb||e.dgb||e.thb)continue;
+ const d=Math.hypot(e.x-P.x,e.y-P.y);
+ if(d>112||!['g','p','c','j'].includes(bhv(e.type)))continue;
+ const p=plan36(e);p.side=0;
+ if(d<(e.v29!==undefined?112:bhv(e.type)==='j'?96:84))near.push({e,d,p})
+ }
+ near.sort((a,b)=>a.d-b.d);
+ for(const lead of near){
+ if(lead.used)continue;
+ lead.used=true;let count=0;
+ for(const a of near){
+ if(count>=2)break;
+ if(a.used||a.e.v29!==lead.e.v29||Math.hypot(a.e.x-lead.e.x,a.e.y-lead.e.y)>52||!sight22(a.e,lead.e.x,lead.e.y,4))continue;
+ a.used=true;a.p.side=++count===1?1:-1;a.p.until=time+.42;
+ }
+ }
+}
+function dodge36(e,p,hw,dt){
+ if(p.evade>0){
+ const step=Math.min(dt,p.evade);p.evade-=step;
+ moveEnt(e,p.vx*step,p.vy*step,hw);
+ return true
+ }
+ if(p.lock>time||e.wind>0||e.dash>0||e.kt>0||e.hit>0||(!e.elite&&e.v29===undefined&&e.type!=='o'))return false;
+ for(const s of shots){
+ if(s.life<=0||s.aoe||s.k==='fire'||seenShots36.has(s))continue;
+ const v=Math.hypot(s.vx,s.vy);if(!v)continue;
+ const u=s.vx/v,w=s.vy/v,x=e.x-s.x,y=e.y-EYCe(e)-s.y,tau=(u*x+w*y)/v;
+ if(tau<.15||tau>Math.min(.29,s.life)||Math.abs(u*y-w*x)>HRe(e))continue;
+ const lead=u*y-w*x>=0?1:-1;
+ for(const sign of [lead,-lead]){
+ const dx=-w*sign,dy=u*sign;
+ if(!sight22(e,e.x+dx*18,e.y+dy*18,hw))continue;
+ p.evade=.18;p.vx=dx*100;p.vy=dy*100;p.lock=time+4.5;seenShots36.add(s);
+ return dodge36(e,p,hw,dt)
+ }
+ }
+ return false
+}
+function hunt36(e,dt,hw,checked=false){
+ const p=plan36(e);p.goal=null;p.wait=0;
+ const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;
+ if(!checked)remember36(e,p,hw);
+ if(!checked&&dodge36(e,p,hw,dt))return;
+ if(p.side&&time<p.until&&d>24&&d<85){
+ const x=P.x-dy/d*p.side*19,y=P.y+dx/d*p.side*19;
+ if(sight22(e,x,y,hw)){go36(e,x,y,e.spd*dt,hw);return}
+ }
+ chase22(e,dt,hw)
+}
+const tactics36=['Raízes','Miragem','Avalanche','Maré','Cerco','Asas de fogo','Eclipse'];
+function spell36(e){
+ const i=e.v29,phase=e.hp<e.max*.5,seq=e.cycle36||0;
+ e.cycle36=seq+1;
+ const x=P.x,y=P.y,base=Math.atan2(y-e.y,x-e.x),turn=seq%2?1:-1;
+ let r=[21,17,20,17,21,18,19][i];
+ const hits=[[x,y]];
+ const add=(a,d)=>{const u=x+Math.cos(a)*d,v=y+Math.sin(a)*d;if(!boxHit(u,v,2,2))hits.push([u,v])};
+ switch(i){
+ case 0:if(phase)add(base,46);break;
+ case 1:for(let s of [-1,1])add(base+Math.PI/2*s+turn*(phase?.55:0),39);break;
+ case 2:for(let j of [-2,-1,1,2])add(seq%2?Math.PI/2:0,j*(phase?38:44));break;
+ case 3:for(let j=-1;j<=1;j++)add(base+turn*1.25+j*.84+seq*.56,39);break;
+ case 4:for(let j=0;j<4;j++)add(j*Math.PI/2+(phase||seq%2?Math.PI/4:0),48);break;
+ case 5:for(let s of [-1,1])for(let j=1;j<=2;j++)add(base+s*(phase?.75:1.13),j*36);break;
+ case 6:for(let j=1;j<7;j++)add(base+seq*.89+j*Math.PI*2/7,phase?38:42);break
+ }
+ // Reserva uma saída retilínea que o herói pode percorrer dentro do aviso.
+ let escape=null;
+ for(let size=r;size>=9&&!escape;size-=3){
+ let best=-Infinity;
+ for(const [u,v] of dirs36){
+ const len=size+10,X=x+u*len,Y=y+v*len;
+ let free=true;
+ for(let j=1;j<=len;j++){if(boxHit(x+u*j,y+v*j,5,5)||boxHit(x+u*j,y+v*j+1,5,5)||npcHit(x+u*j,y+v*j)){free=false;break}}
+ if(!free||Math.hypot(X-e.x,Y-e.y)<20)continue;
+ const clear=hits.filter(([a,b])=>Math.hypot(X-a,Y-b)>size+5);
+ const score=clear.length*100+Math.min(75,Math.hypot(X-e.x,Y-e.y));
+ if(score>best){best=score;escape={x:X,y:Y,hits:clear};r=size}
+ }
+ }
+ if(!escape){e.cd=.6;return}
+ e.cast29={hits:escape.hits,r,life:1.05,exitX:escape.x,exitY:escape.y,name:tactics36[i]}
+}
+function exit36(z){
+ if(!P.guide||!z.name)return;
+ const x=Math.round(z.exitX),y=Math.round(z.exitY);
+ ctx.save();ctx.translate(x,y);ctx.fillStyle='#102d37';ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();
+ ctx.lineWidth=1.5;ctx.strokeStyle='#76ffcc';ctx.stroke();ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(-1,2);ctx.lineTo(3,-3);ctx.stroke();ctx.restore()
+}
+function dodgeArt36(e){
+ const p=plans36.get(e);if(!p||p.evade<=0||ui16.low||quiet22.matches)return;
+ ctx.save();ctx.translate(e.x,e.y-9);ctx.rotate(Math.atan2(p.vy,p.vx));
+ for(let j=0;j<3;j++){ctx.fillStyle=j===1?'#fff1ba':'#95dfe8';ctx.fillRect(-13-j*2,(j-1)*4,7,1)}
+ ctx.restore()
+}
+
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -9227,7 +9376,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='44663711';
+  var PAGE_VER='e022196d';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
