@@ -196,7 +196,11 @@ input:focus{outline:none;border-color:var(--brass);}
 .row2{display:flex;gap:6px;}
 .row2 .btn{flex:1;}
 .zoomRow{display:flex;justify-content:space-between;align-items:center;font-size:14px;}
-.zoomRow div{display:flex;gap:6px;}
+.zoomRow div{display:flex;gap:6px;align-items:center}
+.zoomRow{gap:4px;flex-wrap:wrap}
+#zoom48{color:#7ef2cc;font-weight:800;font-variant-numeric:tabular-nums}
+.zoomRow button:disabled{opacity:.43}
+@media(max-width:370px){#zoom48{display:block}.zoomRow div{gap:4px}.zoomRow #reset48{padding:7px 8px}}
 /* mochila */
 .card.bagCard{width:min(100%,440px);gap:10px;padding:14px 14px 12px;}
 .bagHead{display:flex;justify-content:space-between;align-items:center;}
@@ -666,7 +670,7 @@ body{font-weight:700;letter-spacing:.01em;}
         <div><span>Vida e mana</span><span>voltam sozinhas, mais rápido longe da luta e na vila</span></div>
         <div><span>Dia, noite e chuva</span><span>cada turno traz monstros diferentes</span></div>
       </div>
-      <div class="zoomRow"><span>Câmera</span><div><button class="ibtn" id="bZoomOut" aria-label="Afastar câmera" title="Afastar"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="3" fill="#f1e8d4"/></svg></button><button class="ibtn" id="bZoomIn" aria-label="Aproximar câmera" title="Aproximar"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="3" fill="#f1e8d4"/><rect x="8.5" y="4.5" width="3" height="12" fill="#f1e8d4"/></svg></button></div></div>
+      <div class="zoomRow"><span>Câmera <output id="zoom48" aria-live="polite"></output></span><div><button class="small" type="button" id="reset48">Padrão</button><button class="ibtn" id="bZoomOut" aria-label="Afastar câmera" title="Afastar"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="3" fill="#f1e8d4"/></svg></button><button class="ibtn" id="bZoomIn" aria-label="Aproximar câmera" title="Aproximar"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="3" fill="#f1e8d4"/><rect x="8.5" y="4.5" width="3" height="12" fill="#f1e8d4"/></svg></button></div></div>
       <p>O jogo salva sozinho neste aparelho a cada poucos segundos. Com a conta online, ele também guarda o herói na sua conta.</p>
       <p class="verTx" id="verTx"></p>
       <button class="btn ghost" id="bMUpd" hidden>Procurar atualização</button>
@@ -1783,7 +1787,35 @@ function rainSound(on){if(!AC)return;
 const cvs=$('cv'),ctx=cvs.getContext('2d');
 let DPR=1,VW=0,VH=0,scale=3,camX=0,camY=0,shake=0;
 function resize(){DPR=Math.min(window.devicePixelRatio||1,3);VW=window.innerWidth;VH=window.innerHeight;cvs.width=Math.round(VW*DPR);cvs.height=Math.round(VH*DPR);computeScale();}
-function computeScale(){const base=clamp(Math.round(Math.min(VW,VH*0.75)/150),2,6);scale=clamp(base+(P?P.zoomAdj:0),2,8);}
+// A régua altera a projeção do mapa. A física continua em coordenadas do mundo.
+function zoomBase48(){return clamp(Math.round(Math.min(VW,VH*.75)/150),2,6)}
+function camera48(base,step){
+ return step===0?base*2/3:step<0?Math.max(1.25,base*(step===-1?.5:.375)):Math.min(8,base+step-1)
+}
+function computeScale(){
+ const base=zoomBase48();
+ const step=P?.camera48;
+ const manual=step==null&&Number.isFinite(P?.zoomAdj)&&P.zoomAdj!==0;
+ scale=manual?clamp(base+P.zoomAdj,2,8):camera48(base,Number.isInteger(step)?clamp(step,-2,5):0);
+ $('bZoomIn').disabled=scale>=camera48(base,5);
+ $('bZoomOut').disabled=scale<=camera48(base,-2);
+ $('zoom48').textContent=Math.round(100*scale/(base*2/3))+'%';
+}
+function setZoom48(dir){
+ if(!P)return;
+ const base=zoomBase48();
+ let step=0;
+ if(dir){
+ step=dir>0?-2:5;
+ while(step>=-2&&step<=5&&(camera48(base,step)-scale)*dir<=.0001)step+=dir;
+ if(step< -2||step>5)return
+ }
+ P.camera48=step;P.zoomAdj=0;computeScale();save()
+}
+function within48(obj,box){
+ return obj.x>=box[0]*T&&obj.x<box[2]*T&&obj.y>=box[1]*T&&obj.y<box[3]*T
+}
+
 window.addEventListener('resize',resize);
 
 /* ---------- entrada ---------- */
@@ -1875,8 +1907,9 @@ function hud(){outside42();focus41();
 $('qToggle').onclick=()=>{if(approach41){manual41=!manual41;hudCache=''}else P.questOpen=!P.questOpen;hud();};
 $('qNext').onclick=()=>{P.track=md(P.track+1,quests().length);hudCache='';hud();};
 $('qGuide').onclick=()=>{P.guide=!P.guide;hud();};
-$('bZoomIn').onclick=()=>{P.zoomAdj=clamp(P.zoomAdj+1,-3,4);computeScale();};
-$('bZoomOut').onclick=()=>{P.zoomAdj=clamp(P.zoomAdj-1,-3,4);computeScale();};
+$('reset48').onclick=()=>setZoom48(0);
+$('bZoomIn').onclick=()=>setZoom48(1);
+$('bZoomOut').onclick=()=>setZoom48(-1);
 $('bMusic').onclick=()=>{setMusic(!musicOn);if(!musicOn)rainSound(false);};
 $('bMenu').onclick=()=>toggleMenu();
 $('bBag').onclick=()=>{if(!$('bag').hidden){closeBag();return;}if(!$('menu').hidden||!$('shop').hidden||dlg.open)return;openBag();};
@@ -2974,10 +3007,27 @@ function render(){
       cy-=weight*Math.max(0,cy-Math.max(BY0,P.y-vh*.77,h.y*T-16));
     }
   }
+  // Deixa a faixa sob os controles para a margem do mapa, não para o herói.
+  const tall48=VH>VW&&VW<=850;
+  const safeTop48=tall48?Math.min(306,VH*.51):Math.min(155,VH*.41);
+  const floor48=P.y-(VH-Math.min(tall48?178:98,VH*.31))/scale;
+  cy=clamp(cy,floor48,P.y-safeTop48/scale);
+  cx=clamp(cx,P.x-vw*.79,P.x-vw*.21);
+  if(rh&&P.y<110*T){
+    const head=tall48?173:VH<540?69:95;
+    for(const e of enemies){
+      if(!e.sb||e.dead||e.hp<=0||!within48(e,bx)||Math.hypot(P.x-e.x,P.y-e.y)>190)continue;
+      const height=['tor','est'].includes(e.sb)?72:65;
+      const desired=e.y-height-head/scale;
+      const blend=clamp((190-Math.hypot(P.x-e.x,P.y-e.y))/45,0,1);
+      cy+=Math.min(0,Math.max(floor48,desired)-cy)*blend
+    }
+  }
+
   if(shake>0){cx+=(R()-0.5)*4*shake*5;cy+=(R()-0.5)*4*shake*5;}
   camX=Math.round(cx*s)/s;camY=Math.round(cy*s)/s;
   ctx.setTransform(s,0,0,s,-camX*s,-camY*s);
-  boss35(vw,vh);const world29=here29();if(world29)land29(world29);else ctx.drawImage(G,0,0);if(!world29&&glades22&&V19.on&&!ui16.low)ctx.drawImage(glades22,0,0,W*T,110*T);if(V19.on&&camX<448&&camY<400)ctx.drawImage(plaza25,0,0);
+  boss35(vw,vh,bx);const world29=here29();if(world29)land29(world29);else ctx.drawImage(G,0,0);if(!world29&&glades22&&V19.on&&!ui16.low)ctx.drawImage(glades22,0,0,W*T,110*T);if(V19.on&&camX<448&&camY<400)ctx.drawImage(plaza25,0,0);
   if(!rh&&V19.on){coast32(vw,vh);river37(vw,vh)}else posts32.length=0;
   const nearby25=sector25(camX,camY,vw,vh);
   if(!V19.on||rh)for(const i of nearby25.water){const [x,y]=waterTiles[i];if(x*T<camX-16||x*T>camX+vw||y*T<camY-16||y*T>camY+vh)continue;if(V19.on&&!ui16.low&&!quiet22.matches)stream27(i,x,y);const ph=(time*0.8+i*0.37)%3;if(ph<0.5){ctx.fillStyle='rgba(220,240,255,'+(0.5-ph)+')';ctx.fillRect(x*T+((i*7)%12)+2,y*T+((i*5)%10)+3,3,1);}}
@@ -3054,15 +3104,15 @@ function render(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   const sx=wx=>(wx-camX)*scale,sy=wy=>(wy-camY)*scale;
   ctx.textAlign='center';ctx.textBaseline='bottom';
-  for(const n of npcs){const X=sx(n.x),Y=sy(n.y-hh21(n.k));if(X<-80||X>VW+80||Y<-40||Y>VH+40)continue;if(Math.abs(n.x-P.x)<26&&n.y>P.y&&n.y-P.y<46)continue;plate(n.name.split(',')[0],X,Y,'#f1e8d4');
+  for(const n of npcs){if(!within48(n,bx))continue;const X=sx(n.x),Y=sy(n.y-hh21(n.k));if(X<-80||X>VW+80||Y<-40||Y>VH+40)continue;if(Math.abs(n.x-P.x)<26&&n.y>P.y&&n.y-P.y<46)continue;plate(n.name.split(',')[0],X,Y,'#f1e8d4');
     const mk=npcMarker(n);if(mk){const by=Y-24-Math.abs(Math.sin(time*4))*5;ctx.font='900 20px "Nunito",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1424';ctx.strokeText(mk,X,by);ctx.fillStyle=mk==='?'?'#7cf07a':'#f5c542';ctx.fillText(mk,X,by);}}
   if(!dlg.open&&!houses.some(h=>V19.on&&Math.abs(P.x-(h.x+h.w/2)*T)<=21&&Math.abs(P.y-(h.y+h.h)*T)<=34)&&!npcs.some(n=>Math.abs(n.x-P.x)<25&&P.y>=n.y&&P.y-n.y<49)){const hy=P.y-hh21('hero')-heroOff;plate((isGM?'[GM] ':'')+(myTag()?'['+myTag()+'] ':'')+P.name,sx(P.x),sy(hy),myNameCol());r10Plates(sx,sy,hy);}
-  for(const e of enemies){if(e===focus35||e.dead||e.hp>=e.max)continue;const X=sx(e.x),Y=sy(e.y-(e.chief29?58:e.v29!==undefined?30:EH[e.type]));if(X<-60||X>VW+60)continue;const w=e.chief29||e.type==='b'||e.sb?70:e.elite?50:30;ctx.fillStyle='#0b0d14';ctx.fillRect(X-w/2-1,Y-6,w+2,6);ctx.fillStyle='#d8483e';ctx.fillRect(X-w/2,Y-5,w*e.hp/e.max,4);}
+  for(const e of enemies){if(e===focus35||e.dead||e.hp>=e.max||!within48(e,bx))continue;const X=sx(e.x),Y=sy(e.y-(e.chief29?58:e.v29!==undefined?30:EH[e.type]));if(X<-60||X>VW+60)continue;const w=e.chief29||e.type==='b'||e.sb?70:e.elite?50:30;ctx.fillStyle='#0b0d14';ctx.fillRect(X-w/2-1,Y-6,w+2,6);ctx.fillStyle='#d8483e';ctx.fillRect(X-w/2,Y-5,w*e.hp/e.max,4);}
   if(world29)for(const e of enemies)if(e!==focus35&&e.chief29&&!e.dead&&Math.abs(e.x-P.x)<230)plate(e.ename,sx(e.x),sy(e.y-61),world29.c);
-  for(const e of enemies)if(e!==focus35&&!e.dead&&(e.type==='b'||e.elite||e.sb||e.wb||e.dgb||e.trait))plate(e.ename||'Gosmão',sx(e.x),sy(e.y-(e.type==='b'||e.type==='n'||e.type==='v'?(e.wind>0?36:32):EH[e.type]*(e.sc||1)+6)),e.sb?(e.echo?'#c8b8ff':'#ff9a7a'):e.wb||e.dgb?'#ff7a5a':e.trait?'#e0a0ff':e.elite?'#ffcf5a':'#ffb070');
+  for(const e of enemies)if(e!==focus35&&!e.dead&&within48(e,bx)&&(e.type==='b'||e.elite||e.sb||e.wb||e.dgb||e.trait))plate(e.ename||'Gosmão',sx(e.x),sy(e.y-(e.type==='b'||e.type==='n'||e.type==='v'?(e.wind>0?36:32):EH[e.type]*(e.sc||1)+6)),e.sb?(e.echo?'#c8b8ff':'#ff9a7a'):e.wb||e.dgb?'#ff7a5a':e.trait?'#e0a0ff':e.elite?'#ffcf5a':'#ffb070');
   for(const f of floaters){ctx.globalAlpha=clamp(f.life*2,0,1);ctx.font='900 '+(f.t.length>4?14:17)+'px "Nunito",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1424';ctx.strokeText(f.t,sx(f.x),sy(f.y));ctx.fillStyle=f.col;ctx.fillText(f.t,sx(f.x),sy(f.y));}ctx.globalAlpha=1;
   // seta guia
-  if(P.guide&&!dlg.open){const tg=questTarget();if(tg){const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy);if(d>40){const a=Math.atan2(dy,dx);const ar=22+(Math.sin(a)<0?-Math.sin(a)*20:0);const X=sx(P.x)+Math.cos(a)*ar*scale*0.9,Y=sy(P.y-8)+Math.sin(a)*ar*scale*0.9;
+  if(P.guide&&!dlg.open){const tg=questTarget();if(tg){const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy);if(d>40){const a=Math.atan2(dy,dx);const ar=22+(Math.sin(a)<0?-Math.sin(a)*20:0);const gap48=ar*Math.max(1.65,scale)*0.9,X=sx(P.x)+Math.cos(a)*gap48,Y=sy(P.y-8)+Math.sin(a)*gap48;
     ctx.save();ctx.translate(X,Y);ctx.rotate(a);ctx.globalAlpha=0.75+Math.sin(time*5)*0.2;ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-7,-8);ctx.lineTo(-3,0);ctx.lineTo(-7,8);ctx.closePath();ctx.fillStyle='#f5c542';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#2a1d06';ctx.stroke();ctx.restore();}}}
   if(dead>0){ctx.fillStyle=`rgba(40,0,0,${clamp((2.2-dead)*0.4,0,0.55)})`;ctx.fillRect(0,0,VW,VH);}
 }
@@ -3545,7 +3595,7 @@ function jobQuests(L){if(!P.jobs)return;for(const k of JOBNPC){const j=P.jobs[k]
     find:()=>{const zz=e=>e.type===j.t&&!e.sb&&!e.elite&&zoneOf(Math.floor(e.sx/T),Math.floor(e.sy/T))===j.z;return nearest(enemies.filter(e=>zz(e)&&!e.dead))||nearest(enemies.filter(zz).map(e=>({x:e.sx,y:e.sy})));}});}}
 function jobMarker(n){if(!JOBT[n.k]||!P.jobs)return null;const j=P.jobs[n.k];if(j)return j.st===2?'?':null;return jobNext(n.k)?'!':null;}
 /* ---- mira do segundo especial: o monstro mais próximo na tela ---- */
-function ultTarget(){const sc=scale*DPR,vw=cvs.width/sc,vh=cvs.height/sc,m=10;let b=null,bd=170;for(const e of enemies){if(e.dead)continue;if(e.x<camX+m||e.x>camX+vw-m||e.y-EYCe(e)<camY+m||e.y>camY+vh-m)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e;}}return b;}
+function ultTarget(){const sc=scale*DPR,vw=cvs.width/sc,vh=cvs.height/sc,m=10;const bounds=REALMS[realmHere()]?.box||OVERBOX;let b=null,bd=170;for(const e of enemies){if(e.dead||!within48(e,bounds))continue;if(e.x<camX+m||e.x>camX+vw-m||e.y-EYCe(e)<camY+m||e.y>camY+vh-m)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e;}}return b;}
 /* ---- itens de nível alto na barraca do Zeca ---- */
 function stockPrice(it){return it.r>=4?{cur:'j',v:it.r>=5?15+Math.floor(it.l/6):6+Math.floor(it.l/10)}:{cur:'g',v:Math.round(sellPrice(it)*5*(P.disc?0.8:1))};}
 function stockGen(){const rs=[2,3,3,4,4,5];P.stock=rs.map((r,i)=>makeItem(SLOTS[i%4],P.lvl+ri(2,6),r,undefined,i<4?P.cls:CLK[ri(0,2)]));P.stockL=P.lvl;}
@@ -3876,7 +3926,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=47,GAME_VER_TX='Versão 47';
+const GAME_VER=48,GAME_VER_TX='Versão 48';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -8904,7 +8954,8 @@ MNF.v44=()=>mnP('Magias e ataques')+mnP('No nível 8, escolha no grimório uma n
 MNF.v45=()=>mnP('Os quatro portais')+mnP('O Guardião de Cristal e a Rainha Espinho marcam o chão. Saia dos círculos antes que o anel se feche. Com a seta guia, procure a marca verde.')+mnP('Na Torre e no Santuário, desvie do leque e procure a abertura no anel. O aviso aparece junto à barra do chefe.');
 MNF.v46=()=>mnP('Combos e defesas')+mnP('Acerte três ataques básicos com até 1,5 s entre acertos. O terceiro causa 25% a mais. Golpes em vários alvos contam uma vez. O contador fica no botão de ataque.')+mnP('Monstros de pedra, caranguejos de pedra e golems de musgo e lava podem erguer um escudo por 1,2 s. O próximo ataque básico perde 35% do dano. Magias ignoram a defesa e o terceiro acerto quebra o escudo. Uma nova defesa leva 5 s.')+mnP('Guarda de âmbar, Flecha de raízes e Pulso da lanterna evoluem nos níveis 12 e 20. Veja o grau atual em Magias.');
 MNF.v47=()=>mnP('Caça em grupo')+mnP('Nas áreas comuns, inimigos próximos alternam disparos e investidas. As setas mostram a direção da corrida e os pontos indicam a trajetória do tiro. Mova-se de lado assim que o aviso surgir.')+mnP('Lobos procuram o último lugar onde viram você por até 1,6 segundo. Lobos e aranhas feridos tentam recuar uma vez. Javalis precisam se recompor depois da investida.');
-MNT.splice(1,0,['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v48=()=>mnP('Mais espaço para explorar')+mnP('A câmera do mapa agora mostra mais terreno. Em Opções, use Padrão para voltar a 100%. Toque em + uma vez a partir do padrão para recuperar a distância da V47. Os ajustes manuais anteriores são preservados.')+mnP('As salas continuam enquadradas por inteiro. O zoom do mapa não muda a distância de ataque nem o tamanho dos botões.');
+MNT.splice(1,0,['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -9712,12 +9763,12 @@ function enemy35(e){if(e.x<camX-96||e.y<camY-48||e.x>camX+cvs.width/(scale*DPR)+
 }
 let focus35=null,stamp35='';
 const bar35=$('boss35');
-function boss35(vw,vh){
+function boss35(vw,vh,bx){
  let best=null,d0=Infinity;
  if(dead<=0&&!dlg.open&&$('start').hidden&&$('create').hidden)for(const e of enemies){
  if(e.dead||e.add18||e.pv||!(e.chief29||e.sb||e.dgb||e.wb||e.thb||e.lb||e.type==='b'&&!e.elite)||e.hp<=0)continue;
  const d=Math.hypot(e.x-P.x,e.y-P.y);
- if(d>190||e.x<camX-8||e.x>camX+vw+8||e.y<camY||e.y>camY+vh+28)continue;
+ if(d>190||!within48(e,bx)||e.x<camX-8||e.x>camX+vw+8||e.y<camY||e.y>camY+vh+28)continue;
  if(d<d0){best=e;d0=d}
  }
  $('hud').classList.toggle('casting39',!!best?.cast29);
@@ -10669,7 +10720,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='b71226df';
+  var PAGE_VER='29e1280c';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
