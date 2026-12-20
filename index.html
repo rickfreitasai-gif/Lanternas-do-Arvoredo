@@ -4930,7 +4930,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=74,GAME_VER_TX='Versão 74';
+const GAME_VER=75,GAME_VER_TX='Versão 75';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -10578,7 +10578,8 @@ MNF.v71=()=>mnP('Arvoredo, Nevalva, Miraluz e Velária têm patrulhas e moradore
 MNF.v72=()=>mnP('Em Velária, siga pelo norte para a Clareira das Folhas e atravesse a Ponte do Musgo rumo às ruínas. Ao sul, explore a Trilha do Âmbar. A partir do Bosque, inimigos próximos podem formar duplas. As setas douradas indicam quem vai flanquear. O escudo turquesa protege um aliado ferido de 25% do próximo ataque básico. Separe a dupla ou use o terceiro golpe para romper a defesa. Derrotas em dupla rendem de 5% a 12% de XP extra conforme a região. Eldrin, Akar e Orun mudam os ataques na metade da vida. Saia dos círculos antes que se fechem.');
 MNF.v73=()=>mnP('A montaria se recolhe nas cidades e volta ao sair. Seus bônus permanecem. As asas agora têm lâminas de metal e as noites são mais sombrias. Eldrin, Akar e Orun ganharam couraça contra dano concentrado. No litoral, duas pontes ligam as ilhas ao vulcão.');
 MNF.v74=()=>mnP('As asas viraram capas. A coleção, os bônus e os requisitos continuam iguais. Siga a estrada para leste depois da Ponte das Raízes em Velária. Passe sob os três arcos do Pântano Maldito e procure a capitã Íris na Cidade Imperial. A praça ao norte tem mercado, forja e banco.');
-MNT.splice(1,0,['v74','Novidades 74'],['v73','Novidades 73'],['v72','Novidades 72'],['v71','Novidades 71'],['v70','Novidades 70'],['v69','Novidades 69'],['v68','Novidades 68'],['v67','Novidades 67'],['v66','Novidades 66'],['v65','Novidades 65'],['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v75=()=>mnP('A capitã Íris agora usa a mesma escala dos demais moradores e do herói. A correção também vale para o retrato e o marcador de missão.');
+MNT.splice(1,0,['v75','Novidades 75'],['v74','Novidades 74'],['v73','Novidades 73'],['v72','Novidades 72'],['v71','Novidades 71'],['v70','Novidades 70'],['v69','Novidades 69'],['v68','Novidades 68'],['v67','Novidades 67'],['v66','Novidades 66'],['v65','Novidades 65'],['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -12503,7 +12504,11 @@ cast40.lume68=['#af6742','#422033','#33804a','#ffdc72','hood',2,'estrela'];
 const residents40=Object.fromEntries(Object.keys(cast40).map(k=>[k,outfit40(k)]));
 function style40(k){
  if(!V19.on)return null;
- if(NPC19[k]||k==='guarda')return residents40[k];
+ if(NPC19[k]||k==='guarda'){
+  // Regiões novas podem cadastrar moradores depois da criação do catálogo.
+  if(!residents40[k]&&cast40[k])residents40[k]=outfit40(k);
+  return residents40[k]
+ }
  if(!V19.hero)return null;
  if(k==='hero'&&heroDirty&&P)refreshHero();
  return LOOKS[k]?._style40
@@ -14382,7 +14387,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='909b7786';
+  var PAGE_VER='e83d5c93';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
