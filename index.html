@@ -3389,7 +3389,7 @@ function render(){
   for(const n of npcs)if(relevant60(n,vw,vh))list.push({sy:n.y,npc:n});
   for(const e of enemies)if(!e.dead&&relevant60(e,vw,vh))list.push({sy:e.y,en:e});
   if(current54()?.k===0&&!rh)list.push({sy:cart54.y,r10:drawCart54});
-  list.push({sy:P.y,pl:true});r10List(list);echoes51(list);
+  list.push({sy:P.y,pl:true});r10List(list);echoes51(list);crowds71(list,vw,vh);
   air52(vw,vh,rh);
   if(sun){
    horizon59(vw,vh,sun);
@@ -3438,7 +3438,7 @@ function render(){
   const fl=quiet22.matches?.85:0.85+Math.sin(time*9)*0.06+Math.sin(time*23)*0.04;
   const lamp=(x,y,r,col,a)=>{if(x<camX-r||x>camX+vw+r||y<camY-r||y>camY+vh+r)return;const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gr;ctx.fillRect(x-r,y-r,r*2,r*2);};
   if(!ui16.low)for(const [x,y] of posts32)lamp(x,y-7,22,"255,162,65",.13+dk*.38);
-  if(!rh&&V19.on)dusk37(lamp,dk,vw,vh);shine29(lamp);if(!rh)for(const s of beacons65)lamp(s.x,s.y-30,P.lights65&s.bit?60:21,P.lights65&s.bit?"100,255,205":"255,171,67",.72);light25(lamp,dk,vw,vh);lights69(lamp,dk);
+  if(!rh&&V19.on)dusk37(lamp,dk,vw,vh);shine29(lamp);if(!rh)for(const s of beacons65)lamp(s.x,s.y-30,P.lights65&s.bit?60:21,P.lights65&s.bit?"100,255,205":"255,171,67",.72);light25(lamp,dk,vw,vh);lights69(lamp,dk);watchLights71(lamp);
   for(const gl of nearby25.lights)lamp(gl.x,gl.y,gl.r*(gl.k==='lamp'?fl*(P.st>=8?1.35:1):gl.k==='cry'?0.9+Math.sin(time*2+gl.x)*0.1:1),gl.col,(gl.k==='lamp'?(P.st>=8?0.2:0.12):0.05)+dk*0.5);
   for(const m of mushes)if(!m.taken)lamp(m.x,m.y-4,18,'90,240,220',0.16+dk*0.4);
   if(rain)for(const f of flowers)if(!f.taken)lamp(f.x,f.y-6,16,'120,160,255',0.25+dk*0.3);
@@ -3450,7 +3450,7 @@ function render(){
   if(!rh&&dk>0.2){for(let i=0;i<34;i++){const fx=(i*97.3)%(W*T),fy=(i*53.1)%(OVER*T);const x=fx+Math.sin(time*0.7+i)*14,y=fy+Math.cos(time*0.9+i*2)*10;const a=(Math.sin(time*2+i)*0.5+0.5)*dk*(rain?0.3:1);lamp(x,y,6,'200,255,120',a);}}
   ctx.globalCompositeOperation='source-over';
   if(!rh&&!quiet22.matches&&sky.flash>0){ctx.fillStyle=`rgba(230,240,255,${sky.flash*(sun?.7:1.4)})`;ctx.fillRect(camX,camY,vw,vh);}
-  sandstorm67(vw,vh);fire68(vw,vh);
+  sandstorm67(vw,vh);fire68(vw,vh);skies71(vw,vh);
   // fora do mapa atual fica escuro (os reinos ficam escondidos uns dos outros)
   ctx.fillStyle='#07080e';if(camX<BX0)ctx.fillRect(camX,camY,BX0-camX,vh);if(camX+vw>BX0+BW)ctx.fillRect(BX0+BW,camY,camX+vw-BX0-BW,vh);if(camY<BY0)ctx.fillRect(camX,camY,vw,BY0-camY);if(camY+vh>BY0+BH)ctx.fillRect(camX,BY0+BH,vw,camY+vh-BY0-BH);
   if(warpFlash>0){ctx.fillStyle=`rgba(255,255,255,${warpFlash*1.6})`;ctx.fillRect(camX,camY,vw,vh);}
@@ -4854,7 +4854,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=70,GAME_VER_TX='Versão 70';
+const GAME_VER=71,GAME_VER_TX='Versão 71';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -10498,7 +10498,8 @@ MNF.v67=()=>mnP('No Vale do Rio Azul, siga a estrada sul para leste. Em Miraluz,
 MNF.v68=()=>mnP('Siga a leste da Pirâmide do Poente até a aldeia de Velária. Converse com Lume e atravesse a ponte. Pise no Altar do Orvalho e siga para o norte. Desvie dos círculos de raízes e volte à aldeia com a semente.');
 MNF.v69=()=>mnP('As montarias agora alternam as patas na diagonal. Cada asa ganhou um desenho e uma luz própria à noite. As três classes têm novos efeitos de ataque. Os guardiões de gelo, sol e raízes sinalizam a preparação de golpes. Os bônus dos equipamentos continuam iguais.');
 MNF.v70=()=>mnP('Há quedas de água ao norte de três pontes, no caminho dos Cedros, no Vale do Rio Azul e perto de Velária. Veja os reflexos ao cruzar os rios. Nas quatro casas da vila, a luz das janelas acompanha o horário.');
-MNT.splice(1,0,['v70','Novidades 70'],['v69','Novidades 69'],['v68','Novidades 68'],['v67','Novidades 67'],['v66','Novidades 66'],['v65','Novidades 65'],['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v71=()=>mnP('Arvoredo, Nevalva, Miraluz e Velária têm patrulhas e moradores. Procure os gatos, as galinhas e os pássaros. À noite as ruas ficam mais tranquilas e as patrulhas acendem lanternas. Os moradores de passagem são figurantes. Os comerciantes continuam atendendo.');
+MNT.splice(1,0,['v71','Novidades 71'],['v70','Novidades 70'],['v69','Novidades 69'],['v68','Novidades 68'],['v67','Novidades 67'],['v66','Novidades 66'],['v65','Novidades 65'],['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -11632,6 +11633,11 @@ function dodgeArt36(e){
 const routes37=new Map();
 // Caminhos relativos ao posto original. Cada trecho é validado antes de entrar no roteiro.
 const shifts53={
+ nara:{day:[[3,12]],night:[[2,10]],speed:11},
+ olen:{day:[[2,10]],night:[[3,12]],speed:10},
+ rami:{day:[[3,10]],night:[[2,8]],speed:9},
+ sira:{day:[[2,11]],night:[[3,9]],speed:10},
+ lume68:{day:[[3,12]],night:[[2,12]],speed:10},
  ilda:  {day:[[3,24],[0,18]],night:[[1,14]],speed:12},
  bento: {day:[[3,32],[0,18]],night:[[2,30],[0,24]],speed:18},
  zeca:  {day:[[3,28],[0,16]],night:[[2,16]],speed:13},
@@ -11718,8 +11724,14 @@ function work53(n){
  b(9,-18,3,2,'#ff92ac');break;
  case 'bento':
  box(6,-17,11,12,'#45629c');box(8,-7,7,4,'#476fb0');b(7,-16,9,1,G);b(11,-14,1,8,G);b(9,-12,5,2,W);break;
- case 'zeca':
- box(6,-14,11,10,B);b(7,-13,9,2,'#ed9656');b(10,-13,2,8,G);b(7,-10,9,1,W);break;
+ case 'zeca':case 'rami':{
+ const phase=quiet22.matches||ui16.low?0:Math.round(4*(1+Math.sin(t*2.65)));
+ box(6,-14,13,10,B);b(7,-13,11,2,'#ef9656');b(11,-13,2,8,G);b(7,-10,11,1,W);
+ box(9,-17-phase,6,6,n.k==='rami'?T:L);b(10,-19-phase,4,2,G);b(10,-16-phase,1,2,W);break}
+ case 'nara':box(7,-16,10,12,'#4477a0');b(11,-15,2,9,G);b(8,-13,8,2,W);break;
+ case 'olen':box(7,-18,8,11,T);b(9,-16,4,7,W);break;
+ case 'sira':box(6,-16,13,11,W);line(7,-14,15,-9,B);b(14,-10,3,3,'#bb423c');break;
+ case 'lume68':box(7,-12,9,8,B);b(11,-21,1,10,L);b(8,-19,7,3,L);b(10,-22,3,3,G);break;
  case 'rosa':
  line(7,-10,22,-27,D);line(8,-10,23,-27,G);line(23,-27,25,-9+2*pulse,W);box(23,-10+2*pulse,5,5,'#ed5440');break;
  case 'astra':
@@ -13737,6 +13749,147 @@ function home70(h){
  ctx.restore()
 }
 
+// Figurantes sem colisão, diálogo ou influência na perseguição dos guardas.
+const town71=[
+ [6,14,23,12,14,20,15,14,21,13,7,11],
+ [207,13,217,10,211,216,16,211,214,14,209,213],
+ [250,37,268,35,251,255,38,259,265,36,254,260],
+ [317,37,332,35,318,322,38,325,331,36,326,331]
+];
+const locals71=[
+ ['#a56244','#483048','#256e6a','#ffc067','palha',1,'erva'],
+ ['#e49b78','#512e33','#973e55','#76e7c1','cap',2,'avental'],
+ ['#b97a60','#f0d4b1','#40588c','#92e4f4','hood',1,'chave'],
+ ['#e1a279','#633649','#704269','#e8b054','cap',0,'barba'],
+ ['#935136','#43233d','#cd6238','#ffe995','hood',1,'avental'],
+ ['#ba7450','#302137','#237677','#ffbc44','palha',0,'barba'],
+ ['#dc9463','#753042','#41753b','#f7c458','hood',1,'erva'],
+ ['#86533b','#35263a','#367376','#c1ec89','cap',2,'avental']
+].map(([skin,hair,shirt,accent,hat,hs,role])=>({...outfit40('cida'),skin,hair,shirt,accent,hat,hs,role}));
+const lanes71=[];
+for(const [i,[a,y,b,l,x,u,m,v,w,h,p,q]] of town71.entries()){
+ for(const [kind,left,right,row] of [['watch',a,b,y],['basket',x,u,l],['porter',v,w,m],['cat',p,q,h],['hen',a+1,a+4,i===1?12:m]]){
+  lanes71.push({kind,i,x:left*T+8,end:right*T+8,y:row*T+10,offset:lanes71.length*1.73})
+ }
+}
+const still71=()=>quiet22.matches||ui16.low;
+function street71(l){
+ const guard=l.kind==='watch',beast=l.kind==='cat'||l.kind==='hen';
+ const len=l.end-l.x,speed=guard?21:beast?13:15;
+ const walk=len/speed,hold=guard?1.55:beast?3.4:2.3;
+ const cycle=2*(walk+hold);
+ // Cada volta termina no ponto de partida. As patrulhas completam voltas inteiras por dia.
+ const half=150*Math.acos(-.25)/Math.PI,start=(clock+half)%300,day=2*half,trips=Math.max(1,Math.round((guard?300:day)/cycle));
+ const rate=(guard?300:day)/trips;
+ const elapsed=still71()?l.offset:guard?start+l.offset:Math.min(day,start);
+ const phase=(elapsed%rate)*cycle/rate;
+ const back=phase>=walk+hold,t=back?phase-walk-hold:phase;
+ const rest=!guard&&(start>=day||isRain());
+ const active=!rest&&!still71()&&t<walk;
+ const u=rest?0:clamp(t/walk,0,1);
+ const x=Math.round(l.x+len*(back&&!rest?1-u:u));
+ return {x,y:l.y,alpha:guard||l.kind==='cat'||still71()?1:clamp(Math.min(start,day-start)/1.25,0,1),dir:rest||t>=walk?0:back?2:3,f:active?Math.floor(t*7)%4:0,active,rest}
+}
+const animals71=new Map();
+function pet71(kind,f,rest){
+ const key=kind+f+rest;if(animals71.has(key))return animals71.get(key);
+ const sp=craft25(30,24,(b,o)=>{
+ const d='#211830',w='#fff1c9',a='#de7736',red='#dd493d';
+ function oval(x,y,r,h,c){o(x,y,r,h,d);o(x,y,r-1,h-1,c)}
+ const v=[0,1,0,-1][f];
+ if(kind==='cat'){
+ for(let j=0;j<10;j++){
+ const y=rest?19-j*.2:16-j*.9+v*j*.21;
+ b(8-Math.round(Math.sin(j*.3)*5),y,4,4,d);b(9-Math.round(Math.sin(j*.3)*5),y+1,2,2,j>6?w:a)
+ }
+ if(!rest)for(const s of [-1,1]){b(13+s*4+v*s,17,4,6,d);b(14+s*4+v*s,19,2,3,w)}
+ oval(14,rest?18:16,8,5,a);
+ for(let i=0;i<3;i++)b(10+3*i,rest?14:12,1,3,'#8a392f');
+ const y=rest?17:12-Math.abs(v);
+ for(let x of [17,24]){b(x-1,y-7,4,5,d);b(x,y-6,2,4,'#f7a179')}
+ oval(21,y,6,5,'#f69b44');o(21,y+2,4,2,w);
+ for(const x of [18,23])b(x,y-1,2,rest?1:2,d);
+ b(21,y+1,2,1,'#96333c')
+ }else{
+ for(let s of [-1,1]){b(14+s*(2+v),17,1,5,d);b(14+s*(2+v),21,3,1,'#ffbe3d')}
+ oval(9,12,4,5,'#456275');oval(14,15,7,6,w);oval(13,16,4,3,'#e0ac74');
+ const y=rest?16:9+v;
+ oval(20,y,5,5,w);b(18,y-6,5,3,red);b(21,y-1,2,2,d);b(24,y,4,2,'#ef9323');b(22,y+3,2,3,red)
+ }
+ });
+ animals71.set(key,sp);return sp
+}
+function streetArt71(l,p){
+ const {kind,i}=l,{x,y,f,dir,rest}=p,guard=kind==='watch',animal=kind==='hen'||kind==='cat';
+ ctx.save();
+ ctx.globalAlpha*=p.alpha;
+ if(Math.abs(P.x-x)<17&&Math.abs(P.y-y)<30||npcs.some(n=>Math.abs(n.x-x)<16&&Math.abs(n.y-y)<27))ctx.globalAlpha*=.24;
+ shadow(x,y,animal?6:8);
+ if(animal){
+ ctx.translate(x,y);if(dir===2)ctx.scale(-1,1);
+ const peck=!still71()&&!p.active&&kind==='hen'&&Math.sin(time*4+l.offset)>.48;
+ ctx.drawImage(ink30(pet71(kind,f,rest||peck)),-15,-22)
+ }else{
+ const style=guard?residents40.guarda:locals71[2*i+Number(kind==='porter')];
+ drawCS(ctx,citizen40(style,dir,f),x,y);
+ ctx.translate(x,y-Math.abs([0,1,0,-1][f]));if(dir===2)ctx.scale(-1,1);
+ const b=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+ const d='#201732',g='#ffc453',w='#fff2c7';
+ if(guard){
+ for(let j=0;j<13;j++){
+ const w=Math.min(5,13-j);
+ b(-9-w,-17+j,w*2+1,1,d);b(-8-w,-17+j,2*w-1,1,j===1?g:'#345281')
+ }
+ b(-9,-14,1,7,g);b(-11,-12,5,1,w);
+ b(10,-33,3,34,d);b(11,-30,1,28,'#ce8542');
+ if(isNight()||isRain()){
+ b(7,-30,9,12,d);b(8,-28,7,8,'#ef8738');b(10,-27,3,6,w);b(7,-31,9,2,g)
+ }else{
+ for(let j=0;j<7;j++){const h=1+(j>>1);b(11-h,-39+j,h*2+1,1,d);b(11-h+1,-39+j,h,1,'#c1efff')}
+ b(8,-32,7,2,g);b(12,-29,5,3,'#c84c3b')
+ }
+ }else if(kind==='basket'){
+ b(4,-13,13,9,d);b(5,-12,11,7,'#a9563a');
+ for(let j=0;j<3;j++){b(5+j*4,-15+j%2,3,4,j===1?'#ffbe43':'#a6d86d');b(6+j*4,-17,1,2,'#247549')}
+ b(5,-11,11,1,g);b(5,-8,11,1,g)
+ }else{
+ b(5,-17,10,13,d);b(6,-16,8,11,'#995139');b(9,-16,2,11,g);b(6,-12,8,2,w)
+ }
+ }
+ ctx.restore()
+}
+function crowds71(list,vw,vh){
+ if(!V19.on||realmHere()||here29()||dg.on)return;
+ for(const l of lanes71){
+ if(l.end<camX-24||l.x>camX+vw+24||l.y<camY-9||l.y>camY+vh+48)continue;
+ const p=street71(l);
+ if(p.rest&&l.kind!=='cat')continue;
+ list.push({sy:p.y,r10:()=>streetArt71(l,p)})
+ }
+}
+function skies71(vw,vh){
+ if(!V19.on||realmHere()||here29()||dg.on||isNight()||isRain()||still71())return;
+ for(const [a,y,b] of town71){
+ if(a*T>camX+vw+35||b*T<camX-35||Math.abs(P.y-y*T)>210)continue;
+ const f=((clock+a)%16)/16;
+ if(f>.62)continue;
+ for(let i=0;i<3;i++){
+ const x=Math.round(a*T-30+f*1.62*((b-a)*T+80)-i*17),Y=Math.round(y*T-60+Math.sin(time*1.7+i)*4+i*9);
+ const flap=Math.round(Math.sin(time*11+i)*4);
+ ctx.fillStyle='#18163655';ctx.fillRect(x-4,Y+41,9,2);
+ for(let j=-7;j<=7;j++){
+ const h=Y-Math.round(Math.sin(Math.abs(j)*.27)*flap);
+ ctx.fillStyle='#201733';ctx.fillRect(x+j,h,1,3);ctx.fillStyle=j>4||j<-4?'#6c80b1':'#fff1d2';ctx.fillRect(x+j,h,1,2)
+ }
+ ctx.fillStyle='#ffae42';ctx.fillRect(x+3,Y+1,2,1)
+ }
+ }
+}
+function watchLights71(lamp){
+ if(!V19.on||ui16.low||realmHere()||!isNight()&&!isRain())return;
+ for(const l of lanes71)if(l.kind==='watch'){const p=street71(l);lamp(p.x+(p.dir===2?-11:11),p.y-24,29,'255,157,46',.43)}
+}
+
 build64();build65();build67();build68();borders70();
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
@@ -13749,7 +13902,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='caadce33';
+  var PAGE_VER='5a00486b';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
