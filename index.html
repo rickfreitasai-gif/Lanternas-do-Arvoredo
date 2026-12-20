@@ -759,6 +759,37 @@ body{font-weight:700;letter-spacing:.01em;}
 #qBook63{width:100%;color:#ffe3a3}
 @media(max-width:360px),(max-height:420px){#portrait{width:54px;height:66px}#dlgBox{padding:8px}#dlgText{font-size:14px}#dlgName{font-size:16px}.task63{font-size:13px}}
 @media(min-width:660px) and (max-height:480px){#r10.travel63 .mnCard{width:94vw;max-height:94dvh}.atlas63,.book63{grid-template-columns:1fr 1fr}.atlas63 header,.atlas63 .key63{grid-column:1}.atlas63 .task63{grid-column:2;grid-row:1/4;align-content:center}#chart63{max-height:30vh}}
+</style><style>:is(#shop,#bank,#r18p) .card{background:linear-gradient(145deg,#1c3840,#161a2b 55%);border:2px solid #cd9658;border-radius:12px;grid-template-columns:minmax(0,1fr);width:min(100%,510px);overflow-y:auto;max-height:94dvh;box-sizing:border-box}
+:is(#shop,#bank,#r18p) h2{font:800 21px Nunito;color:#ffda91}
+:is(#shop,#bank,#r18p) :is(.shRow,.bnRow,.bsRow,.metal64){background:#121d2d;border:1px solid #36515d;border-radius:8px;padding:9px;min-width:0}
+#shop .shTx,#bank .bsRow div{min-width:0;overflow-wrap:anywhere}
+#shop .shIco,.piece64{width:35px;height:35px;box-sizing:border-box;padding:3px;display:block;background:#0a101e;border:1px solid #58617a;border-radius:6px;image-rendering:pixelated}
+#shop .shIco svg{width:100%;height:100%}
+#bank .bsRow{grid-template-columns:35px minmax(0,1fr) auto}
+#bank .bnRow{grid-template-columns:minmax(0,1fr) auto auto}
+#bank .bnRow small{display:block;font-size:13px}
+#bank .bnRow b{color:#ffdc91}
+#bank .bnB,#shop .shBuy,#r18p .metal64 button{min-height:37px;border-radius:6px;font:800 13px Nunito;padding:5px 8px}
+#bank .bnB:last-child{color:#9af0d8;border-color:#549389}
+#bank .bnList{min-height:45px}
+#bank .bnList:has(.bsRow){min-height:104px}
+#shop .shopList,#r18p #r18Body{min-height:180px}
+.diff64{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;font:800 12px Nunito}
+.diff64 span{padding:2px 5px;border-radius:4px}
+.plus64{color:#93f2cf;background:#1a423f}.minus64{color:#ffa999;background:#482435}
+.metal64{display:grid;grid-template-columns:36px minmax(0,1fr);gap:7px;margin:7px 0}
+.metal64 small{display:block;color:#ccd5e8}
+.metal64 .r18Bt{grid-column:1/-1;display:flex;gap:6px}
+.metal64 button{flex:1}
+@media(max-width:370px),(max-height:480px){
+ :is(#shop,#bank,#r18p) .card{padding:9px;gap:6px}
+ :is(#shop,#bank,#r18p) h2{font-size:17px}
+ #bank .bnB,#shop .shBuy{padding:4px;font-size:12px}
+ #shop .shRow{padding:6px;gap:5px}
+ #bank .bnRow{gap:4px;padding:6px}
+}
+#r18p .metal64 .r18Bt{max-width:none;flex-wrap:nowrap}#bank .bnRow b{font-size:14px}#bank .bnRow small{line-height:1.2}
+.metal64 details{margin-top:6px;font-size:13px}.metal64 summary{cursor:pointer;color:#ffdb94}.metal64 details small{margin-top:6px}
 </style></head>
 <body>
 <div id="loading62" role="status"><svg aria-hidden="true" viewBox="0 0 20 24"><path fill="#160f24" d="M7 0h6v5h4v2h2v3h-2v10h-2v2h-4v2H9v-2H5v-2H3V10H1V7h2V5h4z"/><path fill="#de8d42" d="M8 1h4v1H8zM8 2h1v3H8zM11 2h1v3h-1zM4 6h12v2H4zM2 8h16v1H2zM4 10h12v9H4zM5 20h10v1H5z"/><path fill="#ffe17c" d="M6 10h8v8H6zM5 6h10v1H5z"/><path fill="#fff9c3" d="M9 11h2v2h1v4H8v-4h1z"/></svg><strong>Lanternas de Arvoredo</strong><span>Preparando a vila…</span></div>
@@ -1865,7 +1896,7 @@ const npcs=[
 ];
 const NPC=k=>npcs.find(n=>n.k===k);
 let enemies=[],pickups=[],shots=[],eshots=[],booms=[],floaters=[],parts=[],mushes=[],flowers=[];
-const zoneOf=(x,y)=>y>=110?'vigilia'+zone29(x,y):x>=W0?zoneE(x,y):y>=OVER?(x>=55&&y>=83?'masmorra':y>=83?'santuario':x<25?'caverna':x<47?'jardim':'torre'):x>=47?'bosque':y>=35?'brejo':x>=28?'campo':'vila';
+const zoneOf=(x,y)=>x>=102&&y>=136?'praca':y>=110?'vigilia'+zone29(x,y):x>=W0?zoneE(x,y):y>=OVER?(x>=55&&y>=83?'masmorra':y>=83?'santuario':x<25?'caverna':x<47?'jardim':'torre'):x>=47?'bosque':y>=35?'brejo':x>=28?'campo':'vila';
 const REALMK={caverna:'cav',jardim:'jar',torre:'tor',santuario:'est'};const realmHere=()=>REALMS[regionAt(P.x,P.y)]?regionAt(P.x,P.y):null;
 const regionAt=(px,py)=>zoneOf(Math.floor(px/T),Math.floor(py/T));
 const ZM={vila:1,campo:1,bosque:1.6,brejo:1.3,caverna:1.8,jardim:2.2,torre:2.8,santuario:3.6,masmorra:2,colinas:1.8,praia:2,sombria:2.4,ilhas:3,vulcao:3.8,grutas:3.2,abismo:4.2};
@@ -2147,7 +2178,7 @@ function quests(){
 }
 function questInfo(){if(here29())return quest29(here29());const f=current54();if(f?.follow&&f.active)return info54(f);const L=quests();return L[md(P.track,L.length)];}
 const WP={'vila>campo':[31.5,14.5],'campo>vila':[24.5,14.5],'campo>bosque':[50.5,14.5],'bosque>campo':[43.5,14.5],'vila>brejo':[16,38.5],'brejo>vila':[16,31.5],'bosque>brejo':[59,38.5],'brejo>bosque':[59,31.5]};
-function route(tg){const a=regionAt(P.x,P.y),b=regionAt(tg.x,tg.y);if(a===b)return tg;
+function route(tg){if(in64())return gate64();const a=regionAt(P.x,P.y),b=regionAt(tg.x,tg.y);if(a===b)return tg;
   const caveA=a==='grutas'||a==='abismo',caveB=b==='grutas'||b==='abismo';
   if(caveA)return caveB?tg:{x:CAVE_IN.ex*T+8,y:CAVE_IN.ey*T+12};
   if(caveB)return route({x:CAVE_IN.x*T+16,y:(CAVE_IN.y+1)*T+6});
@@ -2687,10 +2718,7 @@ function renderBag(){if($('bag').hidden)return;const g=gear(),c=C();
   $('consGrid').innerHTML=ck.length?ck.map(k=>`<button class="cons" data-c="${k}"><span class="shIco">${consSvg(k)}</span><span class="cTx"><b>${CONS[k].n} ×${P.cons[k]}</b><small>${CONS[k].d}</small></span><span class="use">Usar</span></button>`).join(''):'<div class="bagEmpty">Nenhum. A barraca do Zeca vende tônicos, chás, elixires e mais.</div>';
   const sel=multi?null:findSel(),box=$('itemInfo');box.classList.toggle('active61',!!sel);
   if(!sel){box.innerHTML=`<div class="rr">${bagMsg||'Toque em um item para ver os detalhes, equipar ou melhorar com joias.'}</div>`;return;}
-  const it=sel.it,rr=RAR[it.r],st=itemStats(it);let cmp='';
-  if(!sel.eq){const cur=P.eq[it.s];if(cur){const a=itemStats(cur);const ks=[...new Set([...Object.keys(st),...Object.keys(a)])];
-      cmp=ks.map(k=>{const dl=(st[k]||0)-(a[k]||0);return dl?`<span style="color:${dl>0?'#7cf07a':'#ff8a7a'}">${dl>0?'+':''}${dl}${STATN[k]}</span>`:'';}).filter(Boolean).join(' · ')||'igual';cmp='Comparado ao equipado: '+cmp;}
-    else cmp='Nada equipado nesse espaço ainda.';}
+  const it=sel.it,rr=RAR[it.r],st=itemStats(it);const cmp=sel.eq?'':'Em relação ao equipado'+compare64(it);
   const ch=it.u<UPMAX?UPC[it.u]:0,stoneUp=it.u>=9,rq=itemReq(it),ok=reqOk(it),si=setInfo(it);
   const reqTx=rq?`<div class="rr" style="color:${ok?'#7cf07a':'#ff8a7a'}">Exige ${rq.v} de ${ATN[rq.k]} (você tem ${attrV(rq.k)})${ok?'':sel.eq?'. Sem isso, o item não funciona.':''}</div>`:'';
   const ic=itemCls(it),clsTx=`<div class="rr" style="color:${CLSC[ic]}">Ideal para ${CLS[ic].name}${clsMatch(it)?': +15% nos atributos para você':'. Na sua classe ('+CLS[P.cls].name+') ele não ganha o bônus de 15%'}</div>`;
@@ -2701,7 +2729,7 @@ function renderBag(){if($('bag').hidden)return;const g=gear(),c=C();
   box.innerHTML=`<div class="itemTitle61"><svg aria-hidden="true" viewBox="0 0 16 16">${item33(it,rr)}</svg><div><div class="nm" style="color:${rr.c}">${itemName(it)}</div><div class="rr">${rr.n} · ${SLOTN[it.s]} · nível ${it.l}${sel.eq?' · equipado':''}</div></div></div>${RFLAV[it.r]?`<div class="rr" style="color:${rr.c}">${RFLAV[it.r]}</div>`:''}${powLine(it,sel.eq)}<div>${statText(st)}</div>${r10ItemTx(it)}${elItemTx(it)}${r11ItemTx(it)}${clsTx}${reqTx}${setTx}${cmp?`<div class="cmp">${cmp}</div>`:''}${bagMsg?`<div class="cmp">${bagMsg}</div>`:''}
     <div class="acts">${sel.eq?'<button data-a="off">Tirar</button>':ok?'<button class="main" data-a="equip">Equipar</button>':`<button data-a="attr">Faltam ${rq.v-attrV(rq.k)} de ${ATN[rq.k]}: abrir atributos</button>`}<button data-a="up"${upOff?' disabled':''}>${upTx}</button>${it.s==='arma'?`<button data-a="ench">${it.el?'Trocar encanto':'Encantar'}</button>`:''}${sel.eq?'':(()=>{const fv=fragVal(it);return fv.g+fv.s>0?`<button data-a="frag">${sellArm==='f'+it.id?'Toque de novo para desfragmentar':'Desfragmentar: devolve '+fragTx(fv)}</button>`:'';})()}${sel.eq?'':`<button data-a="sell">${sellArm===it.id?'Toque de novo para vender':'Vender por '+sellPrice(it)+' ouro'}</button>`}</div>`;
 }
-function bagAction(a){const sel=findSel();if(!sel)return;const it=sel.it;
+function bagAction(a){const sel=findSel();if(!sel)return;const it=sel.it,was64=it.u;
   if(a==='attr'){closeBag();openAttr();return;}
   if(a==='ench'){r10Ench(it);return;}
   if(a==='equip'){if(!reqOk(it)){bagMsg='Você ainda não tem os atributos que este item exige.';sfx('fail');renderBag();return;}const old=P.eq[it.s];P.eq[it.s]=it;P.bag=P.bag.filter(i=>i!==it);if(old)P.bag.push(old);selKey='eq:'+it.s;bagMsg='Equipado!';sfx('equip');}
@@ -2713,7 +2741,7 @@ function bagAction(a){const sel=findSel();if(!sel)return;const it=sel.it;
       else{bagMsg=`<span style="color:#ff8a7a">${stoneUp?'A pedra se desfez':'A joia rachou'}. O item continua +${it.u}.</span>`;sfx('fail');}}}
   else if(a==='frag'){if(sel.eq)return;if(sellArm!=='f'+it.id){sellArm='f'+it.id;renderBag();return;}const v=fragDo(it);selKey=null;bagMsg=`<span style="color:#7cf07a">Desfragmentado! Voltaram ${fragTx(v)}.</span>`;}
   else if(a==='sell'){if(sellArm!==it.id){sellArm=it.id;renderBag();return;}const v=sellPrice(it);P.gold+=v;P.bag=P.bag.filter(i=>i!==it);selKey=null;bagMsg=`Vendido por ${v} ouro.`;sfx('coin');}
-  sellArm='';gearChanged();P.hp=Math.min(P.hp,maxHp());hudCache='';renderBag();save();}
+  sellArm='';gearChanged();P.hp=Math.min(P.hp,maxHp());hudCache='';renderBag();save();if(a==='up')flash64($('itemInfo'),it.u>was64);}
 function useCons(k){if((P.cons[k]||0)<=0)return false;
   if(k==='pao'){
     if(dead>0||P.hp<=0)return false;
@@ -3333,7 +3361,7 @@ function render(){
   if(shake>0){cx+=(R()-0.5)*4*shake*5;cy+=(R()-0.5)*4*shake*5;}
   camX=Math.round(cx*s)/s;camY=Math.round(cy*s)/s;
   ctx.setTransform(s,0,0,s,-camX*s,-camY*s);
-  boss35(vw,vh,bx);const world29=here29();if(world29)land29(world29);else ctx.drawImage(G,0,0);if(!world29&&glades22&&V19.on&&!ui16.low)ctx.drawImage(glades22,0,0,W*T,110*T);if(V19.on&&camX<448&&camY<400)ctx.drawImage(plaza25,0,0);
+  boss35(vw,vh,bx);const world29=here29();if(in64())paint64();else if(world29)land29(world29);else ctx.drawImage(G,0,0);if(!world29&&glades22&&V19.on&&!ui16.low)ctx.drawImage(glades22,0,0,W*T,110*T);if(V19.on&&camX<448&&camY<400)ctx.drawImage(plaza25,0,0);
   const sun=!rh&&!world29&&!dg.on&&V19.on?sun59():null;
   if(!rh&&V19.on){coast32(vw,vh);river37(vw,vh,sun)}else posts32.length=0;
   const nearby25=sector25(camX,camY,vw,vh);
@@ -3430,7 +3458,7 @@ function render(){
     const mk=npcMarker(n);if(mk){const by=Y-24-Math.abs(Math.sin(time*4))*5;ctx.font='900 20px "Nunito",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1424';ctx.strokeText(mk,X,by);ctx.fillStyle=mk==='?'?'#7cf07a':'#f5c542';ctx.fillText(mk,X,by);}}
   if(!dlg.open&&atkT<=0&&!ward49&&!sparks49.length&&!chain46.left&&!spQ.length&&!houses.some(h=>V19.on&&Math.abs(P.x-(h.x+h.w/2)*T)<=21&&Math.abs(P.y-(h.y+h.h)*T)<=34)&&!npcs.some(n=>Math.abs(n.x-P.x)<25&&P.y>=n.y&&P.y-n.y<49)){const hy=P.y-hh21('hero')-heroOff;
     const crowded=list.some(o=>o.en&&Math.abs(o.en.x-P.x)<18+42/scale&&o.en.y>=hy-21/scale&&o.en.y-top60(o.en)<hy+9/scale);
-    if(!crowded)plate((isGM?'[GM] ':'')+(myTag()?'['+myTag()+'] ':'')+P.name,sx(P.x),sy(hy),myNameCol());r10Plates(sx,sy,crowded?null:hy);}
+    if(!crowded)plate((isGM?'[GM] ':'')+(myTag()?'['+myTag()+'] ':'')+P.name,sx(P.x),sy(hy),myNameCol());r10Plates(sx,sy,crowded?null:hy);}labels64(sx,sy);
   for(const e of enemies){if(e===focus35||e.dead||e.hp>=e.max||!within48(e,bx))continue;const X=sx(e.x),Y=sy(e.y-top60(e));if(X<-60||X>VW+60||Y<-8||Y>VH+10)continue;const w=e.chief29||e.type==='b'||e.sb?70:e.elite?50:30;const x=Math.round(X-w/2),y=Math.round(Y)-6,len=Math.max(1,Math.round(w*clamp(e.hp/e.max,0,1)));
  ctx.fillStyle='#231931';ctx.fillRect(x-2,y,w+4,6);ctx.fillStyle='#633441';ctx.fillRect(x,y+1,w,4);
  ctx.fillStyle='#db483d';ctx.fillRect(x,y+1,len,4);ctx.fillStyle='#ff9671';ctx.fillRect(x,y+1,len,1);
@@ -4034,9 +4062,9 @@ function openBank(){bnMsg='Toque em Guardar ou Retirar. O que fica no banco não
 function closeBank(){$('bank').hidden=true;save();}
 function renderBank(){const B=P.bank;$('bnMsg').textContent=bnMsg;
   const cur=[['gold','Ouro',P.gold,B.gold],['gems','Joias',P.gems,B.gems],['stones','Pedras estelares',P.stones||0,B.stones]];
-  $('bnCur').innerHTML=cur.map(([k,n,a,b])=>`<div class="bnRow"><div><b>${n}</b><small>Com você ${a} · No banco ${b}</small></div><button class="bnB" data-bn="dep:${k}"${a?'':' disabled'}>Guardar</button><button class="bnB" data-bn="wd:${k}"${b?'':' disabled'}>Retirar</button></div>`).join('');
+  $('bnCur').innerHTML=cur.map(([k,n,a,b])=>`<div class="bnRow"><div><b>${n}</b><small>Com você ${fmtN(a)}<br>Cofre ${fmtN(b)}</small></div><button class="bnB" data-bn="dep:${k}"${a?'':' disabled'}>Guardar tudo</button><button class="bnB" data-bn="wd:${k}"${b?'':' disabled'}>Retirar tudo</button></div>`).join('');
   $('bnCount').textContent=B.items.length+'/'+BANKMAX;
-  const row=(it,act,lab)=>{const rr=RAR[it.r];return`<div class="bsRow"><i style="background:${rr.c}"></i><div><b style="color:${rr.c}">${itemName(it)}</b><small>${rr.n} · ${SLOTN[it.s]} · Nv ${it.l}</small></div><button class="bnB" data-bn="${act}:${it.id}">${lab}</button></div>`;};
+  const row=(it,act,lab)=>{const rr=RAR[it.r];return`<div class="bsRow">${icon64(it)}<div><b style="color:${rr.c}">${itemName(it)}</b><small>${rr.n} · ${SLOTN[it.s]} · Nv ${it.l}</small></div><button class="bnB" data-bn="${act}:${it.id}">${lab}</button></div>`;};
   $('bnBank').innerHTML=B.items.length?B.items.map(it=>row(it,'out','Retirar')).join(''):'<div class="bagEmpty">O cofre está vazio.</div>';
   $('bnBag').innerHTML=P.bag.length?P.bag.slice().sort((a,b)=>b.r-a.r||b.l-a.l).map(it=>row(it,'in','Guardar')).join(''):'<div class="bagEmpty">Sua mochila está vazia.</div>';}
 function bankAct(a){const[op,k]=a.split(':');const B=P.bank;
@@ -4100,7 +4128,7 @@ function stockPrice(it){return it.r>=4?{cur:'j',v:it.r>=5?15+Math.floor(it.l/6):
 function stockGen(){const rs=[2,3,3,4,4,5];P.stock=rs.map((r,i)=>makeItem(SLOTS[i%4],P.lvl+ri(2,6),r,undefined,i<4?P.cls:CLK[ri(0,2)]));P.stockL=P.lvl;}
 function renderStock(){if(P.stockL!==P.lvl||!P.stock.length&&P.stockL!==P.lvl)stockGen();
   const rows=P.stock.map((it,i)=>{const rr=RAR[it.r],pr=stockPrice(it),can=pr.cur==='g'?P.gold>=pr.v:P.gems>=pr.v,rq=itemReq(it),ic=itemCls(it);
-    return`<div class="shRow"><span class="shIco"><svg viewBox="0 0 16 16">${slotSvg(it.s,rr.c)}</svg></span><div class="shTx"><b style="color:${rr.c}">${itemName(it)}</b><small>${rr.n} · ${SLOTN[it.s]} · nível ${it.l} · <span style="color:${CLSC[ic]}">ideal para ${CLS[ic].name}</span></small><small>${statText(itemStats(it))}${rq?` · exige ${rq.v} de ${ATN[rq.k]}`:''}</small></div><button class="shBuy${can?'':' no'}" data-si="${i}" aria-label="Comprar ${itemName(it)} por ${pr.v} ${pr.cur==='g'?'ouro':'joias'}">${pr.v}<span class="${pr.cur==='g'?'coin':'gemIco'}"></span></button></div>`;});
+    return`<div class="shRow"><span class="shIco"><svg viewBox="0 0 16 16">${item33(it,rr)}</svg></span><div class="shTx"><b style="color:${rr.c}">${itemName(it)}</b><small>${rr.n} · ${SLOTN[it.s]} · nível ${it.l} · <span style="color:${CLSC[ic]}">ideal para ${CLS[ic].name}</span></small><small>${statText(itemStats(it))}${rq?` · exige ${rq.v} de ${ATN[rq.k]}`:''}</small><small>Em relação ao equipado</small>${compare64(it)}</div><button class="shBuy${can?'':' no'}" data-si="${i}" aria-label="Comprar ${itemName(it)} por ${pr.v} ${pr.cur==='g'?'ouro':'joias'}">${pr.v}<span class="${pr.cur==='g'?'coin':'gemIco'}"></span></button></div>`;});
   $('shopList').innerHTML=vitHtml()+(rows.length?rows.join(''):'<div class="bagEmpty">Você comprou tudo! Um estoque novo chega quando você subir de nível.</div>')+`<div class="shRow"><span class="shIco">${consSvg('bau')}</span><div class="shTx"><b>Trocar o estoque</b><small>Itens novos, todos acima do seu nível. O estoque também muda sozinho a cada nível.</small></div><button class="shBuy${P.gems>=2?'':' no'}" data-sr="1">2<span class="gemIco"></span></button></div>`;}
 function buyStock(i){const it=P.stock[i];if(!it)return;const pr=stockPrice(it),have=pr.cur==='g'?P.gold:P.gems;
   if(have<pr.v){sfx('fail');$('shopMsg').textContent=pr.cur==='g'?'Faltam moedas para esse, amigo.':'Faltam joias para esse. Os chefes deixam cair várias.';return;}
@@ -4461,7 +4489,7 @@ function atlas63(){
  const q=questInfo(),p=goal63(q),a=land63(P);
  return '<section class="atlas63"><header>'+region63(P)+(REALMS[a.k]?'':'<button id="zoom63">'+(wide63?'Ver arredores':'Ver todo o vale')+'</button>')+'</header>'+
  '<canvas id="chart63" role="img" aria-label="Mapa da região de '+escH(a.name)+'"></canvas>'+
- '<div class="key63"><span>● Você</span><span>◆ Passagem</span><span>● NPC</span><span>✦ Alvo</span></div>'+
+ '<div class="key63"><span>● Você</span><span>◆ Passagem</span><span>● NPC / serviço</span><span>✦ Alvo</span></div>'+
  '<article class="task63 on63"><header><b>'+escH(q.title)+'</b></header>'+escH((q.lines.find(l=>!l[1])||q.lines[0])?.[0])+
  '<div id="way63"></div>'+(p?'<button id="guide63">'+(P.guide?'Desligar seta':'Ativar seta guia')+'</button>':'')+'</article></section>'
 }
@@ -4492,9 +4520,9 @@ function draw63(){
  };
  const f=wide63&&!r?2:r&&w<45?.72:1;
  for(const n of npcs)dot(n,'#80ffcd',4*f);
- const pass=r?[r.exit]:[...PORTALS.map(v=>[v.x,v.y]),DGE,[CAVE_IN.x,CAVE_IN.y]];
+ if(in64())for(const d of stops64.slice(0,3))dot(point29(market64,d.x,d.y),"#80ffcd",4);const pass=r?[r.exit]:[[16,6],...PORTALS.map(v=>[v.x,v.y]),DGE,[CAVE_IN.x,CAVE_IN.y]];
  for(const [x,y] of pass)dot({x:(x+.5)*T,y:(y+.5)*T},'#d49fff',7*f,1);
- const way=$('way63');
+ const way=$('way63');if(in64()){way.textContent='Loja a oeste, forja ao norte e banco a leste. Saída ao sul.';dot(gate64(),'#ffe077',10,2);dot(P,'#fff',4);return}
  if(step){
   const [x,y]=pos(step),off=x<0||y<0||x>=w*s||y>=h*s;
   way.textContent=(off?'Fora do recorte · ':'')+(step===p?'Destino · ':'Próxima passagem · ')+land63(step).name;
@@ -4687,7 +4715,7 @@ function vitPrice(it){return{gold:Math.round(sellPrice(it)*14*(P.disc?0.8:1)),ge
 function vitLeft(){const ms=(P.vitS+1)*VIT_MS-Date.now();const m=Math.max(0,Math.floor(ms/60000)),s=Math.max(0,Math.floor(ms/1000)%60);return m+':'+String(s).padStart(2,'0');}
 function vitCheck(){if(!Array.isArray(P.vit)||P.vitS!==vitSlot()){vitGen();return true;}return false;}
 function vitHtml(){vitCheck();const rows=P.vit.map((it,i)=>{const rr=RAR[it.r],pr=vitPrice(it),can=P.gold>=pr.gold&&P.gems>=pr.gems,rq=itemReq(it),ic=itemCls(it);
-    return`<div class="shRow vitRow"><span class="shIco"><svg viewBox="0 0 16 16">${slotSvg(it.s,rr.c)}</svg></span><div class="shTx"><b style="color:${rr.c}">${itemName(it)}</b><small>${rr.n} · ${SLOTN[it.s]} · nível ${it.l} · <span style="color:${CLSC[ic]}">ideal para ${CLS[ic].name}</span></small><small>${statText(itemStats(it))}${rq?` · exige ${rq.v} de ${ATN[rq.k]}`:''}</small>${it.s==='arma'?`<small>Tipo: ${WK[P.cls][wkOf(it)].n}${it.el?` · <span style="color:${ELEM[it.el].c}">já vem com ${ELEM[it.el].n}</span>`:''}</small>`:''}</div><button class="shBuy vitBuy${can?'':' no'}" data-sv="${i}" aria-label="Comprar ${itemName(it)} por ${pr.gold} de ouro e ${pr.gems} joias"><span class="vp">${fmtN(pr.gold)}<span class="coin"></span></span><span class="vp">${pr.gems}<span class="gemIco"></span></span></button></div>`;});
+    return`<div class="shRow vitRow"><span class="shIco"><svg viewBox="0 0 16 16">${item33(it,rr)}</svg></span><div class="shTx"><b style="color:${rr.c}">${itemName(it)}</b><small>${rr.n} · ${SLOTN[it.s]} · nível ${it.l} · <span style="color:${CLSC[ic]}">ideal para ${CLS[ic].name}</span></small><small>${statText(itemStats(it))}${rq?` · exige ${rq.v} de ${ATN[rq.k]}`:''}</small>${it.s==='arma'?`<small>Tipo: ${WK[P.cls][wkOf(it)].n}${it.el?` · <span style="color:${ELEM[it.el].c}">já vem com ${ELEM[it.el].n}</span>`:''}</small>`:''}<small>Em relação ao equipado</small>${compare64(it)}</div><button class="shBuy vitBuy${can?'':' no'}" data-sv="${i}" aria-label="Comprar ${itemName(it)} por ${pr.gold} de ouro e ${pr.gems} joias"><span class="vp">${fmtN(pr.gold)}<span class="coin"></span></span><span class="vp">${pr.gems}<span class="gemIco"></span></span></button></div>`;});
   return`<div class="vitHead"><b>Vitrine rara</b><span>Troca em <b id="vitClock">${vitLeft()}</b></span></div><small class="vitSub">Peças Épicas, Míticas e, com sorte, Divinas. Custam ouro e joias. A vitrine muda sozinha a cada 30 minutos, no relógio.</small>`
     +(rows.length?rows.join(''):'<div class="bagEmpty">Você levou a vitrine inteira! Peças novas chegam na próxima troca.</div>')+'<div class="vitSep">Estoque comum</div>';}
 function buyVit(i){const it=P.vit[i];if(!it)return;const pr=vitPrice(it);
@@ -4700,7 +4728,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=63,GAME_VER_TX='Versão 63';
+const GAME_VER=64,GAME_VER_TX='Versão 64';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -6479,7 +6507,7 @@ function forgeOk(it,to,k){const c=FORGE18[to],o=r18();if(!it||it.r!==to-1)return
 function forgeDo(id,to,k){const it=[...SLOTS.map(s=>P.eq[s]),...P.bag].find(i=>i&&String(i.id)===String(id));if(!forgeOk(it,to,k)){toast('Faltam materiais para forjar.');return;}
   const c=FORGE18[to],o=r18();P.gems-=c.gems;P.stones-=c.st;if(to===7)o.es[k]-=c.es;else for(const q of R18K)o.es[q]-=c.es;
   it.r=to;if(to===7)it.x=R18K.indexOf(k);gearChanged();heroDirty=true;sfx('gem');shake=Math.max(shake,0.3);for(let i=0;i<24;i++)parts.push({x:P.x,y:P.y-10,vx:ri(-70,70),vy:ri(-90,10),life:0.7,col:RAR[to].c});
-  toast('Forjado: '+itemName(it)+' agora é '+RAR[to].n+'!',true,RAR[to].c);save();r18Render();}
+  toast('Forjado: '+itemName(it)+' agora é '+RAR[to].n+'!',true,RAR[to].c);save();r18Render();flash64($('r18Body'),true);}
 const SVG18={raizes:'<path d="M8 15V7M8 9C5 9 3 7 3 4M8 9c3 0 5-2 5-5M8 12c-2 0-4 1-5 3M8 12c2 0 4 1 5 3" stroke="#7ad06a" stroke-width="1.6" fill="none"/><circle cx="8" cy="5" r="2" fill="#c8e88a"/>',
   maremoto:'<path d="M1 11c2-4 5-4 7 0s5 4 7 0" stroke="#6ac8ff" stroke-width="1.8" fill="none"/><path d="M2 7c2-3 4-3 6 0" stroke="#bfe8ff" stroke-width="1.4" fill="none"/>',
   erupcao:'<path d="M2 15l4-7 2 3 2-5 4 9z" fill="#8a3a1a"/><path d="M8 6l-1-4M10 5l2-3M6 6l-2-3" stroke="#ffb050" stroke-width="1.5"/>'};
@@ -6511,7 +6539,7 @@ function r18Render(){const w=$('r18Body');if(!w||$('r18p').hidden)return;const o
     h=`<p class="hint">Divino para Celestial: ${FORGE18[7].es} essências de uma masmorra, ${FORGE18[7].gems} joias e ${FORGE18[7].st} pedras estelares. Celestial para Primordial: ${FORGE18[8].es} de cada essência, ${FORGE18[8].gems} joias e ${FORGE18[8].st} pedras. Você tem ${P.gems} joias e ${P.stones||0} pedras.</p>`;
     if(!items.length)h+='<p class="hint">Você ainda não tem item Divino ou Celestial para forjar.</p>';
     h+=items.slice(0,30).map(it=>{const to=it.r+1,eq=SLOTS.some(s=>P.eq[s]===it),bt=to===7?R18K.map(k=>`<button class="small" data-fg="${it.id}" data-to="7" data-k="${k}" ${forgeOk(it,7,k)?'':'disabled'} style="border-color:${ESC[k]}">${k==='mata'?'Mata':k==='mar'?'Mar':'Fogo'}</button>`).join(' '):`<button class="small" data-fg="${it.id}" data-to="8" data-k="" ${forgeOk(it,8)?'':'disabled'}>Primordial</button>`;
-      return`<div class="gmRow"><div><b style="color:${RAR[it.r].c}">${escH(itemName(it))}</b><small>${RAR[it.r].n} · ${SLOTN[it.s]} · nível ${it.l}${eq?' · equipado':''} → ${RAR[to].n}</small></div><span class="r18Bt">${bt}</span></div>`;}).join('');}
+      return`<div class="metal64">${icon64(it)}<div><b style="color:${RAR[it.r].c}">${escH(itemName(it))}</b><small>${RAR[it.r].n} · ${SLOTN[it.s]} · nível ${it.l}${eq?' · equipado':''} → ${RAR[to].n}</small>${to===8?compare64({...it,r:8},it):forecast64(it)}</div><span class="r18Bt">${bt}</span></div>`;}).join('');}
   w.innerHTML=ess+h;}
 function r18Click(t){const o=r18();
   if(t.dataset.asc){const k=t.dataset.asc;if(o.asc.pt<=0||(k==='foco'&&o.asc.foco>=20))return;o.asc.pt--;o.asc[k]++;gearChanged();sfx('equip');save();}
@@ -10204,7 +10232,7 @@ function init29(){
  const old=P.vigilias29;
  P.vigilias29=lands29.map((a,i)=>{const s=old?.[i],lit=(s?.lit|0)&7,slain=(s?.slain|0)&31,won=lit===7&&slain===31&&s?.won===true;return{lit,slain,won,paid:won&&s?.paid===true}});
  active29=-1;terrain29=null;
- if(P.y>=110*T&&(!here29()||!allowed29(here29()))){P.x=256;P.y=208}
+ if(P.y>=110*T&&!in64()&&(!here29()||!allowed29(here29()))){P.x=256;P.y=208}
 }
 function target29(a){
  const s=state29(a);
@@ -10332,7 +10360,8 @@ MNF.v60=()=>mnP('As três fachadas da vila ganharam portas duplas mais altas. As
 MNF.v61=()=>mnP('Na mochila, combine tipo, raridade e ganho de poder. Limpar filtros restaura a lista completa. Selecione uma peça para comparar os atributos e conferir os requisitos.')+mnP('Na Árvore de habilidades, toque no ramo para ver o progresso, as condições e a habilidade especial. A borda vermelha da barra de vida indica 25% ou menos.');
 MNF.v62=()=>mnP('Continuar mostra o retrato do seu herói, a classe e o nível salvos. Em Novo herói, escolha uma classe para comparar vida, mana, velocidade e custo dos especiais.')+mnP('Use Girar herói para ver o traje de outros ângulos. Provar lendário mostra uma prévia sem conceder itens.');
 MNF.v63=()=>mnP('Abra Mapa e diário no menu ou no quadro da missão. Escolha um objetivo para ver o destino ou a próxima passagem. No vale, alterne entre a área próxima e a visão completa. A estrela indica o alvo da seta guia.');
-MNT.splice(1,0,['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v64=()=>mnP('Siga a estrada ao norte do poço da vila. Na placa, entre na Praça dos Mercadores. A loja fica à esquerda, a Forja Celeste ao centro e o banco à direita. Saia pelo sul.')+mnP('As etiquetas verdes e vermelhas mostram as diferenças de atributos em relação à peça equipada. Na forja, a referência é a própria peça antes da melhoria.');
+MNT.splice(1,0,['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -12185,7 +12214,7 @@ const halls42=[
  {name:'Loja de Zeca',x:336,y:320,n:'zeca',tone:'#943453',prop:'Balcão',verb:'Comprar',other:'Armas'}
 ];
 let room42=null;
-function door42(){
+function door42(){const d=door64();if(d)return d;
  if(!P||P.y>374||P.x>395||dead>0||room42)return null;
  return halls42.find(h=>Math.abs(P.x-h.x)<=24&&P.y>=h.y&&P.y<=h.y+38)
 }
@@ -12203,7 +12232,7 @@ function outside42(){
  }else if(!room42&&$('actLbl').textContent==='Entrar')setAction42(nearNpc?'Falar':'Atacar')
 }
 function enter42(){
- const h=door42();if(!h||dlg.open||!running())return;
+ const h=door42();if(!h||dlg.open||!running())return;if(h.fn){h.fn();return}
  resetControls24();nearNpc=null;moving=false;
  clear46();room42={h,x:112,y:132,dir:1,walk:0,fire:false,ax:P.x,ay:P.y};
  $('enter42').hidden=true;$('hud').classList.add('inside42');
@@ -12434,6 +12463,113 @@ function scene42(){
 const renderWorld42=render;
 render=function(){if(room42&&P&&$('start').hidden)return scene42();return renderWorld42()};
 
+// O quadrante livre após a sétima Vigília tem coordenadas próprias.
+const market64={x:102,y:136},stops64=[
+ {x:12,y:10,name:'Loja',fn:()=>openShop()},
+ {x:17,y:7,name:'Forja Celeste',fn:()=>r18Open('fg')},
+ {x:22,y:10,name:'Banco',fn:openBank},
+ {x:17,y:23,name:'Vila',fn:()=>cross64(false)}
+];
+const north64={x:16*T,y:6*T,name:'Praça dos Mercadores',fn:()=>cross64(true)};
+const in64=()=>P&&P.x>=102*T&&P.y>=136*T;
+const gate64=()=>point29(market64,17,23);
+let plaza64;
+function build64(){
+ REALMS.praca={n:'Praça dos Mercadores',box:[102,136,136,162],exit:[119,159],dk:.11,tint:'60,26,45'};
+ colors63.praca='#ffc77c';
+ const at=(x,y)=>id(102+x,136+y);
+ const prop=(sp,x,y,block=true)=>{
+  const a=point29(market64,x,y);
+  addStatic(sp,Math.round(a.x-sp.width/2),a.y-sp.height,a.y);
+  if(block)solid[at(x,y)]=1
+ };
+ for(let y=0;y<26;y++)for(let x=0;x<34;x++){
+  ground[at(x,y)]=Math.abs(x-17)<2||Math.abs(y-12)<2||((x-17)**2+(y-12)**2<39)||((x===12||x===22)&&y===10)?DI:GR;
+  solid[at(x,y)]=+(x<2||x>31||y<2||y>23);
+  if((y===1||y===24||x===1||x===32)&&!(y===24&&Math.abs(17-x)<2))prop((x+y)%3?treeRound:treePine,x,y);
+  else if((x<7||x>27)&&y%3===0&&x%2===0&&y!==12)prop(treePine,x,y);
+ }
+ for(const [i,d] of stops64.slice(0,3).entries()){
+  const sp=i===0?stallSp:statics.find(q=>q.x===houses[i===1?1:0].x*T-2&&q.sy===(houses[i===1?1:0].y+houses[i===1?1:0].h)*T).sp;
+  prop(sp,d.x,d.y-1);
+  for(let u=-2;u<=2;u++)for(let v=1;v<=(i?4:2);v++)solid[at(d.x+u,d.y-v)]=1;
+ }
+ for(const x of [10,24])for(const y of [16,19,22])prop(treeRound,x,y);
+ for(const [x,y] of [[14,10],[20,10],[8,11],[26,11],[14,16],[20,16],[15,22],[19,22]]){
+  prop(lantern,x,y);const a=point29(market64,x,y);
+  glows.push({x:a.x,y:a.y-18,r:40,col:'255,182,70',k:'lamp'})
+ }
+ for(const x of [12,22])for(const y of [15,18])prop(y===15?treeRound:treePine,x,y);
+ prop(sign,16,23);
+ addStatic(sign,14*T,6*T-20,6*T);
+ view25=null
+}
+function paint64(){
+ if(!plaza64){
+  plaza64=mk(34*T,26*T);
+  const b=plaza64.getContext('2d');b.imageSmoothingEnabled=false;
+  for(let y=0;y<26;y++)for(let x=0;x<34;x++){
+   const road=ground[id(x+102,y+136)]===DI;
+   if(!road)b.drawImage(G,(9+x%3)*T,(7+y%3)*T,T,T,x*T,y*T,T,T);
+   else for(let j=0;j<4;j++)for(let k=0;k<2;k++){
+    const u=x*T+k*8,v=y*T+j*4;
+    b.fillStyle='#614439';b.fillRect(u,v,8,4);
+    b.fillStyle=['#936341','#946047','#a16c4c','#835444','#aa774c'][(x*11+y*13+j*j+k*7)%5];b.fillRect(u,v,7,3);
+    b.fillStyle='#edb57777';b.fillRect(u+1,v,4,1)
+   }
+  }
+  for(const d of stops64.slice(0,3)){
+   const u=d.x*T+8,v=d.y*T-4;
+   b.fillStyle='#25182788';b.fillRect(u-38,v-14,76,17);
+   b.fillStyle='#422438';b.fillRect(u-14,v,28,16);
+   b.fillStyle='#a34146';b.fillRect(u-12,v,24,14);
+   b.fillStyle='#edb269';b.fillRect(u-10,v,2,14);b.fillRect(u+8,v,2,14)
+  }
+  for(let i=0;i<4;i++){
+   b.fillStyle=['#623e31','#f7bb65','#995639','#ec9856'][i];
+   for(let j=-3+i;j<=3-i;j++){
+    const w=3-i-Math.abs(j);b.fillRect(17*T+8-w*6,12*T+8+j*6,2*w*6+2,6)
+   }
+  }
+ }
+ ctx.drawImage(plaza64,102*T,136*T)
+}
+function cross64(enter){
+ const q=enter?point29(market64,17,18):{x:16*T,y:9*T};
+ P.x=q.x;P.y=q.y;P.dir=enter?1:0;shots=[];eshots=[];booms=[];ultQ=[];elClear();
+ resetControls24();nearNpc=null;moving=false;warpFlash=.28;hudCache='';skySig='';
+ save();sfx('warp');toast(enter?'Praça dos Mercadores':'Vila de Arvoredo',true,'#ffda90')
+}
+function door64(){
+ if(!P||dead>0||room42)return null;
+ if(in64())return stops64.find(d=>{const q=point29(market64,d.x,d.y);return Math.hypot(P.x-q.x,P.y-q.y)<32});
+ if(Math.hypot(P.x-north64.x,P.y-north64.y)<29)return north64
+}
+function labels64(sx,sy){
+ if(in64())for(const d of stops64){
+  const q=point29(market64,d.x,d.y);
+  plateS(d.name,sx(q.x),sy(q.y-(d.y===23?16:38)),'#ffe5a8')
+ }else if(P.y<245&&P.x<430)plateS('↑ Praça dos Mercadores',sx(north64.x),sy(north64.y-20),'#ffe5a8')
+}
+function icon64(it){return '<svg aria-hidden="true" class="piece64" viewBox="0 0 16 16">'+item33(it,RAR[it.r])+'</svg>'}
+function compare64(it,base=P.eq[it.s]){
+ if(!base)return '<small>Espaço livre</small>';
+ const a=itemStats(base),b=itemStats(it);
+ const rows=[...new Set([...Object.keys(a),...Object.keys(b)])].map(k=>{
+  const n=(b[k]||0)-(a[k]||0);
+  return n?'<span class="'+(n>0?'plus64':'minus64')+'">'+(n>0?'+':'')+n+STATN[k]+'</span>':''
+ }).join('');
+ return '<div class="diff64">'+(rows||'Atributos iguais')+'</div>'
+}
+function flash64(el,ok){
+ if(!el||quiet22.matches)return;
+ el.animate([{boxShadow:'inset 0 0 36px '+(ok?'#ffdb89':'#da624c')},{boxShadow:'inset 0 0 0 transparent'}],{duration:620})
+}
+function forecast64(it){
+ return '<details><summary>Comparar essências</summary>'+R18K.map((k,x)=>'<small style="color:'+ESC[k]+'">'+TH18[k].sh+'</small>'+compare64({...it,r:7,x},it)).join('')+'</details>'
+}
+
+build64();
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -12445,7 +12581,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='4dbec3c5';
+  var PAGE_VER='0886cc3f';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
