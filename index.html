@@ -3363,14 +3363,17 @@ function render(){
   ctx.setTransform(s,0,0,s,-camX*s,-camY*s);
   boss35(vw,vh,bx);const world29=here29();if(chamber67(P))ctx.drawImage(underground67,248*T,55*T);else if(in64())paint64();else if(world29)land29(world29);else ctx.drawImage(G,0,0);if(!world29&&glades22&&V19.on&&!ui16.low)ctx.drawImage(glades22,0,0,W*T,110*T);if(V19.on&&camX<448&&camY<400)ctx.drawImage(plaza25,0,0);
   const sun=!rh&&!world29&&!dg.on&&V19.on?sun59():null;
-  if(!rh&&camX+vw>=116*T)scenery65();if(!rh&&V19.on){coast32(vw,vh);river37(vw,vh,sun)}else posts32.length=0;
+  if(!rh&&camX+vw>=116*T)scenery65();if(!rh&&V19.on){coast32(vw,vh);river37(vw,vh,sun);rapids70(vw,vh);banks70(vw,vh)}else posts32.length=0;
   const nearby25=sector25(camX,camY,vw,vh);
   if(!V19.on||rh)for(const i of nearby25.water){const [x,y]=waterTiles[i];if(x*T<camX-16||x*T>camX+vw||y*T<camY-16||y*T>camY+vh)continue;if(V19.on&&!ui16.low&&!quiet22.matches)stream27(i,x,y);const ph=(time*0.8+i*0.37)%3;if(ph<0.5){ctx.fillStyle='rgba(220,240,255,'+(0.5-ph)+')';ctx.fillRect(x*T+((i*7)%12)+2,y*T+((i*5)%10)+3,3,1);}}
   const x0=camX-40,x1=camX+vw+40,y0=camY-20,y1=camY+vh+100;
   const list=[];
   for(const o of nearby25.decor)if(o.sy>y0&&o.y<y1&&o.x<x1&&o.x+o.sp.width>x0)list.push(o);
   if(sun&&quality27()===2)for(const o of list){
-    const arr=art25.get(o.sp);if(!arr)continue;
+    const arr=art25.get(o.sp);if(!arr){
+     if(o.x>=193*T&&o.sp.height>=32)shade27(o.sp,o.x,o.y,sun);
+     continue
+    }
     const sp=arr[Math.abs(o.sp===palmSp||o.sp===rock?(o.x>>4)+(o.y>>4):o.x+o.y)%arr.length];shade27(sp,o.x+((o.sp.width-sp.width)>>1),o.y+o.sp.height-sp.height,sun)
   }
   meadow52(vw,vh,rh);beacon52(list,rh);
@@ -4851,7 +4854,7 @@ function vitUpdate(){if(!P||$('shop').hidden||shopTab!=='i')return;
 setInterval(vitUpdate,1000);
 
 /* ================= r11: terras lendárias, dificuldade, provas de lenda, forja perfeita e versão ================= */
-const GAME_VER=69,GAME_VER_TX='Versão 69';
+const GAME_VER=70,GAME_VER_TX='Versão 70';
 /* ---- dificuldade ---- */
 const DIFF={n:{n:'Normal',hp:1,dmg:1,xp:1,drop:1,lv:0,c:'#7cc4ff',d:'O jogo como sempre foi.'},
   h:{n:'Difícil',hp:1.6,dmg:1.4,xp:1.4,drop:1.5,lv:100,c:'#ffa23a',d:'Monstros com 60% mais vida e 40% mais força. Você ganha 40% mais experiência e 50% mais chance de itens e joias.'},
@@ -9679,7 +9682,7 @@ art25.set(palmSp,[-1,1].map(s=>craft25(44,47,(b,o)=>{
  for(let [x,y] of [[20,16],[26,16],[23,19]]){o(x,y,3,3,d);o(x,y,2,2,'#aa5934');b(x-1,y-1,2,1,g)}
 })));
 
-function draw25(o){
+function draw25(o){if(V19.on&&canopy70(o))return;
  if(V19.on&&o.gate41){showArch41(o);return}
  const variants=V19.on&&art25.get(o.sp);
  if(!variants){ctx.drawImage(ink30(o.sp),o.x,o.y);return}
@@ -10494,7 +10497,8 @@ MNF.v66=()=>mnP('Na lanterna do Passo da Geada, siga a leste para Nevalva. Fale 
 MNF.v67=()=>mnP('No Vale do Rio Azul, siga a estrada sul para leste. Em Miraluz, visite a loja de Rami e fale com Sira. A tempestade de areia reduz a visibilidade por alguns segundos.')+mnP('Na Pirâmide da Alvorada, siga os tapetes até os dois selos. Saia pelo sul e vá à Pirâmide do Poente. Vença Akar e volte a Sira para receber 8 joias e 3 pedras estelares. Sair da pirâmide durante o combate restaura a vida de Akar.');
 MNF.v68=()=>mnP('Siga a leste da Pirâmide do Poente até a aldeia de Velária. Converse com Lume e atravesse a ponte. Pise no Altar do Orvalho e siga para o norte. Desvie dos círculos de raízes e volte à aldeia com a semente.');
 MNF.v69=()=>mnP('As montarias agora alternam as patas na diagonal. Cada asa ganhou um desenho e uma luz própria à noite. As três classes têm novos efeitos de ataque. Os guardiões de gelo, sol e raízes sinalizam a preparação de golpes. Os bônus dos equipamentos continuam iguais.');
-MNT.splice(1,0,['v69','Novidades 69'],['v68','Novidades 68'],['v67','Novidades 67'],['v66','Novidades 66'],['v65','Novidades 65'],['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
+MNF.v70=()=>mnP('Há quedas de água ao norte de três pontes, no caminho dos Cedros, no Vale do Rio Azul e perto de Velária. Veja os reflexos ao cruzar os rios. Nas quatro casas da vila, a luz das janelas acompanha o horário.');
+MNT.splice(1,0,['v70','Novidades 70'],['v69','Novidades 69'],['v68','Novidades 68'],['v67','Novidades 67'],['v66','Novidades 66'],['v65','Novidades 65'],['v64','Novidades 64'],['v63','Novidades 63'],['v62','Novidades 62'],['v61','Novidades 61'],['v60','Novidades 60'],['v59','Novidades 59'],['v58','Novidades 58'],['v57','Novidades 57'],['v56','Novidades 56'],['v55','Novidades 55'],['v54','Novidades 54'],['v53','Novidades 53'],['v52','Novidades 52'],['v51','Novidades 51'],['v50','Novidades 50'],['v49','Novidades 49'],['v48','Novidades 48'],['v47','Novidades 47'],['v46','Novidades 46'],['v45','Novidades 45'],['v44','Novidades 44'],['v43','Novidades 43'],['v42','Novidades 42'],['v41','Novidades 41'],['v40','Novidades 40'],['v39','Novidades 39'],['v38','Novidades 38'],['v37','Novidades 37'],['v36','Novidades 36'],['v35','Novidades 35'],['v34','Novidades 34'],['v33','Novidades 33'],['v32','Novidades 32'],['v31','Novidades 31'],['v30','Novidades 30'],['v29','Novidades 29']);
 MNF.v30=()=>mnP('A arte de Arvoredo')+mnP('Heróis, moradores e criaturas compartilham a mesma iluminação. Nas Sete Vigílias, cada guardião tem a aparência de sua região. As cores dos ataques distinguem espada, cajado e arco.');
 MNF.v29=()=>mnP('As Sete Vigílias • A partir do nível 25')+mnP('Na vila, abra Menu → Sete Vigílias. Vale o maior nível que você já alcançou. Conclua cada região para abrir a seguinte. Aproxime-se das lanternas e derrote cinco guardiões. No norte, saia dos círculos antes que se fechem. O chefe ataca com mais frequência abaixo de meia vida.')+mnP('Volte pelo portal sul. As luzes e as vitórias são salvas. A vida do chefe é restaurada se você sair ou recarregar. Cada região entrega um equipamento uma única vez. Se a mochila estiver cheia, abra espaço e resgate pelo menu.');
 function landArt29(a){
@@ -11888,7 +11892,7 @@ function river37(vw,vh,sun){
  const t=quiet22.matches?0:time,dk=darkness(),rain=isRain();
  const mask=new Path2D();let water=false;
  for(let j=Math.max(0,camY>>4);j<=Math.min(OVER-1,(camY+vh)>>4);j++)
- for(let i=Math.max(0,camX>>4);i<=Math.min(W-1,(camX+vw)>>4);i++){
+ for(let i=Math.max(0,camX>>4);i<=Math.min(EAST65-1,(camX+vw)>>4);i++){
  const k=gt(i,j),x=i*T,y=j*T;
  if(wet32(k)){water=true;mask.rect(x,y,T,T);continue}
  if(k!==GR&&k!==HL&&k!==FO&&k!==MU)continue;
@@ -12522,7 +12526,7 @@ function scene42(){
  }
  ctx.translate(Math.round(x),Math.round(y));ctx.scale(z,z);
  if(!h.art)h.art=[floor42(h),desk42(h,false),desk42(h,true)].map(ink30);
- ctx.drawImage(h.art[0],0,0);windows55();
+ ctx.drawImage(h.art[0],0,0);windows55();if(V19.on)home70(h);
  const t=ui16.low||quiet22.matches?0:time;
  function actor(key,X,Y,dir,f){
  const wings=key==='hero'&&P.wing;
@@ -13533,7 +13537,207 @@ function fire68(vw,vh){
  }ctx.restore()
 }
 
-build64();build65();build67();build68();
+// Corredeiras desenhadas sobre água existente. A margem continua no mesmo lugar.
+const drops70=[[161,5,4,0],[218,17,3,1],[333,30,5,2]].map(([x,y,n,k])=>{
+ const w=n*T,H=46,r=rng(7033+k);
+ const rock=craft25(w,H,(b,o)=>{
+ const ice=k===1;
+ b(0,4,w,39,'#1e2740');
+ for(let row=0;row<4;row++)for(let i=-row%2*7;i<w;i+=14){
+ const j=row*10+5;
+ b(i,j,13,9,'#3b3b56');b(i,j,11,7,'#555973');b(i,j,12,2,ice?'#96c4dc':'#878e95')
+ }
+ for(let s of [0,1])for(let i=0;i<6;i++){
+ const a=s?w-5:4,h=i*7+4,l=3+(r()*4|0);
+ o(a,h,l,4,'#192839');o(a,h-1,l-1,3,ice?'#6f93ae':'#366059');o(a,h-3,l-1,2,ice?'#dcfaff':k===2?'#76ac59':'#73958b')
+ }
+ for(let i=7;i<w-7;i++){
+ const v=Math.floor(r()*8);
+ if(k===0&&i>=23&&i<=30||k===2&&i>=49&&i<=53)continue;
+ const tint=ice?['#3974a9','#74bfe0','#ccefff']:k===2?['#0e666d','#169c9a','#60ded1']:['#205585','#278ac0','#7edcea'];
+ b(i,5,1,36,tint[v<2?0:v<6?1:2]);
+ b(i,6,1,6+(r()*8|0),'#133c6848');
+ b(i,28+(r()*6|0),1,9,'#c9ffff44');
+ b(i,1,1,5,'#6ad0e9');b(i,2+(i%7===0),1,2,'#e0ffff')
+ }
+ if(ice){
+ for(let i=1;i<w;i+=5){const l=3+(r()*12|0);for(let j=0;j<l;j++){
+ const a=2-Math.floor(j/l*3);b(i-a,4+j,1+a*2,1,'#99dffc');b(i-a,4+j,1+a,1,'#f8ffff')
+ }}
+ }else{
+ const X=k===0?27:51;
+ for(let y=6;y<=38;y+=9){
+ o(X,y,6,5,'#1e2740');o(X,y-1,5,4,'#525866');o(X-1,y-3,4,1,'#878788')
+ }
+ for(const x of [4,w-5,X]){
+ o(x,4,6,4,'#18474b');o(x,1,5,2,'#7fb350');
+ for(let i=-3;i<=3;i+=3){const l=(k===2?12:4)+(r()*9|0);b(x+i,3,1,l,'#1b5445');
+ for(let j=4;j<l;j+=5)o(x+i,3+j,2,1,j%2?'#489648':'#b1c951')}
+ }
+ }
+ });
+ return {x:x*T,y:y*T,w,rock,k}
+});
+function rapids70(vw,vh){
+ const t=quiet22.matches||ui16.low?0:time;
+ for(const {x,y,w,rock,k} of drops70){
+ if(x>camX+vw||y>camY+vh||x+w<camX||y+64<camY)continue;
+ ctx.save();ctx.translate(x,y);ctx.drawImage(rock,0,0);
+ const b=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+ for(let i=8;i<w-8;i+=2){
+ if(k===0&&Math.abs(i-27)<6||k===2&&Math.abs(i-51)<6)continue;
+ const f=(t*(1.32+.043*(i%9))+i*.397)%1,u=f*f*32;
+ b(i,5+u,1+(i%3===0?1:0),3+Math.floor(f*5),i%3?'#daffff':'#5ad8f5');
+ if(i%4===0)b(i,6+u,2,4,'#bdfaff91')
+ }
+ for(let i=0;i<3;i++){
+ const a=(t*.86+i/3)%1;
+ ctx.globalAlpha=(1-a)*.86;
+ for(let l=-8;l<=8;l++){
+ const X=w/2+l*(w-12)/18;
+ b(X,43+a*17-a*l*l*.13,Math.ceil(w/17),1,'#c3ffff')
+ }
+ }
+ ctx.globalAlpha=1;
+ for(let i=5;i<w-5;i+=3){
+ const u=Math.round(Math.sin(i*7+t*5)*2);
+ b(i-2,40+u,6,6,'#43baca');b(i-2,39+u,6,4,'#adf5f9');b(i-1,38+u,4,3,'#f3ffff');
+ const f=(t*1.55+i*.437)%1;
+ b(i+Math.sin(i)*f*6,39-31*f*(1-f),2,2,'#ecffff');
+ b(i,45+f*12,4,1,'#aafaffad')
+ }
+ ctx.restore()
+ }
+}
+function borders70(){
+ const c=surface65.getContext('2d');
+ // Uma faixa de cascalho acompanha a curva do terreno, inclusive nas passagens livres.
+ for(const [edge,colors] of [[200,['#5d827a','#92b9ac','#cce8d9']],[248,['#7f6867','#b9967c','#dec799']],[312,['#82613d','#a39446','#608744']]]){
+ const r=rng(771+edge);
+ for(let y=2;y<50;y++)for(let x=edge-5;x<=edge+5;x++){
+ const a=gt(x,y);if(wet32(a)||a===BR)continue;
+ const d=x-edge+Math.sin(.39*y)*1.05+Math.sin(y*.92)*.45;
+ if(Math.abs(d)>4.7)continue;
+ const path=a===DI;
+ for(let i=0;i<42;i++){
+ if(r()>1-Math.abs(d)/5)continue;
+ const X=x*T+Math.floor(r()*14),Y=y*T+Math.floor(r()*14);
+ c.fillStyle=colors[Math.floor(r()*3)]+(path?'58':'bd');
+ c.fillRect(X,Y,1+Math.floor(r()*3),1+Math.floor(r()*2))
+ }
+ if(!path&&r()<.34){
+ const X=x*T+6,Y=y*T+7;
+ c.fillStyle='#392c394f';c.fillRect(X-3,Y,8,3);c.fillStyle=colors[0];c.fillRect(X-2,Y-2,6,4);
+ c.fillStyle=colors[2];c.fillRect(X-1,Y-3,4,2)
+ }
+ }
+ }
+}
+function banks70(vw,vh){
+ if(ui16.low)return;
+ const still=quiet22.matches,t=still?0:time;
+ const b=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+ for(let j=Math.max(2,camY>>4);j<=Math.min(49,(camY+vh+17)>>4);j++)
+ for(let i=Math.max(1,camX>>4);i<=Math.min(EAST65-2,(camX+vw+6)>>4);i++){
+ const a=gt(i,j);
+ if(a===DI||a===BR||wet32(a)||solid[id(i,j)])continue;
+ const left=wet32(gt(i-1,j)),right=wet32(gt(i+1,j));
+ if(!left&&!right)continue;
+ const seed=(i*61+j*37)%19;if(seed%4===1)continue;
+ const frost=i>=168&&i<248&&a===GV;
+ const x=i*T+(left?3:12),y=j*T+12;
+ const wave=still?0:Math.sin(t*2.3+y*.041+x*.018)*(1.7+sky.rain);
+ for(let k=-2;k<=2;k++){
+ const h=7+(seed+3*k+19)%9,X=x+k*2;
+ for(let u=0;u<h;u+=2){
+ const U=X+(wave+k)*u*u/(h*h);
+ b(U,y-u,2,3,frost?'#416780':'#154644');b(U,y-u,1,2,frost?'#b3edf9':'#8ec64a')
+ }
+ if(k%2===0){
+ b(X+wave+k-1,y-h-3,3,5,frost?'#69a8c5':'#914a30');b(X+wave+k,y-h-3,1,3,frost?'#f1ffff':'#ffd364')
+ }
+ }
+ if(!still&&quality27()===2){
+ const f=(t*.65+seed*.32)%1,X=x+(left?-10:10),w=2+f*6;
+ ctx.save();ctx.globalAlpha=.64*(1-f);b(X-w,y+4,Math.floor(w*2),1,'#c0fff8');b(X-w*.6,y+6,Math.ceil(w),1,'#e1fffd');ctx.restore()
+ }
+ }
+}
+function canopy70(o){
+ if(o.sp.width!==114||o.sp.height!==122||o.x<312*T)return false;
+ const art=ink30(o.sp),sway=quiet22.matches||ui16.low?0:Math.round(Math.sin(time*1.55+o.x*.023)*(1.6+sky.rain));
+ ctx.save();
+ if(P.y<o.sy&&P.y>o.y&&Math.abs(P.x-o.x-57)<51)ctx.globalAlpha*=.37;
+ ctx.drawImage(art,0,53,114,69,o.x,o.y+53,114,69);
+ ctx.translate(o.x,o.y+53);ctx.transform(1,0,-sway/53,1,0,0);
+ ctx.drawImage(art,0,0,114,53,0,-53,114,53);ctx.restore();
+ if(!quiet22.matches&&!ui16.low){
+  for(let i=0;i<3;i++){
+   const f=(time*.19+i*.39+o.x*.032)%1;
+   const x=Math.round(o.x+11+i*41+Math.sin(f*9+i)*8),y=Math.round(o.y+43+f*71);
+   ctx.fillStyle=i===1?'#f4b943':'#b4da64';ctx.fillRect(x,y,3,1);ctx.fillRect(x+(f<.5?2:0),y-1,1,1)
+  }
+ }
+ return true
+}
+function home70(h){
+ const i=halls42.indexOf(h),s=sun59(),t=quiet22.matches||ui16.low?0:time;
+ const b=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+ ctx.save();
+ // Bordados específicos das quatro casas.
+ const gold='#ffcd70',cream='#fff3c3',outline='#392036';
+ for(const a of [-1,1])for(const v of [-1,1]){
+ const x=112+26*a,y=103+31*v;
+ for(let j=0;j<9;j++){b(x-a*j,y,2,1,gold);b(x,y-v*j,1,2,gold)}
+ }
+ ctx.save();ctx.translate(112,84);
+ for(let j=-13;j<=13;j++){const w=13-Math.abs(j);b(-w,j,w*2+1,1,w<=1?gold:outline)}
+ if(i===0){
+ b(0,-6,1,14,cream);
+ for(let a of [-1,1])for(let j=0;j<5;j++)b(a*(j+1)-1,-j+2+(a===1?-3:1),3,4,'#80e99a')
+ }else if(i===1){
+ for(let j=0;j<10;j++){const w=5-Math.max(0,j-5);b(-w,j-5,2*w+1,1,'#8ddcff')}
+ b(-4,-3,9,1,cream);b(0,-5,1,10,cream)
+ }else if(i===2){
+ for(let j=-4;j<=4;j++){const w=6-Math.abs(j);b(-w,j,2*w+1,1,gold)}
+ for(let j=-3;j<=3;j+=3)b(j,-3,1,4,'#b46636')
+ }else{
+ for(let j=-5;j<=5;j++){const w=6-Math.abs(j);b(-w,j,2*w+1,1,'#5de5f5');b(-w,j,2,1,cream)}
+ }
+ ctx.restore();
+ if(!ui16.low){
+ // A cor do tecido identifica a casa mesmo durante a noite.
+ for(const x of [75,149])for(const side of [-1,1]){
+ for(let j=0;j<27;j++){
+ const w=3+Math.round(4*Math.abs(14-j)/14),u=x+side*12-(side>0?w:0);
+ b(u-1,10+j,w+2,1,outline);b(u,10+j,w,1,j===16?gold:h.tone);
+ b(u+1,10+j,1,1,j===16?cream:shade(h.tone,1.46))
+ }
+ for(let j=0;j<8;j++)b(x+side*j,10+Math.round(Math.sin(j*.4)*3),2,2,gold)
+ }
+ const light=s.day*(1-s.rain*.8),dx=19*s.west;
+ ctx.fillStyle='rgba(20,14,48,'+(.35*(1-s.day)+s.rain*.11)+')';ctx.fillRect(1,1,222,166);
+ for(const x of [75,149]){
+ ctx.save();ctx.translate(x,48);ctx.transform(1,0,dx/62,1,0,0);
+ ctx.globalAlpha=.2*light;ctx.fillStyle='#fff2b4';
+ for(let j=0;j<3;j++)for(let k=-1;k<=0;k++)ctx.fillRect(k*8+1,8+j*16,7,14);
+ if(!quiet22.matches)for(let j=0;j<13;j++){
+ ctx.globalAlpha=light*(.38+.33*Math.sin(t*2+j));
+ b(Math.sin(t*.8+3*j)*9,6+(j*13+t*4)%51,1,1,cream)
+ }ctx.restore()
+ }
+ for(const x of [54,170,87,137]){
+ const y=x===54||x===170?32:155;
+ const glow=ctx.createRadialGradient(x,y,0,x,y,45);
+ glow.addColorStop(0,'rgba(255,155,52,'+(.55*(1-s.day))+')');glow.addColorStop(1,'#ff933000');
+ ctx.fillStyle=glow;ctx.fillRect(x-45,Math.max(1,y-45),90,Math.min(167,y+45)-Math.max(1,y-45))
+ }
+ for(const x of [21,155]){ctx.fillStyle='#2a143e4a';ctx.fillRect(x+4+dx*.36,84,48,12)}
+ }
+ ctx.restore()
+}
+
+build64();build65();build67();build68();borders70();
 window.claude?.hot?.snapshot?.(()=>P&&$('start').hidden?serialize():{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>({elCd,elZ:elZ.length,elQ:elQ.length}),elReset:()=>{elCd=0;},cl:()=>({clState,clReady,clDirty,uid:clUser&&clUser.uid,pick:clPick&&clPick.k,msg:clMsgTx,last:clLast}),clChoose,clAct,clPush,fbCfg,clStart,r11Best,dfc,lendM,lpCur,lpSpawn,lpBoss,lpI,perfN,tMax,tRank,r11Panel,r11Click,PERF,LTIERS,get dgObj(){return dg;},gearChanged,renderR10,openShop,openBag,get mp(){return mp;},vitGen,vitSlot,vitCheck,buyVit,vitPrice,r10Gear,rebirth,openR10,closeR10,achCheck,tFree,tSpent,curWK,WK,ELEM,PETS,WINGS,MOUNTS,ACH,TBR,addXp,mkItem:(...a)=>makeItem(...a),giveItem,r10Click,mpRecv,mpPanel,packSig,unpackSig,mpHost,mpJoin,mpFinish,drawPet,heroOff:()=>heroOff,statics,RLV,rlRange,setupEnemy,zoneOf,dgSplit,dgScale,newFoe,dgFloorDone,jobTalk,jobNext,stockGen,renderStock,buyStock,multiAct,itemCls,bagMax,ultTarget,themeNow,get curTheme(){return curTheme;},setMusic,get dg(){return dg;},dgEnter,dgLeave,dgSpawn,wbSpawn,get wbT(){return wbT;},set wbT(v){wbT=v;},get wbLeft(){return wbLeft;},set wbLeft(v){wbLeft=v;},openBank,closeBank,bankAct,evolve,clsName,r7Talk,DGE,openAttr,closeAttr,addPts,autoPts,resetPts,itemReq,reqOk,attrV,critCh,dodgeCh,leechP,critMul,skM,atkSpdMul,renderBeast,backupCode,readCode,setInfo,get UPC(){return UPC;},ultimate,gateOk,gearCount,SB,GATE,get ultCd(){return ultCd;},set ultCd(v){ultCd=v;},PORTALS,REALMS,FRAG,PETAL,PEARL,BRAZ,BOSSPOS,TOBIAS,teleport,spawnStory,storyTalk,rollRarity,RAR,auraR,refreshHero,realmHere,regionAt,boxHit,get heroLook(){return LOOKS.hero;},contract,curC,ensureElite,ctTalk,ctAccept,ctQuest,damageEnemy,bentoMenu,W,H,T,solid,ground,npcs,mushSpots,flowerSpots,netSpot,slimeSpawns,groundSpots,lakeFrogs,spitSpawns,batSpawns,rainSpawns,eSlimes,eBoars,eSpits,eBats,eRain,sFrogs,sSpits,sRain,sBats,sSlimes,
@@ -13545,7 +13749,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='26092557';
+  var PAGE_VER='caadce33';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
