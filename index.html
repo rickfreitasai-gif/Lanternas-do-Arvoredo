@@ -2668,7 +2668,7 @@ function consSvg(k){const m={pao:'<path fill="#311929" d="M1 7h2V5h2V4h7v1h2v2h1
 let shopTab='g';
 function priceOf(k){const c=CONS[k];return c.g?{cur:'g',v:P.disc?Math.round(c.g*0.8):c.g}:{cur:'j',v:c.j};}
 const haveCons=k=>k==='potH'?P.potH:k==='potM'?P.potM:k==='pedra'?(P.stones||0):(P.cons[k]||0);
-function openShop(msg){$('shop').hidden=false;$('shopMsg').textContent=msg||(P.disc?'Pra você, amigo da barraca, tudo com 20% de desconto!':'Opa! Moedas compram o básico. Joias compram as coisas especiais.');renderShop();}
+function openShop(msg,title='Barraca do Zeca'){$('shop').querySelector('.bagHead h2').textContent=title;$('shop').hidden=false;$('shopMsg').textContent=msg||(P.disc?'Pra você, amigo da barraca, tudo com 20% de desconto!':'Opa! Moedas compram o básico. Joias compram as coisas especiais.');renderShop();}
 function closeShop(){$('shop').hidden=true;save();}
 function renderShop(){if($('shop').hidden)return;$('shGold').textContent=P.gold.toLocaleString('pt-BR');$('shGems').textContent=P.gems;
   $('tabG').setAttribute('aria-selected',shopTab==='g');$('tabJ').setAttribute('aria-selected',shopTab==='j');$('tabI').setAttribute('aria-selected',shopTab==='i');
@@ -13154,7 +13154,7 @@ function guide67(){
 }
 function talk67(n){
  if(n.k==='rami'){
-  say([{who:n.k,text:'As caravanas chegaram antes da tempestade. Quer ver as mercadorias?',choices:[{label:'Abrir loja',fn:()=>{closeDlg();openShop('Mercado de Miraluz · estoque compartilhado com a vila.')}},{label:'Até logo',fn:closeDlg}]}]);return
+  say([{who:n.k,text:'As caravanas chegaram antes da tempestade. Quer ver as mercadorias?',choices:[{label:'Abrir loja',fn:()=>{closeDlg();openShop('Mercado de Miraluz · estoque compartilhado com a vila.', 'Loja de Rami')}},{label:'Até logo',fn:closeDlg}]}]);return
  }
  if(P.sun67===1){
   say([{who:n.k,text:'O disco voltou! Agora posso traçar as rotas mesmo quando a areia encobre o céu.',choices:[{label:'Receber 8 joias e 3 pedras',fn:()=>{
@@ -13268,7 +13268,7 @@ window.__game={heroPow,powWith,elSpecial,elWeap,elCost,fragVal,ELS,elState:()=>(
 
 <script>
 (function(){
-  var PAGE_VER='fbe24beb';
+  var PAGE_VER='f33dcefb';
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var had=!!navigator.serviceWorker.controller;
     var check=function(){fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==PAGE_VER&&window.__lanNewVer)window.__lanNewVer();}).catch(function(){});};
